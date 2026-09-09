@@ -1,0 +1,18 @@
+main {
+  grid-template-rows: auto auto auto auto auto auto;
+  align-content: start;
+}
+
+.scene {
+  height: min(53.3vh, 576px);
+}
+
+@media (max-width: 600px) {
+  main { grid-template-rows: auto 36px 28px 288px 56px auto; }
+  .scene { height: 288px; min-height: 288px; }
+}
+
+@media (max-width: 340px) {
+  main { grid-template-rows: 40px 32px 28px 216px 40px auto; }
+  .scene { height: 216px; min-height: 216px; }
+}

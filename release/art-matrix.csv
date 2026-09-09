@@ -1,0 +1,23 @@
+id,area,status,local_evidence,remaining_acceptance
+ART01,A/B/C world and character,PARTIAL,"evidence/screenshots/base-1920x1080-ru-v3.png;assets/manifest.json","Art owner comparison and Blackout environment capture"
+ART02,exact 5x4 geometry,PASS_LOCAL,"evidence/screenshots/base-1920x1080-ru-v3.png;evidence/screenshots/base-320x568-social-ru-v3.png",None
+ART03,ten silhouettes at 44px,PARTIAL,apps/game/public/assets/art/symbol-atlas-v2.png,"Formal 44/56/128/256 and grayscale sheet review"
+ART04,vault values and circuit,PASS_LOCAL,"apps/game/src/scene.ts;tests/rules.test.ts;evidence/screenshots/merge-390x844-en-v3.png",Recorded merge clip
+ART05,mobile and long strings,PASS_EMULATION,"evidence/screenshots/base-390x844-en-v3.png;evidence/screenshots/base-320x568-social-ru-v3.png",Physical-device check
+ART06,normal and fast timing,PARTIAL,"apps/game/src/timelines.ts;tests/timelines.test.ts","Per-reel frame-timing recording"
+ART07,reduced and mute,PASS_LOCAL,"apps/game/src/timelines.ts;apps/game/src/audio.ts",Physical accessibility review
+ART08,neutral result and CAP truth,PASS_LOCAL,"tests/fixture-books.test.ts;math/output/draft/books_base.jsonl.zst;evidence/screenshots/base-result-320x568-en.png;evidence/screenshots/cap-1920x1080-ru-v2.png",CAP browser recording
+ART09,replay skip recovery,PARTIAL,"packages/replay-core;packages/game-core",Live loss-of-response recordings
+ART10,material cleanliness,PASS_LOCAL,"docs/art/README.md;assets/manifest.json",Art-owner close-up review
+ART11,performance,PARTIAL,"16 MB production build;16 voice limit","Physical decoded-memory draw-call and frame profile"
+ART12,rights and sources,PARTIAL,"docs/art/README.md;assets/audio/manifest.json","Provider logo/title clearance and editable layered DCC masters"
+
+area,weight,self_observed_score_0_5,weighted_points,note
+Framing and depth,15,5,15,"Three planes; clear field; desktop/mobile evidence"
+Modeling and materials,20,4,16,"Clean generated renders; no editable multi-part vault rig"
+Symbol differentiation,15,4,12,"Coherent ten-symbol atlas; formal grayscale sheet pending"
+Animation and direction,20,3,12,"All timing contracts and causal sequence; full authored per-reel/door clips pending"
+Character and environment,10,4,8,"Adult Vex on separate desktop layer; external art review pending"
+Interface and typography,10,4,8,"Four dictionaries; responsive sums and controls"
+Integrity and final cleanliness,10,4,8,"Clean alpha/provenance and linked sound; external close-up review pending"
+TOTAL,100,,79,"Below internal 90/100 release gate; BLOCKED_ART_ACCEPTANCE"

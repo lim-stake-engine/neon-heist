@@ -1,0 +1,42 @@
+{
+  "balance": { "amount": 1000000000, "currency": "USD" },
+  "config": {
+    "minBet": 10000,
+    "maxBet": 100000000,
+    "stepBet": 10000,
+    "defaultBetLevel": 1000000,
+    "betLevels": [10000, 20000, 50000, 100000, 1000000],
+    "jurisdiction": {
+      "socialCasino": false,
+      "disabledFullscreen": false,
+      "disabledTurbo": false,
+      "disabledSuperTurbo": true,
+      "disabledAutoplay": true,
+      "disabledSlamstop": true,
+      "disabledSpacebar": false,
+      "disabledBuyFeature": false,
+      "displayNetPosition": true,
+      "displayRTP": true,
+      "displaySessionTimer": true,
+      "minimumRoundDuration": 1000
+    }
+  },
+  "round": {
+    "betID": 9007199254740990,
+    "amount": 1000000,
+    "payout": 0,
+    "payoutMultiplier": 0,
+    "active": true,
+    "mode": "BASE",
+    "event": "nh1:9007199254740990:0",
+    "state": {
+      "id": 1,
+      "payoutMultiplier": 0,
+      "events": [
+        { "index": 0, "type": "round_start", "schemaVersion": 1, "rulesVersion": "1.0", "mathVersion": "fixture-v1", "mode": "base", "costMultiplier": 1, "capX100": 2000000 },
+        { "index": 1, "type": "spin_result", "phase": "base", "spinIndex": 0, "rawGrid": [["H1","H2","H3","H4"],["L1","L2","L3","L4"],["H1","H2","H3","H4"],["L1","L2","L3","L4"],["H1","H2","H3","H4"]], "vaultBefore": [0,0,0,0,0], "vaultAfter": [0,0,0,0,0], "keyChanges": [], "scatterPositions": [], "groups": [], "wins": [], "spinRawX100": 0, "spinCreditedX100": 0, "totalPayoutX100": 0, "counters": null, "capReached": false },
+        { "index": 2, "type": "round_end", "payoutX100": 0, "stopReason": "complete" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "visualVersion": "NH-VIS-2.0",
+  "generatedBy": "OpenAI built-in image generation",
+  "assets": [
+    {
+      "assetId": "BG_BASE",
+      "file": "apps/game/public/assets/art/vault-chamber-v1.png",
+      "sha256": "0a125b80ad03887fce7387af605acb90fec4f199a1a7e8bdb28855b88d035311",
+      "sourceSize": [1672, 941], "trimmedRect": [0, 0, 1672, 941], "pivot": [0.5, 0.5],
+      "scaleProfile": "desktop-cover/mobile-cover", "atlas": null, "animationId": null
+    },
+    {
+      "assetId": "CHAR_VEX_IDLE",
+      "file": "apps/game/public/assets/art/vex-master-v2.png",
+      "sha256": "c8cea8cb900eb48656de2d6e9859ffafd7e210fe9c21c345daa2e574017dbb1a",
+      "sourceSize": [1024, 1536], "trimmedRect": [0, 0, 1024, 1536], "pivot": [0.5, 1],
+      "scaleProfile": "desktop", "atlas": null, "animationId": "M00"
+    },
+    {
+      "assetId": "SYMBOL_ATLAS",
+      "file": "apps/game/public/assets/art/symbol-atlas-v2.png",
+      "sha256": "753a39f8a4a193c84101f9b33605134b99dd0116034167e3a704304414064942",
+      "sourceSize": [1774, 887], "trimmedRect": [0, 0, 1774, 887], "pivot": [0.5, 0.5],
+      "scaleProfile": "desktop/mobile", "atlas": "symbols-v2", "animationId": "M01"
+    },
+    {
+      "assetId": "SYMBOL_KEY",
+      "file": "apps/game/public/assets/art/key-master-v1.png",
+      "sha256": "9bf21cd4c7e401767af60aaa81f4eb68ab8d0d94f32d210e3131cc171bee200a",
+      "sourceSize": [1340, 1174], "trimmedRect": [0, 0, 1340, 1174], "pivot": [0.5, 0.5],
+      "scaleProfile": "desktop/mobile", "atlas": null, "animationId": "M02"
+    },
+    {
+      "assetId": "SYMBOL_BLACKOUT",
+      "file": "apps/game/public/assets/art/blackout-master-v2.png",
+      "sha256": "1b88bcf621a8e27c07fd4e6cadcdedf2a8d2230587d7d59f2e8707c95de2f831",
+      "sourceSize": [1254, 1254], "trimmedRect": [0, 0, 1254, 1254], "pivot": [0.5, 0.5],
+      "scaleProfile": "desktop/mobile", "atlas": null, "animationId": "M06"
+    }
+  ],
+  "atlasFrames": {
+    "H1": [0, 0, 354.8, 443.5], "H2": [354.8, 0, 354.8, 443.5], "H3": [709.6, 0, 354.8, 443.5], "H4": [1064.4, 0, 354.8, 443.5],
+    "L1": [1419.2, 0, 354.8, 443.5], "L2": [0, 443.5, 354.8, 443.5], "L3": [354.8, 443.5, 354.8, 443.5], "L4": [709.6, 443.5, 354.8, 443.5]
+  }
+}

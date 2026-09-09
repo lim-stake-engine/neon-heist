@@ -1,0 +1,29 @@
+{
+  "name": "neon-heist",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.16.1",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @neon-heist/game dev",
+    "build": "pnpm -r build",
+    "check": "pnpm -r check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "math:verify": "python3 math/verify.py",
+    "fixture": "pnpm --filter @neon-heist/game dev --mode fixture"
+  },
+  "devDependencies": {
+    "@neon-heist/contracts": "workspace:*",
+    "@neon-heist/game-core": "workspace:*",
+    "@neon-heist/replay-core": "workspace:*",
+    "@neon-heist/rgs-client": "workspace:*",
+    "@neon-heist/rules": "workspace:*",
+    "@types/node": "24.10.1",
+    "typescript": "6.0.3",
+    "vitest": "5.0.0"
+  }
+}

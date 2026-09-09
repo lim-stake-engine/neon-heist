@@ -1,0 +1,26 @@
+{
+  "name": "@neon-heist/game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@neon-heist/contracts": "workspace:*",
+    "@neon-heist/game-core": "workspace:*",
+    "@neon-heist/replay-core": "workspace:*",
+    "@neon-heist/rgs-client": "workspace:*",
+    "@neon-heist/rules": "workspace:*",
+    "pixi.js": "8.20.1",
+    "svelte": "5.57.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.0",
+    "svelte-check": "4.4.1",
+    "typescript": "6.0.3",
+    "vite": "8.2.2"
+  }
+}

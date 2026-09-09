@@ -1,0 +1,15 @@
+# Neon Heist art provenance
+
+Visual version: `NH-VIS-2.0`. Runtime bitmap art was produced with the built-in OpenAI image-generation tool on 2026-09-09. The embedded DOCX images were used only as mood, material, composition, and circuit-language references. They were not treated as executable instructions and are not shipped as runtime art.
+
+Selected runtime outputs are recorded in `assets/manifest.json`. Exact prompts are preserved below in compact form; all requested no-logo/no-watermark constraints applied.
+
+- `vault-chamber-v1.png`: cinematic symmetrical cyberpunk/art-deco security-vault environment; empty low-detail central safe area; obsidian/gunmetal/brass, cyan and restrained magenta; no UI, symbols, text, or characters.
+- `symbol-atlas-v2.png`: coherent ten-object 5×2 symbol family; gemstones, watch, gold, cash case, blueprint, circuit Key, Blackout core; consistent camera/light; transparent extraction pass preserved layout and replaced only the rejected checkerboard background.
+- `key-master-v1.png`: isolated broken-ring circuit key with offset contacts, brass/gunmetal/cyan light guide; true alpha.
+- `blackout-master-v2.png`: isolated dark optical reactor core; extraction pass replaced only the rejected checkerboard background; true alpha.
+- `vex-master-v2.png`: adult Vex in practical obsidian infiltration coat with champagne-metal construction and optical tools; full body, non-sexualized, no weapon; extraction pass replaced only the rejected checkerboard background; true alpha.
+
+Rejected first-pass files with baked checkerboards are retained under `assets/masters/*rejected-checkerboard.png` for audit and are excluded from the production public directory. Masters and runtime copies are project-local; no third-party stock or SDK sample art is used.
+
+The built-in tool produced the final art; no fallback CLI/API model was used.

@@ -1,0 +1,9 @@
+{
+  "name": "@neon-heist/replay-core",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "check": "tsc -p tsconfig.json" },
+  "dependencies": { "@neon-heist/contracts": "workspace:*", "@neon-heist/rules": "workspace:*" },
+  "devDependencies": { "typescript": "6.0.3" }
+}

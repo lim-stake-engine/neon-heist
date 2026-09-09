@@ -1,0 +1,37 @@
+requirement_id,section,module_or_asset,verification,status,evidence
+NH-CORE-01,3.1,packages/rules,"5x4 schema and reveal tests",COMPLETE_LOCAL,tests/rules.test.ts
+NH-CORE-02,3.3,packages/rules,"20 exact unique line vectors",COMPLETE_LOCAL,tests/rules.test.ts
+NH-CORE-03,3.2;6,packages/rules,"paytable and E01/E03/E05/E06/E08",COMPLETE_LOCAL,tests/rules.test.ts
+NH-VAULT-01,4.1,packages/rules;math,"all 3125 states and 0-2-3-5-8",COMPLETE_LOCAL,"tests/rules.test.ts;math/verify.py"
+NH-CHAIN-01,4.2,packages/rules,"contiguous groups and single highest multiplier",COMPLETE_LOCAL,tests/rules.test.ts
+NH-BONUS-01,5,math;packages/replay-core,"3/4/5 trigger counters retrigger purchase",COMPLETE_LOCAL,"math/engine.py;math/verify.py"
+NH-CAP-01,5.4;6.1,math;packages/rules,"reachable 20000B raw-vs-credited stop",COMPLETE_LOCAL,"math/output/draft/books_base.jsonl.zst;tests/rules.test.ts"
+NH-MONEY-01,6.1;12.2,packages/contracts,"bigint and safe wire conversion",COMPLETE_LOCAL,tests/money.test.ts
+NH-MATH-01,7,math/output/draft,"100k books per mode exact weighted report",COMPLETE_LOCAL,math/output/draft/math-report.json
+NH-MATH-02,7.2,math,"independent Python verifier",COMPLETE_LOCAL,math/verify.py
+NH-MATH-03,7.2,math,"common first-eight bonus scenario audit",COMPLETE_LOCAL,math/output/draft/shared-scenario-report.json
+NH-MATH-04,7.2,math,"50/100/250 session risk simulation",COMPLETE_LOCAL,math/output/draft/session-report.json
+NH-MATH-05,7;17,math/output/draft,"Engine validator and risk freeze",BLOCKED_EXTERNAL,math/output/draft/DRAFT_NOT_FOR_PUBLICATION
+NH-RGS-01,12.1-12.4,packages/rgs-client,"raw schemas units casing restrictions",COMPLETE_LOCAL,tests/rgs-client.test.ts
+NH-RGS-02,14,packages/game-core;apps/game,"ambiguous timeout reconcile no blind play retry",COMPLETE_LOCAL,tests/controller.test.ts
+NH-RGS-03,12;14,Engine staging,"authenticated live fixtures bet levels currencies",BLOCKED_ENGINE,docs/implementation/state.md
+NH-REPLAY-01,14.4,packages/replay-core;apps/game,"public replay path without session/wallet",COMPLETE_LOCAL,tests/replay.test.ts
+NH-EVENT-01,13,packages/contracts;packages/replay-core,"strict sequence idempotence cursor",COMPLETE_LOCAL,tests/replay.test.ts
+NH-UI-01,8,apps/game,"boot idle request play result blocked replay",COMPLETE_LOCAL,apps/game/src/App.svelte
+NH-UI-02,8.5,apps/game,"purchase confirmation exact 100B and 8 spins",COMPLETE_LOCAL,tests/fixture-books.test.ts
+NH-I18N-01,10,apps/game,"normal EN/RU and social EN/RU dictionaries",COMPLETE_LOCAL,apps/game/src/i18n.ts
+NH-FLAGS-01,12.4,apps/game,"buy turbo spacebar and disclosure flags",COMPLETE_LOCAL,apps/game/src/App.svelte
+NH-MOTION-01,9.8-9.10,apps/game,"M00-M12 durations markers terminal states",COMPLETE_LOCAL,"apps/game/src/timelines.ts;tests/timelines.test.ts"
+NH-MOTION-02,9.9,apps/game,"raw Key before parallel open and Wild overlay",COMPLETE_LOCAL,evidence/screenshots
+NH-MOTION-03,9.8-9.10,apps/game,"full authored per-reel clips skip/pause video matrix",PARTIAL,"apps/game/src/timelines.ts;release/art-matrix.csv"
+NH-ART-01,9.1-9.7,assets;apps/game,"original chamber Vex vault frames symbols",COMPLETE_LOCAL,"assets/manifest.json;evidence/screenshots/base-1920x1080-ru-v3.png"
+NH-ART-02,9.12,assets,"RGBA atlas pivots hashes provenance",COMPLETE_LOCAL,"assets/manifest.json;docs/art/README.md"
+NH-ART-03,9.14-9.16,release,"ART01-ART12 external 90/100 acceptance",BLOCKED_ART_ACCEPTANCE,release/art-matrix.csv
+NH-AUDIO-01,9.11,assets/audio;apps/game,"98 BPM stems 18 IDs mute volume marker sync",COMPLETE_LOCAL,"assets/audio/manifest.json;apps/game/src/audio.ts"
+NH-RESP-01,8;9.13,apps/game,"1920x1080 390x844 320x568 inspected",COMPLETE_EMULATION,evidence/screenshots
+NH-PERF-01,15,apps/game/dist,"frontend <=25MB and 16 voice cap",COMPLETE_LOCAL,"docs/implementation/verification.md;assets/audio/manifest.json"
+NH-PERF-02,15,physical devices,"decoded memory draw calls frames cleanup",BLOCKED_DEVICE,release/known-blockers.md
+NH-SEC-01,15.3,apps/game;packages/rgs-client,"HTTPS no eval safe params untrusted schema",COMPLETE_LOCAL,"packages/rgs-client/src/index.ts;packages/contracts/src/schemas.ts"
+NH-MOD-01,17,release,"MOD01-MOD14 local evidence package",COMPLETE_LOCAL,release/mod-matrix.csv
+NH-MOD-02,17,Engine submission,"authenticated checklist validator publication",BLOCKED_MOD,release/known-blockers.md
+NH-BRAND-01,17,provider assets,"public provider name logo title clearance",BLOCKED_BRAND,release/known-blockers.md

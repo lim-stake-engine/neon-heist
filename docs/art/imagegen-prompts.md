@@ -27,3 +27,31 @@ Extraction pass: `Remove only the gray-and-white checkerboard and replace it wit
 `Use case: stylized-concept. Asset type: isolated production character layer. Create Vex, an original clearly adult master thief, late twenties to thirties, composed and intelligent, in a practical tailored obsidian infiltration coat with champagne-metal stepped fasteners and subtle cyan optical tools. Premium stylized-realistic 3D render, full-body relaxed three-quarter pose facing toward the field, both hands visible and anatomically correct. Amber/cyan rim lighting, restrained magenta reflection. Exactly one adult character on genuine transparent alpha. No weapon, face-covering mask, sexualized pose, revealing clothing, extra anatomy, floating props, text, logo or watermark.`
 
 Extraction pass: `Remove only the gray-and-white checkerboard and replace it with genuine transparent alpha. Preserve Vex's exact adult identity, face, anatomy, hands, pose, hair, clothing, materials, lighting, scale, orientation and full-body framing. Clean hair edges; no halo, crop, floor, shadow, added object, text or watermark.`
+
+## Remediation 3.0 draft generation
+
+Date: 2026-09-10. Tool path: built-in image generation. Reference mode:
+`A_base_target.png` and `C_blackout_target.png` for the vault housing; binding
+`B_symbols_target.png` for each named symbol; `C_blackout_target.png` additionally
+for S. Every symbol was requested as a separate asset rather than a sheet crop.
+
+- `vault-housing-v1-source.png`: one deep vertical four-row vault housing, frontal
+  stylized 3D obsidian/gunmetal/champagne-brass construction, side shutter tracks,
+  circular crown actuator, transparent exterior, no symbols or UI.
+- `H1-v1-source.png`: binding B-family amber circular optical reactor/orb, stepped
+  champagne-gold clamps, isolated, readable at 44/56/128/256.
+- `H2-v1-source.png`: binding B-family faceted violet crystal obelisk in a small
+  champagne-gold art-deco pronged base, isolated and scale-tested.
+- `L1-v1-source.png`: binding B-family compact champagne-gold encrypted data
+  ingot with diagonal black-glass inset and restrained cyan optics.
+- `K-v1-source.png`: binding B-family horizontal broken-ring circuit Key with
+  offset contacts, cyan light bridge, long brass shaft, and three stepped teeth.
+- `S-v1-source.png`: binding B/C-family compact circular Blackout core with
+  smoked violet iris, broken outer ring, four clamps, and cyan optical accents.
+
+All prompts required one centered object, generous padding, consistent premium
+stylized 3D camera/materials, strong small-size silhouette, genuine alpha, and no
+checkerboard, text, logo, watermark, UI, floor, casino imagery, or extra object.
+K received an image-edit extraction pass that preserved exact geometry while
+replacing only the generated background. Runtime alpha cleanup used
+`tools/extract_generated_alpha.py`; no generative redesign occurs in that step.

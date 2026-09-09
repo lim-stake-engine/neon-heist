@@ -24,10 +24,11 @@ then follow the smallest relevant set of links.
 
 - [TZ 2.0](sources/neon-heist-tz-v2.md) — source inventory, authority, extraction,
   and links to the immutable raw snapshot.
+- [Remediation package 3.0](sources/remediation-v3.md) — rejected baseline,
+  R0–R5 repair contract, A/B/C targets, regressions, and acceptance matrix.
 
 ## Operations
 
 - [Wiki log](log.md) — append-only chronology of ingests, updates, queries, and
   lint passes.
 - [Repository schema](../AGENTS.md) — rules for maintaining this wiki.
-

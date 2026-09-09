@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "remediationRevision": "3.0",
+  "visualVersion": "NH-VIS-2.0",
+  "authority": "Neon_Heist_Remediation_TZ.md; math rules remain TZ2.0",
+  "referenceRole": "Binding art direction and object identity; not runtime atlases",
+  "references": {
+    "base": "references/A_base_target.png",
+    "symbols": "references/B_symbols_target.png",
+    "blackout": "references/C_blackout_target.png"
+  },
+  "game": {
+    "columns": 5,
+    "rows": 4,
+    "paylines": 20,
+    "vaultValues": [
+      0,
+      2,
+      3,
+      5,
+      8
+    ],
+    "bonusInitialVaults": [
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "groupOperation": "sum adjacent; highest applicable group once per line"
+  },
+  "layout": {
+    "desktop": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "units": "design",
+      "field": [
+        320,
+        244,
+        1280,
+        576
+      ],
+      "values": [
+        320,
+        172,
+        1280,
+        64
+      ],
+      "circuits": [
+        320,
+        828,
+        1280,
+        54
+      ],
+      "result": [
+        320,
+        892,
+        1280,
+        40
+      ],
+      "moneyControls": [
+        320,
+        952,
+        1280,
+        80
+      ],
+      "vex": [
+        1640,
+        244,
+        232,
+        660
+      ],
+      "vaultWidth": 240,
+      "vaultGap": 20,
+      "rowHeight": 128,
+      "rowGap": 12,
+      "verticalPadding": 14,
+      "innerWidth": 208,
+      "symbolVisibleLongestSide": [
+        112,
+        120
+      ]
+    },
+    "portrait": {
+      "viewport": [
+        390,
+        844
+      ],
+      "units": "CSS after safe-area",
+      "field": [
+        12,
+        216,
+        366,
+        288
+      ],
+      "values": [
+        12,
+        172,
+        366,
+        36
+      ],
+      "circuits": [
+        12,
+        512,
+        366,
+        36
+      ],
+      "result": [
+        12,
+        560,
+        366,
+        56
+      ],
+      "money": [
+        12,
+        624,
+        366,
+        52
+      ],
+      "controls": [
+        12,
+        688,
+        366,
+        80
+      ],
+      "vexVisible": false,
+      "vaultWidth": 68.4,
+      "vaultGap": 6,
+      "rowHeight": 64,
+      "rowGap": 4,
+      "verticalPadding": 10,
+      "symbolVisibleMax": [
+        56,
+        56
+      ]
+    },
+    "compact": {
+      "viewport": [
+        320,
+        568
+      ],
+      "units": "CSS after safe-area",
+      "field": [
+        8,
+        128,
+        304,
+        216
+      ],
+      "values": [
+        8,
+        92,
+        304,
+        28
+      ],
+      "circuits": [
+        8,
+        352,
+        304,
+        28
+      ],
+      "result": [
+        8,
+        388,
+        304,
+        40
+      ],
+      "money": [
+        8,
+        436,
+        304,
+        48
+      ],
+      "controls": [
+        8,
+        492,
+        304,
+        68
+      ],
+      "vexVisible": false,
+      "vaultWidth": 56,
+      "vaultGap": 6,
+      "rowHeight": 46,
+      "rowGap": 4,
+      "verticalPadding": 10,
+      "symbolVisibleMax": [
+        44,
+        44
+      ]
+    }
+  },
+  "symbols": [
+    {
+      "id": "H1",
+      "object": "amber optical core in broken ring",
+      "rejectedSubstitution": "diamond",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    },
+    {
+      "id": "H2",
+      "object": "asymmetric violet prism in mechanical cradle",
+      "rejectedSubstitution": "ruby",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    },
+    {
+      "id": "H3",
+      "object": "wide turquoise optical visor without face",
+      "rejectedSubstitution": "sapphire",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    },
+    {
+      "id": "H4",
+      "object": "L-shaped diagnostic instrument",
+      "rejectedSubstitution": "emerald",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    },
+    {
+      "id": "L1",
+      "object": "amber hex cartridge with faceted core and two dark clips",
+      "rejectedSubstitution": "pocket watch",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    },
+    {
+      "id": "L2",
+      "object": "round mint optical carrier with offset crescent",
+      "rejectedSubstitution": "gold bar",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    },
+    {
+      "id": "L3",
+      "object": "violet triangular carrier with round lens",
+      "rejectedSubstitution": "cash case",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    },
+    {
+      "id": "L4",
+      "object": "blue square carrier with one diagonal slot",
+      "rejectedSubstitution": "blueprint scroll",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    },
+    {
+      "id": "K",
+      "object": "electronic broken-ring key with three teeth",
+      "rejectedSubstitution": "arbitrary alternate key",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    },
+    {
+      "id": "S",
+      "object": "ivory six-tab iris with violet centre",
+      "rejectedSubstitution": "four-clamp power core",
+      "masterSize": [
+        2048,
+        2048
+      ],
+      "cleanExportSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "runtimeText": false
+    }
+  ],
+  "renderer": {
+    "stableSceneTree": true,
+    "wholeCanvasReelAnimation": false,
+    "wildRepresentation": "one continuous vertical optical mechanism, not four circles",
+    "rawSpecialsAbovePersistentWild": true,
+    "atlasFrameCoordinates": "integer; use individual named source images",
+    "visibleScaleSource": "trimmed content bounds",
+    "financialAuthority": "RGS; presentation cannot select paid outcome"
+  },
+  "reelTimingMs": {
+    "normal": {
+      "stops": [
+        1040,
+        1140,
+        1240,
+        1340,
+        1440
+      ],
+      "braking": 220,
+      "complete": 1800
+    },
+    "fast": {
+      "stops": [
+        540,
+        600,
+        660,
+        720,
+        780
+      ],
+      "braking": 140,
+      "complete": 1080
+    },
+    "reduced": {
+      "stops": [
+        160,
+        200,
+        240,
+        280,
+        320
+      ],
+      "motion": "crossfade",
+      "complete": 700
+    }
+  },
+  "qualityGate": {
+    "ownerScoreMin": 90,
+    "areaScoreMin": 4,
+    "automatedBeautyCertification": false,
+    "criticalDefectsAllowed": 0
+  },
+  "acceptance": "contracts/acceptance.csv"
+}

@@ -1,6 +1,6 @@
 import {
   authenticateWireSchema, bookSchema, endRoundWireSchema, playWireSchema, replayWireSchema,
-  roundCostMicro, toWireNumber, wireInteger, type GameBook, type WireRound
+  payoutMicro as bookPayoutMicro, roundCostMicro, toWireNumber, wireInteger, type GameBook, type WireRound
 } from "@neon-heist/contracts";
 import { BONUS_COST_MULTIPLIER, type Mode } from "@neon-heist/rules";
 
@@ -46,13 +46,18 @@ function parseBook(state: unknown): GameBook {
   throw new Error("UNKNOWN_ROUND_STATE");
 }
 
-function normalizeRound(round: WireRound): NormalizedRound {
+function normalizeRound(round: WireRound, expected?: { baseBetMicro: bigint; mode: Mode }): NormalizedRound {
   const book = parseBook(round.state);
   const mode = modeFromWire(round.mode);
   const costMultiplier = mode === "bonus" ? BONUS_COST_MULTIPLIER : 1;
   if (round.amount === undefined) throw new Error("ROUND_AMOUNT_REQUIRED");
   const baseBetMicro = wireInteger(round.amount, "round_amount");
   const payout = round.payout === undefined ? null : wireInteger(round.payout, "round_payout");
+  const start = book.events[0];
+  if (start?.type !== "round_start" || start.mode !== mode || start.costMultiplier !== costMultiplier) throw new Error("ROUND_BOOK_MODE_MISMATCH");
+  if (expected && (expected.mode !== mode || expected.baseBetMicro !== baseBetMicro)) throw new Error("ROUND_REQUEST_MISMATCH");
+  if (round.payoutMultiplier !== undefined && round.payoutMultiplier !== book.payoutMultiplier) throw new Error("ROUND_PAYOUT_MULTIPLIER_MISMATCH");
+  if (payout !== null && payout !== bookPayoutMicro(baseBetMicro, book.payoutMultiplier)) throw new Error("ROUND_PAYOUT_MISMATCH");
   return {
     id: String(round.betID), active: round.active, mode, baseBetMicro, costMultiplier,
     roundCostMicro: roundCostMicro(baseBetMicro, costMultiplier), payoutMicro: payout,
@@ -121,7 +126,7 @@ export class RgsClient {
   async play(baseBetMicro: bigint, mode: Mode): Promise<{ balance: NormalizedBalance; round: NormalizedRound }> {
     const body = { sessionID: this.sessionID, amount: toWireNumber(baseBetMicro, "base_bet"), mode: mode.toUpperCase() };
     const wire = playWireSchema.parse(await this.post("/wallet/play", body, true));
-    return { balance: { amountMicro: wireInteger(wire.balance.amount, "balance"), currency: wire.balance.currency }, round: normalizeRound(wire.round) };
+    return { balance: { amountMicro: wireInteger(wire.balance.amount, "balance"), currency: wire.balance.currency }, round: normalizeRound(wire.round, { baseBetMicro, mode }) };
   }
 
   async endRound(): Promise<NormalizedBalance> {

@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import fixture from "./fixtures/rgs/authenticate-active.json";
 import { RgsClient, normalizeRgsUrl, type Transport } from "@neon-heist/rgs-client";
+import { payoutMicro } from "@neon-heist/contracts";
+import { fixtureBonusBook } from "../apps/game/src/fixture";
 
 class QueueTransport implements Transport {
   calls: Array<{ input: string; init?: RequestInit }> = [];
@@ -26,7 +28,8 @@ describe("RGS boundary", () => {
     expect(result.jurisdiction.displayRTP).toBe(true);
   });
   it("sends base amount unchanged and uppercase wire mode for bonus", async () => {
-    const play = { balance: fixture.balance, round: { ...fixture.round, active: false, mode: "BONUS", amount: 100000 } };
+    const amount = 100_000n;
+    const play = { balance: fixture.balance, round: { ...fixture.round, active: false, mode: "BONUS", amount: Number(amount), payout: Number(payoutMicro(amount, fixtureBonusBook.payoutMultiplier)), payoutMultiplier: fixtureBonusBook.payoutMultiplier, state: fixtureBonusBook } };
     const transport = new QueueTransport([play]);
     const client = new RgsClient("fixture-session", "https://rgs.example.test", transport);
     await client.play(100_000n, "bonus");

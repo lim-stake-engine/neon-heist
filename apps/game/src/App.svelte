@@ -2,13 +2,14 @@
   import { onMount } from "svelte";
   import type { GameBook, GameEvent } from "@neon-heist/contracts";
   import { payoutMicro, roundCostMicro } from "@neon-heist/contracts";
-  import { replayBook } from "@neon-heist/replay-core";
-  import { fetchReplay, RgsClient, RgsError, type Jurisdiction, type Transport } from "@neon-heist/rgs-client";
+  import { replayBook, type ReplayState } from "@neon-heist/replay-core";
+  import { RoundController } from "@neon-heist/game-core";
+  import { fetchReplay, RgsClient, type Jurisdiction, type Transport } from "@neon-heist/rgs-client";
   import { BONUS_COST_MULTIPLIER, CAP_X100, type Mode, type RawGrid, type Vaults, type Win } from "@neon-heist/rules";
   import { selectDictionary, selectLocale, type Dictionary, type Locale } from "./i18n";
   import { AudioDirector } from "./audio";
   import { VaultScene } from "./scene";
-  import { playTimeline, timelineDuration } from "./timelines";
+  import { playTimeline } from "./timelines";
 
   type Tempo = "normal" | "fast" | "reduced";
   const params = new URLSearchParams(location.search);
@@ -21,9 +22,9 @@
   let social = params.get("social") === "true";
   let t: Dictionary = selectDictionary(locale, social);
   let state = "BOOT";
-  let balanceMicro = 1_000_000_000n;
+  let balanceMicro = 0n;
   let baseBetMicro = params.has("amount") && /^\d+$/.test(params.get("amount")!) ? BigInt(params.get("amount")!) * 1_000_000n : 1_000_000n;
-  let currency = params.get("currency") ?? "USD";
+  let currency = params.get("currency") ?? "";
   let payoutX100 = 0;
   let capReached = false;
   let capForfeited = 0;
@@ -46,7 +47,12 @@
     disabledAutoplay: true, disabledSlamstop: true, disabledSpacebar: false, disabledBuyFeature: false,
     displayNetPosition: false, displayRTP: false, displaySessionTimer: false, minimumRoundDuration: 0
   };
-  let live: RgsClient | null = null;
+  let controller: RoundController | null = null;
+  let betLevels: bigint[] = [];
+  let bonusReady = false;
+  let bonusPlayed = 0, bonusAwarded = 0, bonusRemaining = 0, bonusPayoutX100 = 0, spinPayoutX100 = 0;
+  let continueBonus: (() => void) | null = null;
+  let sessionSeconds = 0, sessionStartBalance: bigint | null = null;
   let audio: AudioDirector | undefined;
 
   const delayFor = (event: GameEvent) => tempo === "reduced" ? 120 : tempo === "fast" ? (event.type === "spin_result" ? 500 : 120) : (event.type === "spin_result" ? 900 : 180);
@@ -55,41 +61,49 @@
     RECONCILING: t.reconciling, BLOCKED: t.blocked, RECOVERING: t.loading, REPLAY_LOADING: t.replayLoading,
     REPLAY_READY: t.replayReady, REPLAY_PLAYING: t.replayPlaying, REPLAY_RESULT: t.replayResult
   }[state] ?? state);
-  const format = (micro: bigint) => new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(Number(micro) / 1_000_000);
+  const format = (micro: bigint) => {
+    const sign = micro < 0n ? "−" : ""; const absolute = micro < 0n ? -micro : micro;
+    const whole = absolute / 1_000_000n; const fraction = String(absolute % 1_000_000n).padStart(6, "0").replace(/0+$/, "");
+    const grouped = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(whole);
+    const number = `${sign}${grouped}${fraction ? `${locale === "ru" ? "," : "."}${fraction}` : ""}`;
+    return currency ? `${number} ${currency === "USD" ? "$" : currency}` : number;
+  };
   const modeCost = (mode: Mode) => roundCostMicro(baseBetMicro, mode === "bonus" ? BONUS_COST_MULTIPLIER : 1);
   const canAfford = (mode: Mode) => balanceMicro >= modeCost(mode);
 
-  async function displayBook(book: GameBook, startAfter = -1): Promise<void> {
-    replayBook(book, startAfter);
+  function hydrateSnapshot(snapshot: ReplayState): void {
+    if (snapshot.grid) grid = snapshot.grid;
+    vaults = snapshot.vaults; wins = [...snapshot.wins]; payoutX100 = snapshot.totalPayoutX100; spinPayoutX100 = snapshot.spinPayoutX100;
+    capReached = snapshot.stopReason === "cap"; capForfeited = snapshot.capForfeitedSpins;
+    bonusPlayed = snapshot.bonus?.played ?? 0; bonusAwarded = snapshot.bonus?.awarded ?? 0; bonusRemaining = snapshot.bonus?.remaining ?? 0; bonusPayoutX100 = snapshot.bonus?.payoutX100 ?? 0;
+    scene?.hydrate(snapshot.grid, snapshot.vaults, snapshot.wins);
+  }
+
+  async function displayBook(book: GameBook, startAfter = -1, onEventComplete: (index: number) => Promise<void> = async () => {}): Promise<void> {
+    hydrateSnapshot(replayBook(book, startAfter));
     for (const event of book.events) {
       if (event.index <= startAfter) continue;
       if (event.type === "spin_result") {
-        const revealId = event.phase === "base" ? "M01" : "M07";
-        const canvas = host.querySelector("canvas");
-        const revealMotion = canvas?.animate(tempo === "reduced"
-          ? [{ opacity: .72 }, { opacity: 1 }]
-          : [{ transform: "translateY(0)" }, { transform: "translateY(-4%)", offset: .07 }, { transform: "translateY(0)" }],
-          { duration: timelineDuration(revealId, tempo), easing: "cubic-bezier(.22,1,.36,1)" });
-        await playTimeline(revealId, tempo, (marker) => {
-          if (marker === "reels_start" || marker === "bonus_reels") audio?.play("reel_start", book.id + event.spinIndex);
-          if (marker.startsWith("reel_")) audio?.play("reel_stop", book.id + event.spinIndex + Number(marker.at(-1) ?? 0));
-          if (marker === "raw_readable") { grid = event.rawGrid; vaults = event.vaultBefore; scene?.draw(grid, vaults); }
-        });
-        revealMotion?.cancel();
+        grid = event.rawGrid; vaults = event.vaultBefore; scene?.hydrate(grid, vaults); audio?.play("reel_start", book.id + event.spinIndex);
+        await scene?.spinTo(event.rawGrid, tempo, (col) => audio?.play("reel_stop", book.id + event.spinIndex + col));
         if (event.scatterPositions.length) await playTimeline("M05", tempo, () => audio?.play("scatter_collect", book.id + event.spinIndex));
         const opens = event.keyChanges.some((change) => change.from === 0);
         const upgrades = event.keyChanges.some((change) => change.from !== 0);
-        const applyFinal = () => { vaults = event.vaultAfter; scene?.draw(grid, vaults, event.keyChanges.length === 0); };
+        const applyFinal = () => { vaults = event.vaultAfter; scene?.hydrate(grid, vaults); };
         if (opens || upgrades) {
-          await Promise.all([
-            opens ? playTimeline("M02", tempo, (marker) => { if (marker === "key_land") audio?.play("key_land", book.id + event.spinIndex); if (marker === "doors_open") audio?.play("vault_open"); if (marker === "wild_on") applyFinal(); }) : Promise.resolve(""),
-            upgrades ? playTimeline("M03", tempo, (marker) => { if (marker === "level_change") { audio?.play("vault_upgrade"); applyFinal(); } }) : Promise.resolve("")
-          ]);
+          audio?.play(opens ? "key_land" : "vault_upgrade", book.id + event.spinIndex);
+          await scene?.transitionVaults(event.vaultBefore, event.vaultAfter, tempo); applyFinal();
         } else applyFinal();
-        if (event.keyChanges.length && event.groups.length) await playTimeline("M04", tempo, (marker) => { if (marker === "bridge_join") { audio?.play("circuit_join"); scene?.draw(grid, vaults, true); } });
-        wins = event.wins; payoutX100 = event.totalPayoutX100;
-        continue;
-      } else if (event.type === "bonus_start") { vaults = event.vaults; audio?.play("blackout_enter", book.id); void audio?.setBlackout(true); await playTimeline("M06", tempo); }
+        if (event.keyChanges.length && event.groups.length) await playTimeline("M04", tempo, (marker) => { if (marker === "bridge_join") { audio?.play("circuit_join"); scene?.setCircuits(vaults, true); } });
+        wins = event.wins; payoutX100 = event.totalPayoutX100; spinPayoutX100 = event.spinCreditedX100;
+        bonusPlayed = event.counters?.played ?? bonusPlayed; bonusAwarded = event.counters?.awarded ?? bonusAwarded; bonusRemaining = event.counters?.remaining ?? bonusRemaining;
+        if (event.phase === "bonus") bonusPayoutX100 += event.spinCreditedX100;
+        scene?.highlightWin(wins[0] ?? null);
+      } else if (event.type === "bonus_start") {
+        vaults = event.vaults; bonusPlayed = 0; bonusAwarded = event.awarded; bonusRemaining = event.awarded; bonusPayoutX100 = 0;
+        scene?.hydrate(grid, vaults); audio?.play("blackout_enter", book.id); void audio?.setBlackout(true); await playTimeline("M06", tempo);
+        bonusReady = true; await new Promise<void>((resolve) => { continueBonus = resolve; }); continueBonus = null; bonusReady = false;
+      }
       else if (event.type === "bonus_extend") await playTimeline("M08", tempo, (marker) => { if (marker === "added") audio?.play("retrigger", book.id); });
       else if (event.type === "cap_reached") { capReached = true; capForfeited = event.forfeitedSpins; await playTimeline("M11", tempo, (marker) => { if (marker === "cap_visible") audio?.play("cap_end", book.id); }); }
       else if (event.type === "round_end") {
@@ -104,12 +118,12 @@
         }
       }
       else await new Promise((resolve) => setTimeout(resolve, delayFor(event)));
+      await onEventComplete(event.index);
     }
     replayBook(book);
   }
 
   async function initialize(): Promise<void> {
-    if (__FIXTURE_BUILD__) { state = "IDLE"; return; }
     const rgsUrl = params.get("rgs_url");
     if (replayMode) {
       state = "REPLAY_LOADING";
@@ -121,18 +135,20 @@
       activeBook = result.book; replayReady = true; state = "REPLAY_READY"; return;
     }
     const sessionID = params.get("sessionID");
-    if (!sessionID || !rgsUrl) throw new Error("Live mode requires Engine launch parameters");
-    state = "LOADING"; live = new RgsClient(sessionID, rgsUrl);
-    const auth = await live.authenticate();
-    balanceMicro = auth.balance.amountMicro; currency = auth.balance.currency; jurisdiction = auth.jurisdiction; social ||= jurisdiction.socialCasino; t = selectDictionary(locale, social);
-    baseBetMicro = auth.config.defaultBetMicro;
-    if (auth.round) {
-      state = "RECOVERING"; activeBook = auth.round.book;
-      const match = auth.round.cursor ? /^nh1:\d+:(\d+)$/.exec(auth.round.cursor) : null;
-      await displayBook(auth.round.book, match ? Number(match[1]) : -1);
-      if (auth.round.active) balanceMicro = (await live.endRound()).amountMicro;
-      state = "RESULT";
-    } else state = "IDLE";
+    if (!__FIXTURE_BUILD__ && (!sessionID || !rgsUrl)) throw new Error("Live mode requires Engine launch parameters");
+    const port = __FIXTURE_BUILD__
+      ? new (await import("./demo")).LocalRoundPort(params.get("fixture"))
+      : new RgsClient(sessionID!, rgsUrl!);
+    controller = new RoundController(port, { hydrate: hydrateSnapshot, play: displayBook });
+    controller.subscribe((view) => {
+      state = view.state; busy = !["IDLE","RESULT","BLOCKED"].includes(view.state);
+      if (view.balance) { balanceMicro = view.balance.amountMicro; currency = view.balance.currency; if (sessionStartBalance === null) sessionStartBalance = balanceMicro; }
+      if (view.config) { betLevels = view.config.betLevelsMicro; if (!view.round) baseBetMicro = betLevels.includes(baseBetMicro) ? baseBetMicro : view.config.defaultBetMicro; }
+      if (view.jurisdiction) { jurisdiction = view.jurisdiction; social ||= jurisdiction.socialCasino; t = selectDictionary(locale, social); if (jurisdiction.disabledTurbo && tempo === "fast") tempo = matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "normal"; }
+      if (view.round) { baseBetMicro = view.round.baseBetMicro; currency = view.round.currency; activeBook = controller?.currentRound?.book ?? null; }
+      errorMessage = view.lastError ? t.blocked : "";
+    });
+    await controller.boot();
   }
 
   onMount(() => {
@@ -151,52 +167,34 @@
       event.preventDefault(); void requestRound("base");
     };
     addEventListener("keydown", keydown);
-    return () => { disposed = true; removeEventListener("keydown", keydown); scene?.destroy(); audio?.dispose(); };
+    const timer = setInterval(() => { sessionSeconds += 1; }, 1000);
+    return () => { disposed = true; clearInterval(timer); removeEventListener("keydown", keydown); scene?.destroy(); audio?.dispose(); };
   });
 
   async function requestRound(mode: Mode) {
-    if (busy || (state !== "IDLE" && state !== "RESULT")) return;
-    busy = true; state = "REQUESTING"; errorMessage = ""; capReached = false; capForfeited = 0;
-    try {
-      if (__FIXTURE_BUILD__) {
-        const fixture = await import("./fixture");
-        activeBook = mode === "bonus"
-          ? (params.get("fixture") === "merge" ? fixture.fixtureMergeBook : params.get("fixture") === "cap" ? fixture.fixtureCapBook : fixture.fixtureBonusBook)
-          : fixture.fixtureBook;
-      } else {
-        if (!live) throw new Error("RGS is not authenticated");
-        const response = await live.play(baseBetMicro, mode); balanceMicro = response.balance.amountMicro; activeBook = response.round.book;
-      }
-      state = "PLAYING"; await displayBook(activeBook!);
-      if (!__FIXTURE_BUILD__ && live) balanceMicro = (await live.endRound()).amountMicro;
-      state = "RESULT";
-    } catch (error) {
-      if (error instanceof RgsError && error.ambiguous && live) {
-        state = "RECONCILING";
-        try {
-          const auth = await live.authenticate();
-          balanceMicro = auth.balance.amountMicro; currency = auth.balance.currency;
-          if (!auth.round) throw new Error("ROUND_STATUS_UNCERTAIN");
-          activeBook = auth.round.book;
-          const cursor = auth.round.cursor ? /^nh1:\d+:(\d+)$/.exec(auth.round.cursor) : null;
-          await displayBook(auth.round.book, cursor ? Number(cursor[1]) : -1);
-          if (auth.round.active) balanceMicro = (await live.endRound()).amountMicro;
-          state = "RESULT";
-        } catch { errorMessage = t.reconciling; state = "BLOCKED"; audio?.play("network_notice"); }
-      } else { errorMessage = t.blocked; state = "BLOCKED"; audio?.play("network_notice"); }
-    } finally { busy = false; }
+    if (!controller || busy || (state !== "IDLE" && state !== "RESULT")) return;
+    if (state === "RESULT") controller.acknowledgeResult();
+    capReached = false; capForfeited = 0; payoutX100 = 0; spinPayoutX100 = 0; wins = []; bonusPlayed = bonusAwarded = bonusRemaining = bonusPayoutX100 = 0;
+    await playTimeline("M12", tempo, () => { vaults = [0,0,0,0,0]; scene?.hydrate(grid, vaults, []); });
+    await controller.request(baseBetMicro, mode);
   }
 
   async function playReplay() {
     if (!activeBook || busy) return;
-    busy = true; state = "REPLAY_PLAYING"; await displayBook(activeBook); state = "REPLAY_RESULT"; busy = false;
+    busy = true; state = "REPLAY_PLAYING";
+    try { await displayBook(activeBook); state = "REPLAY_RESULT"; } catch { errorMessage = t.blocked; state = "BLOCKED"; }
+    finally { busy = false; }
   }
 
   function changeLocale(next: Locale) { locale = next; t = selectDictionary(next, social); saveSetting("locale", next); }
   async function toggleMute() { muted = !muted; saveSetting("muted", String(muted)); await audio?.setMuted(muted); }
   function updateVolumes() { audio?.setVolumes(musicVolume, effectsVolume); saveSetting("music", String(musicVolume)); saveSetting("effects", String(effectsVolume)); }
   function updateTempo() { saveSetting("tempo", tempo); }
-  function closeDialog() { dialog = null; }
+  function closeDialog() { dialog = null; scene?.highlightWin(null); }
+  function resumeBonus() { const resume = continueBonus; continueBonus = null; resume?.(); }
+  function setBet(event: Event) { baseBetMicro = BigInt((event.currentTarget as HTMLSelectElement).value); }
+  function focusOnMount(node: HTMLElement) { queueMicrotask(() => node.focus()); return {}; }
+  const sessionTime = () => `${String(Math.floor(sessionSeconds / 60)).padStart(2,"0")}:${String(sessionSeconds % 60).padStart(2,"0")}`;
 </script>
 
 <svelte:head><meta name="description" content="Neon Heist slot client" /></svelte:head>
@@ -212,14 +210,14 @@
     </nav>
   </header>
   {#if jurisdiction.displayRTP || jurisdiction.displaySessionTimer || jurisdiction.displayNetPosition}
-    <section class="jurisdiction"><span>{jurisdiction.displayRTP ? "RTP 96.50%" : ""}</span><span>{jurisdiction.displaySessionTimer ? "00:00" : ""}</span><span>{jurisdiction.displayNetPosition ? "Net 0.00" : ""}</span></section>
+    <section class="jurisdiction"><span>{jurisdiction.displayRTP ? "RTP —" : ""}</span><span>{jurisdiction.displaySessionTimer ? sessionTime() : ""}</span><span>{jurisdiction.displayNetPosition && sessionStartBalance !== null ? `Net ${format(balanceMicro - sessionStartBalance)}` : ""}</span></section>
   {/if}
-  <section class="status" class:cap={capReached} aria-live="polite"><span>{capReached ? `${t.maxReached} · ${capForfeited} ${t.stoppedSpins}` : statusLabel()}</span><strong>{payoutX100 / 100}× B</strong></section>
+  <section class="status" class:cap={capReached} aria-live="polite"><span>{capReached ? `${t.maxReached} · ${capForfeited} ${t.stoppedSpins}` : bonusAwarded ? `Blackout · ${bonusRemaining}/${bonusAwarded}` : statusLabel()}</span><strong>{payoutX100 / 100}× B</strong></section>
   <section class="vault-labels" aria-hidden="true">{#each vaults as value}<span>{value ? `${value}×` : t.locked}</span>{/each}</section>
   <div class="scene" bind:this={host} role="img" aria-label="Five vault reels with four rows each"></div>
-  <section class="readout" aria-live="polite"><span>{t.result}</span><strong>{format(payoutMicro(baseBetMicro, payoutX100))}</strong>{#if wins.length}<button class="details" on:click={() => dialog = "details"}>{t.details} · {wins.length}</button>{/if}</section>
+  <section class="readout" aria-live="polite"><span>{bonusAwarded ? `Blackout · ${bonusPlayed} / ${bonusAwarded} · spin ${spinPayoutX100 / 100}B` : t.result}</span><strong>{format(payoutMicro(baseBetMicro, bonusAwarded ? bonusPayoutX100 : payoutX100))}</strong>{#if wins.length}<button class="details" on:click={() => { dialog = "details"; scene?.highlightWin(wins[0] ?? null); }}>{t.details} · {wins.length}</button>{/if}</section>
   <footer>
-    <dl><div><dt>{t.balance}</dt><dd>{format(balanceMicro)}</dd></div><div><dt>{t.base}</dt><dd>{format(baseBetMicro)}</dd></div><div><dt>{t.cost}</dt><dd>{format(modeCost("base"))}</dd></div></dl>
+    <dl><div><dt>{t.balance}</dt><dd>{replayMode && !currency ? "—" : format(balanceMicro)}</dd></div><div><dt>{t.base}</dt><dd>{#if betLevels.length && state === "IDLE"}<select class="bet-select" value={String(baseBetMicro)} on:change={setBet}>{#each betLevels as level}<option value={String(level)}>{format(level)}</option>{/each}</select>{:else}{format(baseBetMicro)}{/if}</dd></div><div><dt>{t.cost}</dt><dd>{format(modeCost("base"))}</dd></div></dl>
     <div class="actions">
       {#if replayMode}
         <button class="buy" disabled={!replayReady || busy} on:click={playReplay}>{state === "REPLAY_RESULT" ? t.replayAgain : t.replayPlay}</button>
@@ -229,6 +227,7 @@
       {/if}
     </div>
   </footer>
+  {#if bonusReady}<div class="bonus-intro" role="dialog" aria-modal="true"><small>BLACKOUT</small><strong>{bonusAwarded}</strong><span>{t.spins}</span><button use:focusOnMount on:click={resumeBonus}>{locale === "ru" ? "Продолжить" : "Continue"}</button></div>{/if}
   {#if errorMessage}<div class="blocking" role="alert"><span>{errorMessage}</span><button on:click={() => location.reload()}>{t.retry}</button></div>{/if}
 </main>
 
@@ -251,7 +250,7 @@
         <div class="dialog-actions"><button on:click={closeDialog}>{t.cancel}</button><button on:click={() => { closeDialog(); void requestRound("bonus"); }}>{t.confirm} {format(modeCost("bonus"))}</button></div>
       {:else}
         <h2 id="dialog-title">{t.details}</h2>
-        <ol>{#each wins as win}<li>{t.line} {win.lineId} · {win.symbol} × {win.length} · {t.chain} {win.multiplier}× · {win.creditedX100 / 100}B</li>{/each}</ol>
+        <ol>{#each wins as win}<li><button class="win-line" on:click={() => scene?.highlightWin(win)}>{t.line} {win.lineId} · {win.symbol} × {win.length} · {t.chain} {win.multiplier}× · {win.creditedX100 / 100}B</button></li>{/each}</ol>
       {/if}
     </div>
   </div>

@@ -1,7 +1,50 @@
 {
-  "visualVersion": "NH-VIS-2.0",
+  "visualVersion": "NH-VIS-3.0-draft",
   "generatedBy": "OpenAI built-in image generation",
   "assets": [
+    {
+      "assetId": "VAULT_HOUSING_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/vault-housing-v1.png",
+      "sha256": "de1e080f18e7c063ac889d1f7de4bbee3c8b15f52c25e182cc641bf9ce7c7fab",
+      "sourceSize": [1024, 1536], "trimmedRect": [0, 0, 1024, 1536], "pivot": [0.5, 0.5],
+      "scaleProfile": "desktop/mobile", "atlas": null, "animationId": "M01-M04",
+      "acceptance": "DRAFT"
+    },
+    {
+      "assetId": "H1_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/H1-v1.png",
+      "sha256": "667887ff2e4f7bdc294379506d9d540a103f0bba91341962cb6a3b8c66256a2f",
+      "sourceSize": [1254, 1254], "trimmedRect": [0, 0, 1254, 1254], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+    },
+    {
+      "assetId": "H2_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/H2-v1.png",
+      "sha256": "a09aae42ac33ba232bc92f4176749ad2549f83dc80ad6eb11225a8ca949862c4",
+      "sourceSize": [1293, 1217], "trimmedRect": [0, 0, 1293, 1217], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+    },
+    {
+      "assetId": "L1_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/L1-v1.png",
+      "sha256": "ed3acb143f90d5b3ac18ed2a5378b931bd5b8a07322d227edfddfb6e7e53033e",
+      "sourceSize": [1254, 1254], "trimmedRect": [0, 0, 1254, 1254], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+    },
+    {
+      "assetId": "K_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/K-v1.png",
+      "sha256": "0c8255251d1a942d443cdf7f637582f686a45bad1ac7d727abe6a9f8eb202022",
+      "sourceSize": [1536, 1024], "trimmedRect": [0, 0, 1536, 1024], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M02", "acceptance": "DRAFT"
+    },
+    {
+      "assetId": "S_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/S-v1.png",
+      "sha256": "347b70278b309b15e4269c91e5d666e941dd69a1297c868251003079deed5680",
+      "sourceSize": [1269, 1239], "trimmedRect": [0, 0, 1269, 1239], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M05-M08", "acceptance": "DRAFT"
+    },
     {
       "assetId": "BG_BASE",
       "file": "apps/game/public/assets/art/vault-chamber-v1.png",

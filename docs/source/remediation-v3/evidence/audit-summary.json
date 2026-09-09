@@ -1,0 +1,48 @@
+{
+  "auditedCommit": "d1787c3026aad32a786b36bea8f5ccfdc800ffc6",
+  "auditDate": "2026-09-09",
+  "baseline": {
+    "install": "PASS",
+    "unitTests": {
+      "passed": 26,
+      "failed": 0,
+      "files": 7
+    },
+    "typeCheck": "PASS, 0 errors / 0 warnings",
+    "build": "PASS",
+    "pythonSelfTest": {
+      "vaultStates": 3125,
+      "fixtureBooks": 1,
+      "result": "PASS"
+    }
+  },
+  "newRegressions": {
+    "typescriptExpectedRejections": 5,
+    "typescriptFailuresOnBaseline": 5,
+    "pythonExpectedRejections": 3,
+    "pythonFailuresOnBaseline": 3
+  },
+  "handoffManifest": {
+    "entries": 304,
+    "matched": 295,
+    "missing": 9,
+    "mismatched": 0,
+    "missingArea": "math/output/draft"
+  },
+  "runtimeBrowserAudit": {
+    "status": "NOT_RUN",
+    "reason": "Cloud browser denied localhost with ERR_BLOCKED_BY_CLIENT; screenshots are user-supplied or repository evidence, not new audit captures."
+  },
+  "platformLive": "NOT_RUN",
+  "physicalDevices": "NOT_RUN",
+  "full100kMathReverification": "NOT_RUN; artifacts absent from checkout",
+  "officialReference": {
+    "repository": "https://github.com/engineio/ts-client",
+    "commit": "df9e126d79b3fe1ef353f4fac9c1699cd79a4d3e",
+    "read": [
+      "src/client.ts",
+      "src/types.ts"
+    ]
+  },
+  "officialWebsiteRefresh": "NOT_READ_CURRENT: web search unavailable/empty; direct docs returned403. Prior TZ2.0 sources dated Sept7-8 remain prior evidence, not refreshed approval."
+}

@@ -8,6 +8,12 @@ Money is held as `bigint` micro-units. Bet, mode cost, payout, and book payout
 multipliers remain distinct concepts; similarly named wire fields are not
 converted by guesswork.
 
+Normalization rejects a response when wire mode, amount, cost multiplier,
+payout multiplier, payout micro-units, or book lifecycle contradict the original
+request or each other. The replay reducer independently recomputes every spin's
+semantic result from its raw grid and incoming vault state, and rejects natural
+bonus entry without the required base-scatter trigger.
+
 Authentication and replay reads may use bounded safe retries. `play` and `end`
 are not blindly retried because an interrupted response may have followed a
 successful debit or state transition. After ambiguous play, the controller
@@ -25,4 +31,4 @@ blocker; see [Release status](release-status.md).
 - [Contract schemas](../packages/contracts/src/schemas.ts)
 - [RGS tests](../tests/rgs-client.test.ts)
 - [Controller tests](../tests/controller.test.ts)
-
+- [Audit regression tests](../tests/audit-regressions.test.ts)

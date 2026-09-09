@@ -1,30 +1,37 @@
 # Release status
 
-The current artifact is a locally verified release candidate, not a published,
-certified, or platform-approved game. This page is the canonical wiki location
-for mutable release status.
+Status: **WORK IN PROGRESS — remediation R0/R1 implemented, not accepted**.
 
-Locally verified work includes automated tests and type checks, production build,
-independent math-book validation, responsive browser captures, deterministic
-fixture mechanics, replay/recovery behavior, asset manifests, and handoff hashes.
-Exact results belong to the linked verification artifacts.
+The previous release-candidate claim and previous 79/100 art score were rejected
+by remediation package 3.0. No earlier screenshots, manifests, or local PASS
+labels may be used as acceptance evidence for the repaired build.
 
-External or acceptance work remains open:
+Verified locally on the remediation branch so far:
 
-- authorized Engine staging, real anonymized fixtures, and platform validator;
-- authenticated moderation/submission review;
-- physical iOS/Android performance and accessibility measurements;
-- provider identity, logo, title, and legal clearance;
-- refreshed commit-bound captures for the eventual submitted build;
-- final art-owner review and work needed to reach the internal art threshold.
+- R0 source snapshot and regression intake are present;
+- all five TypeScript audit regressions and all three Python integrity probes pass
+  without weakening their rejection invariants;
+- the TypeScript suite passes 31 tests, type/Svelte checks report no errors or
+  warnings, and the production build completes on Node 24;
+- production bundle inspection finds no QA fixture IDs or local provider class;
+- R1 uses one round controller for request, replay-prefix hydration, presentation
+  checkpoints, settlement, and bounded reconciliation;
+- a new 5×4 browser render was inspected at 1920×1080 and 390×844, but it is
+  engineering evidence only and does not satisfy the R3 art gate.
 
-The explicit blocker list is authoritative when this summary and release files
-differ. Math output remains draft while the publication marker exists.
+R2–R5 remain open. Most symbol art still uses rejected temporary atlas material,
+the complete A/B/C scene identity is not rebuilt, shared math probability identity
+is not yet reverified, the full 100k catalogs have not been rerun against the final
+implementation, and the acceptance matrix has not been completed.
+
+External staging, moderation, physical-device, brand/legal, and owner acceptance
+remain blocked as described in the blocker file. Math outputs remain draft while
+the publication marker exists.
 
 ## Sources and evidence
 
 - [Known blockers](../release/known-blockers.md)
 - [Verification report](../docs/implementation/verification.md)
-- [Reviewer guide](../release/reviewer-guide.md)
-- [Version record](../release/VERSIONS.json)
-- [Handoff manifest](../release/handoff-manifest.sha256)
+- [Remediation source page](sources/remediation-v3.md)
+- [Audit regression tests](../tests/audit-regressions.test.ts)
+- [New visual evidence](../docs/evidence/remediation/visual/)

@@ -13,8 +13,16 @@ authority for money or outcomes.
 
 The production data flow is Engine response → raw schema validation → normalized
 contract → controller/reducer → timeline → scene. Replay enters the same reducer
-without a live wallet. Fixture mode substitutes a deterministic local book only
-at the boundary and is excluded from the production bundle.
+without a live wallet. Fixture mode substitutes a deterministic local round port
+only at the boundary. It debits and credits a test ledger, exposes recovery state,
+and varies successive books. The implementation is dynamically imported only in
+a fixture build; the production bundle is checked for its class and scenario IDs.
+
+`RoundController` is the sole live round-cycle owner. Its read-only context binds
+book identity, mode, stake, currency, lifecycle, active status, and presentation
+cursor. The player hydrates the reducer prefix before resuming and advances the
+cursor only after each event's visual completion. Settlement is requested only
+when the Engine marks the round active; ambiguous play recovery is bounded.
 
 Rules and presentation have separate versions. Event records, not animation
 timing, determine final state; reduced motion and visibility pauses therefore do
@@ -25,4 +33,4 @@ not change round results.
 - [Implementation decisions](../docs/implementation/decisions.md)
 - [Workspace packages](../pnpm-workspace.yaml)
 - [Verification report](../docs/implementation/verification.md)
-
+- [Remediation regressions](../tests/audit-regressions.test.ts)

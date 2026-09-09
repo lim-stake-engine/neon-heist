@@ -23,3 +23,19 @@ explicitly unresolved.
 Confirmed the existing `master` branch, initial Git history, and configured
 origin. Removed the obsolete no-VCS blocker, linked the wiki from the repository
 README, and retained refreshed commit-bound captures as a later release task.
+
+## [2026-09-10] ingest | Remediation package 3.0
+
+Preserved and inspected the complete remediation package, including its manifest,
+R0–R5 specification, visual contract, acceptance matrix, regression probes,
+A/B/C targets, and rejected evidence. Added `sources/remediation-v3.md`, linked it
+from the index, and replaced the obsolete release-candidate claim in
+`release-status.md` and `overview.md`.
+
+## [2026-09-10] update | R0/R1 integrity and round-cycle remediation
+
+Recorded the repaired semantic replay checks, strict wire normalization,
+independent Python verification, controller-owned round context, fixture ledger,
+stable Pixi scene tree, and fresh browser evidence. Updated `architecture.md`,
+`rgs-and-recovery.md`, `math-and-validation.md`, `art-audio-ux.md`, and
+`release-status.md`; R2–R5 and all external acceptance gates remain open.

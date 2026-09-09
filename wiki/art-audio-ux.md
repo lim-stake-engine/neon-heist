@@ -1,10 +1,11 @@
 # Art, audio, and UX
 
-The browser uses original project-local runtime art: vault chamber, ten-symbol
-atlas, Key, Blackout core, and adult Vex character. Source-document images were
-used only as mood and material references. Runtime assets and their hashes are
-declared in manifests; rejected checkerboard-alpha passes remain audit-only and
-are not shipped.
+The previous runtime visual set was rejected. Remediation now binds the scene to
+the supplied A/B/C target references: five deep four-row vault housings, the
+specified H1–L4/K/S symbol family, persistent vertical Wild mechanisms, and Vex
+on the right. A generated replacement vault housing and H1 master are integrated
+as drafts after alpha cleanup; the remaining legacy atlas cells and old
+environment/character placement are temporary and cannot pass R3.
 
 Motion is expressed as M00–M12 timeline contracts with explicit durations,
 markers, and end states. Normal, fast, and reduced modes change presentation
@@ -13,9 +14,11 @@ synthesis at 98 BPM with separate base/Blackout layers, browser exports, variant
 selection, volume controls, mute, and a bounded voice pool.
 
 The UI has EN/RU normal and social dictionaries, unknown-language fallback,
-responsive 1920/390/320 layouts, exact 5×4 geometry, rules/settings/details and a
-purchase confirmation. Browser emulation evidence exists, but physical-device
-profiling and the internal art threshold have not passed; see
+responsive layouts, exact 5×4 geometry, rules/settings/details, a purchase
+confirmation, a gated Blackout intro, real fixture balance accounting, bet-level
+selection, and event-level win inspection. Fresh browser captures are remediation
+engineering evidence only; physical-device profiling and the art threshold have
+not passed. See
 [Release status](release-status.md).
 
 ## Sources and evidence
@@ -25,4 +28,4 @@ profiling and the internal art threshold have not passed; see
 - [Art manifest](../assets/manifest.json)
 - [Audio manifest](../assets/audio/manifest.json)
 - [Art acceptance matrix](../release/art-matrix.csv)
-
+- [Remediation visual contract](../docs/source/remediation-v3/contracts/visual-contract.json)

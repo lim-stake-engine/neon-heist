@@ -1,0 +1,36 @@
+Audit commit: d1787c3026aad32a786b36bea8f5ccfdc800ffc6
+Command: python3 regression/probe_math_integrity.py --repo <audited-checkout>
+Expected baseline: 3 failed rejection assertions; these must pass after repair.
+
+FFF
+======================================================================
+FAIL: test_rejects_duplicate_csv_id_and_missing_weight (__main__.MathIntegrityRegression.test_rejects_duplicate_csv_id_and_missing_weight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9a008846e4d6/Neon_Heist_Remediation_v3/regression/probe_math_integrity.py", line 69, in test_rejects_duplicate_csv_id_and_missing_weight
+    with self.assertRaises((ValueError, AssertionError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'AssertionError'>) not raised
+
+======================================================================
+FAIL: test_rejects_natural_bonus_without_trigger (__main__.MathIntegrityRegression.test_rejects_natural_bonus_without_trigger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9a008846e4d6/Neon_Heist_Remediation_v3/regression/probe_math_integrity.py", line 55, in test_rejects_natural_bonus_without_trigger
+    with self.assertRaises((ValueError, AssertionError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'AssertionError'>) not raised
+
+======================================================================
+FAIL: test_rejects_two_base_spins_in_one_paid_round (__main__.MathIntegrityRegression.test_rejects_two_base_spins_in_one_paid_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9a008846e4d6/Neon_Heist_Remediation_v3/regression/probe_math_integrity.py", line 46, in test_rejects_two_base_spins_in_one_paid_round
+    with self.assertRaises((ValueError, AssertionError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'AssertionError'>) not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.033s
+
+FAILED (failures=3)

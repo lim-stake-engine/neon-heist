@@ -3,5 +3,7 @@ dist/
 .vite/
 coverage/
 *.log
+__pycache__/
+*.pyc
 math/output/
 docs/evidence/tmp/

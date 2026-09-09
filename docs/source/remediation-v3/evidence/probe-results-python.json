@@ -1,0 +1,20 @@
+[
+  {
+    "probe": "two_base_spins_in_one_paid_base_round",
+    "invalid_accepted": true
+  },
+  {
+    "probe": "natural_bonus_without_base_spin_or_scatter_trigger",
+    "invalid_accepted": true
+  },
+  {
+    "probe": "duplicate_csv_id_and_missing_book_weight",
+    "invalid_accepted": true,
+    "result": {
+      "books": 2,
+      "totalWeight": 2,
+      "rtpFraction": "0/1",
+      "rtpPercent": "0.00000000"
+    }
+  }
+]

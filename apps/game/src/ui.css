@@ -123,6 +123,12 @@ main > :not(.vex) { position: relative; z-index: 1; }
 
 .blocking { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .blocking button { border: 1px solid #d56e99; border-radius: 8px; background: #2b1322; padding: 8px 12px; }
+.bet-select { max-width: 150px; border: 1px solid #3e8191; border-radius: 8px; background: #07131a; color: #fff; padding: 6px 8px; font: inherit; }
+.bonus-intro { position: fixed; z-index: 15; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; background: radial-gradient(circle at 50% 45%, #143743e8, #02050aef 58%); color: #f7e6bd; text-transform: uppercase; letter-spacing: .12em; }
+.bonus-intro small { color: #a789ff; font-weight: 900; }
+.bonus-intro strong { font-size: clamp(72px, 14vw, 160px); line-height: .9; text-shadow: 0 0 32px #3de0d0aa; }
+.bonus-intro button { min-width: 180px; min-height: 48px; margin-top: 18px; border: 1px solid #f3c878; border-radius: 12px; background: #122b31; color: #fff; font-weight: 800; }
+.win-line { width: 100%; border: 1px solid #294c58; border-radius: 8px; background: #091821; color: #dffcff; padding: 10px; text-align: left; }
 
 @media (max-width: 600px) {
   .dialog { padding: 20px; }

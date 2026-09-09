@@ -16,6 +16,26 @@ export const fixtureBook = bookSchema.parse({
   ]
 });
 
+function makeBaseBook(id: number, rawGrid: RawGrid) {
+  const reveal = resolveReveal(rawGrid, initialVaults);
+  return bookSchema.parse({ id, payoutMultiplier: reveal.totalPayoutX100, events: [
+    { index: 0, type: "round_start", schemaVersion: 1, rulesVersion: RULES_VERSION, mathVersion: "fixture-v1", mode: "base", costMultiplier: 1, capX100: CAP_X100 },
+    { index: 1, type: "spin_result", phase: "base", spinIndex: 0, rawGrid, vaultBefore: initialVaults, ...reveal, counters: null },
+    { index: 2, type: "round_end", payoutX100: reveal.totalPayoutX100, stopReason: reveal.capReached ? "cap" : "complete" }
+  ] });
+}
+
+const lossGrid: RawGrid = [
+  ["H1","L1","H3","L3"], ["H2","L2","H4","L4"], ["L3","H3","L1","H1"], ["L4","H4","L2","H2"], ["H2","L1","L4","H3"]
+];
+const smallWinGrid: RawGrid = [
+  ["L4","H1","L2","H3"], ["L4","H2","L1","H4"], ["L4","L2","H3","L1"], ["H2","L3","H4","L2"], ["L1","H4","L3","H2"]
+];
+const secondLossGrid: RawGrid = [
+  ["L1","H2","L4","H4"], ["H3","L2","H1","L3"], ["H4","L4","L2","H2"], ["L3","H1","H3","L1"], ["H2","L2","H4","L4"]
+];
+export const demoBaseBooks = [makeBaseBook(9101, lossGrid), makeBaseBook(9102, smallWinGrid), fixtureBook, makeBaseBook(9103, secondLossGrid), makeBaseBook(9104, lossGrid)] as const;
+
 const neutralGrid: RawGrid = [
   ["H2","L1","L3","H4"], ["L2","H3","L4","H1"], ["H4","L1","H2","L3"], ["L4","H3","L2","H1"], ["H2","L3","H4","L1"]
 ];

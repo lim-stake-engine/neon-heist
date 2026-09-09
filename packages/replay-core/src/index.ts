@@ -1,16 +1,24 @@
 import { gameEventSchema, type GameBook, type GameEvent } from "@neon-heist/contracts";
-import { BONUS_VAULT_START, CAP_X100, type Mode, type Vaults } from "@neon-heist/rules";
+import { BONUS_VAULT_START, CAP_X100, resolveReveal, scatterAward, type Mode, type RawGrid, type Vaults, type Win } from "@neon-heist/rules";
 
 export type ReplayState = {
   started: boolean; ended: boolean; mode: Mode | null; lastIndex: number; roundId: number | null;
   vaults: Vaults; totalPayoutX100: number; bonus: null | { source: "scatter" | "purchase"; played: number; awarded: number; remaining: number; payoutX100: number };
+  baseSpinSeen: boolean; lastSpinPhase: "base" | "bonus" | null; lastScatterCount: number;
+  grid: RawGrid | null; wins: readonly Win[]; spinPayoutX100: number; capForfeitedSpins: number;
   stopReason: "complete" | "cap" | null;
 };
 
 export const initialReplayState = (): ReplayState => ({
   started: false, ended: false, mode: null, lastIndex: -1, roundId: null,
-  vaults: [0, 0, 0, 0, 0], totalPayoutX100: 0, bonus: null, stopReason: null
+  vaults: [0, 0, 0, 0, 0], totalPayoutX100: 0, bonus: null,
+  baseSpinSeen: false, lastSpinPhase: null, lastScatterCount: 0,
+  grid: null, wins: [], spinPayoutX100: 0, capForfeitedSpins: 0, stopReason: null
 });
+
+function assertEqual(actual: unknown, expected: unknown, code: string): void {
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(code);
+}
 
 export function reduceEvent(state: ReplayState, untrusted: unknown): ReplayState {
   const event = gameEventSchema.parse(untrusted);
@@ -27,21 +35,28 @@ export function reduceEvent(state: ReplayState, untrusted: unknown): ReplayState
     case "bonus_start":
       if (!state.started || state.bonus) throw new Error("INVALID_BONUS_START");
       if (event.source === "purchase" && (state.mode !== "bonus" || event.awarded !== 8)) throw new Error("INVALID_PURCHASE_START");
+      if (event.source === "scatter" && (state.mode !== "base" || !state.baseSpinSeen || state.lastSpinPhase !== "base" || scatterAward(state.lastScatterCount) !== event.awarded)) throw new Error("INVALID_NATURAL_BONUS_START");
       if (event.vaults.some((value, i) => value !== BONUS_VAULT_START[i])) throw new Error("INVALID_BONUS_VAULTS");
       next.vaults = [...event.vaults];
       next.bonus = { source: event.source, played: 0, awarded: event.awarded, remaining: event.awarded, payoutX100: 0 };
       break;
     case "spin_result":
       if (!state.started) throw new Error("SPIN_BEFORE_START");
-      if (event.totalPayoutX100 < state.totalPayoutX100 || event.totalPayoutX100 > CAP_X100) throw new Error("INVALID_TOTAL");
       if (event.vaultBefore.some((value, i) => value !== state.vaults[i])) throw new Error("VAULT_SEQUENCE");
+      const resolved = resolveReveal(event.rawGrid, event.vaultBefore, state.totalPayoutX100);
+      for (const key of ["vaultAfter", "keyChanges", "scatterPositions", "groups", "wins", "spinRawX100", "spinCreditedX100", "totalPayoutX100", "capReached"] as const) {
+        assertEqual(event[key], resolved[key], `SPIN_MISMATCH_${key.toUpperCase()}`);
+      }
       next.vaults = [...event.vaultAfter]; next.totalPayoutX100 = event.totalPayoutX100;
+      next.grid = structuredClone(event.rawGrid); next.wins = structuredClone(event.wins); next.spinPayoutX100 = event.spinCreditedX100;
       if (event.phase === "base") {
-        if (event.spinIndex !== 0 || event.counters !== null) throw new Error("INVALID_BASE_COUNTERS");
+        if (state.mode !== "base" || state.baseSpinSeen || state.bonus || event.spinIndex !== 0 || event.counters !== null) throw new Error("INVALID_BASE_SPIN");
+        next.baseSpinSeen = true;
       } else {
         if (!state.bonus || !event.counters) throw new Error("BONUS_COUNTERS_REQUIRED");
         next.bonus = { ...state.bonus, ...event.counters, payoutX100: state.bonus.payoutX100 + event.spinCreditedX100 };
       }
+      next.lastSpinPhase = event.phase; next.lastScatterCount = event.scatterPositions.length;
       break;
     case "bonus_extend":
       if (!state.bonus) throw new Error("EXTEND_WITHOUT_BONUS");
@@ -49,12 +64,14 @@ export function reduceEvent(state: ReplayState, untrusted: unknown): ReplayState
       break;
     case "cap_reached":
       if (state.totalPayoutX100 !== CAP_X100) throw new Error("CAP_WITHOUT_TOTAL");
-      next.stopReason = "cap";
+      next.stopReason = "cap"; next.capForfeitedSpins = event.forfeitedSpins;
       break;
     case "bonus_end":
       if (!state.bonus || event.played !== state.bonus.played || event.bonusPayoutX100 !== state.bonus.payoutX100) throw new Error("INVALID_BONUS_END");
       break;
     case "round_end":
+      if (state.mode === "base" && !state.baseSpinSeen) throw new Error("MISSING_BASE_SPIN");
+      if (state.mode === "bonus" && !state.bonus) throw new Error("MISSING_PURCHASE_BONUS");
       if (event.payoutX100 !== state.totalPayoutX100) throw new Error("ROUND_TOTAL_MISMATCH");
       if (event.stopReason === "cap" && state.totalPayoutX100 !== CAP_X100) throw new Error("INVALID_CAP_END");
       next.ended = true; next.stopReason = event.stopReason;

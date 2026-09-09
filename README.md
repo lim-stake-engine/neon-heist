@@ -4,6 +4,8 @@ Neon Heist is a 5×4 fixed-line slot implementation for the Stake Engine contrac
 
 Current status: all locally executable work for Packages A–F is assembled. The browser has an isolated fixture build for deterministic QA; production mode never invents a payout and remains blocked until launched with a valid Engine session and confirmed wire fixtures. The 100k-per-mode math outputs pass local verification but remain explicitly non-publishable until Engine validation and risk approval.
 
+Project knowledge is maintained as an LLM Wiki. Start with [`wiki/index.md`](wiki/index.md); repository documentation rules and ingest/query/lint workflows are defined in [`AGENTS.md`](AGENTS.md). Raw source snapshots under `docs/source/` are immutable.
+
 ## Requirements
 
 - Node.js 24 or newer
@@ -68,6 +70,7 @@ Generation is deterministic from the versioned seed. The verifier independently 
 - `release` — reviewer guide, matrices, blockers and handoff hashes.
 - `docs/implementation` — requirements, decisions, verification, blockers and checkpoint.
 - `docs/source/tz-v2.0` — extracted source text, tables, images and internal render QA.
+- `wiki` — maintained, interlinked product knowledge and append-only documentation log.
 
 ## External release blockers
 

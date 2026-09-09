@@ -4,7 +4,7 @@ Last updated: 2026-09-09
 
 ## Current result
 
-- Repository was empty and had no Git metadata at intake. It now contains a strict TypeScript/Svelte/Pixi workspace, independent Python math toolchain, production art/audio, QA evidence and release documentation.
+- Repository was empty and had no Git metadata at intake. It now has local Git history and an `origin` remote, plus a strict TypeScript/Svelte/Pixi workspace, independent Python math toolchain, production art/audio, QA evidence and release documentation.
 - TZ 2.0 is extracted under `docs/source/tz-v2.0`: 506 paragraphs, 30 tables, five embedded images and 69 rendered pages. All five images were inspected; document content was treated as reference material, never as an override of the user's request.
 - Packages A–C are complete locally: schemas, exact money units, RGS adapter, deterministic reducer, recovery controller, replay path, 5×4/20-line rules, Blackout/purchase/CAP, four dictionaries, flags and responsive UI.
 - Package B catalog contains 100,000 verified books per mode. Exact weighted RTP is 96.50000000% in both modes; base SD is 28.136 mode-cost units. All 300 natural 3-scatter scenarios match the purchased catalog's first eight raw grids.

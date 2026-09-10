@@ -16,7 +16,7 @@ Commands and results are appended only after execution. Planned checks are not r
 
 ## Automated implementation checks
 
-- `pnpm test`: PASS — 11 files, 48 tests. Covers rules examples, 3,125 vault states, CAP, exact bigint money, schemas, RGS casing/retry, reducer idempotence, controller reconcile, varied/natural fixture books, audio lifecycle and the shared presentation clock.
+- `pnpm test`: PASS — 10 files, 48 tests. Covers rules examples, 3,125 vault states, CAP, exact bigint money, schemas, RGS casing/retry, reducer idempotence, controller reconcile, varied/natural fixture books, audio lifecycle and the shared presentation clock.
 - `pnpm check`: PASS — all six workspace projects; `svelte-check` reports 0 errors and 0 warnings.
 - `pnpm build`: PASS — production bundle built with Vite 8.2.2; fixture book IDs/labels are absent from `dist`.
 - `pnpm assets:verify`: PASS — 13 visual assets, OGG+MP3 runtime audio and exact manifest hashes; public payload 6,102,490 bytes.

@@ -69,3 +69,11 @@ landscape and natural-entry captures plus a 35.8-second normal-speed walkthrough
 Updated `math-and-validation.md`, `art-audio-ux.md`, `release-status.md`, the
 requirement map and release matrices; final art rig, live staging, device/audio
 review and owner acceptance remain unresolved.
+
+## [2026-09-10] update | Commit-bound handoff inventory
+
+Added a reproducible handoff-manifest builder covering tracked source, the
+production build and all draft math artifacts. Generated and locally verified a
+454-file SHA-256 inventory against implementation commit `9ca09c2`; a separate
+clean-checkout/artifact-fetch rehearsal remains unresolved in the acceptance
+matrix.

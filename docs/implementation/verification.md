@@ -31,6 +31,7 @@ Commands and results are appended only after execution. Planned checks are not r
 - CAP compatibility: PASS — base `63/268435456` (guide 1/1m–1/5m) and purchase `21/262144` (guide 1/10k–1/50k).
 - Session simulation: PASS — deterministic seed, 20,000 sessions each at 50/100/250 rounds; net, drawdown, no-Blackout and zero-streak distributions saved in `math/output/draft/session-report.json`.
 - Draft package manifest: PASS — 11 required artifacts, 15,195,267 bytes, individually hashed in `release/math-artifacts.json`.
+- Handoff manifest: PASS_LOCAL — tracked source, production-build and draft-math files are hashed against the source commit recorded in the manifest; `shasum -a 256 -c` passes. A separate clean-checkout/artifact-fetch rehearsal remains not run.
 - Publication/Engine validator: NOT RUN — `DRAFT_NOT_FOR_PUBLICATION` remains present.
 
 ## Browser and visual checks

@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "assets:verify": "node tools/verify_assets.mjs",
     "production:verify": "node tools/verify_production.mjs",
+    "handoff:manifest": "node tools/build_handoff_manifest.mjs",
     "math:verify": "python3 math/verify.py",
     "fixture": "pnpm --filter @neon-heist/game dev --mode fixture"
   },

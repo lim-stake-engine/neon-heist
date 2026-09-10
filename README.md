@@ -26,6 +26,8 @@ pnpm install --frozen-lockfile
 pnpm check
 pnpm test
 pnpm build
+pnpm assets:verify
+pnpm production:verify
 python3 math/verify.py
 ```
 
@@ -68,6 +70,14 @@ including retriggers. The verifier independently evaluates every reveal and
 does not import the generator evaluator. The 100k run, exact report, session
 risk checks and common-kernel proof are complete; platform validator, approval
 and math freeze remain external blockers.
+
+After reproducing both the production build and draft math directory, generate
+and verify the complete local handoff inventory with:
+
+```bash
+pnpm handoff:manifest
+shasum -a 256 -c release/handoff-manifest.sha256
+```
 
 ## Structure
 

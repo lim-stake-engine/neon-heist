@@ -15,6 +15,12 @@ For deterministic visual QA run `pnpm fixture` and open `http://127.0.0.1:5173/?
 5. Launch production only through authorized Engine parameters. Inspect authenticate, active-round resume, ambiguous play/end reconciliation and replay with session IDs removed from evidence.
 6. Complete `art-matrix.csv`, physical performance profiling and `mod-matrix.csv`; do not submit while any P0/P1 or required blocker remains.
 
+After rebuilding production and the draft math directory, run
+`pnpm handoff:manifest` and then
+`shasum -a 256 -c release/handoff-manifest.sha256`. The source commit recorded
+in the manifest is the exact implementation checkpoint used for the generated
+artifacts; this local hash check is not a clean-checkout rehearsal.
+
 Authoritative versions: rules `NH-RULES-2.0` from `math/config/rules.v1.json`;
 visuals `NH-VIS-3.0-draft`; audio `NH-AUD-1.1-draft`; engineering math
 `0.1.0-draft` pending platform validation and freeze. The mutable acceptance

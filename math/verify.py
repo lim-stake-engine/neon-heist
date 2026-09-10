@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import itertools
 import json
 import subprocess
@@ -21,6 +22,15 @@ PAYTABLE = {symbol: {int(length): value for length, value in values.items()} for
 LINES = tuple(tuple(line) for line in CONFIG["paylines"])
 CAP = int(CONFIG["capX100"])
 NEXT = {0: 2, 2: 3, 3: 5, 5: 8, 8: 8}
+EVENT_FIELDS = {
+    "round_start": {"index", "type", "schemaVersion", "rulesVersion", "mathVersion", "mode", "costMultiplier", "capX100"},
+    "bonus_start": {"index", "type", "source", "awarded", "vaults", "bonusScenarioId"},
+    "spin_result": {"index", "type", "phase", "spinIndex", "rawGrid", "vaultBefore", "vaultAfter", "keyChanges", "scatterPositions", "groups", "wins", "spinRawX100", "spinCreditedX100", "totalPayoutX100", "counters", "capReached"},
+    "bonus_extend": {"index", "type", "scatterCount", "added", "awardedAfter", "remainingAfter"},
+    "cap_reached": {"index", "type", "totalPayoutX100", "forfeitedSpins"},
+    "bonus_end": {"index", "type", "played", "bonusPayoutX100", "reason"},
+    "round_end": {"index", "type", "payoutX100", "stopReason"},
+}
 
 
 @dataclass(frozen=True)
@@ -54,6 +64,24 @@ def verify_grid(grid: Any) -> None:
             raise ValueError("GRID_SYMBOL")
         if column.count("K") > 1 or column.count("S") > 1:
             raise ValueError("GRID_SPECIAL_COUNT")
+
+
+def verify_exact_fields(event: dict[str, Any]) -> None:
+    kind = event.get("type")
+    if kind not in EVENT_FIELDS:
+        raise ValueError("UNKNOWN_EVENT")
+    if set(event) != EVENT_FIELDS[kind]:
+        raise ValueError(f"EVENT_FIELDS:{kind}")
+    if kind != "spin_result":
+        return
+    if any(set(change) != {"col", "from", "to"} for change in event["keyChanges"]):
+        raise ValueError("KEY_CHANGE_FIELDS")
+    if any(set(group) != {"id", "fromCol", "toCol", "multiplier"} for group in event["groups"]):
+        raise ValueError("GROUP_FIELDS")
+    if any(set(win) != {"lineId", "symbol", "length", "positions", "multiplier", "appliedGroupId", "rawX100", "creditedX100"} for win in event["wins"]):
+        raise ValueError("WIN_FIELDS")
+    if event["counters"] is not None and set(event["counters"]) != {"played", "awarded", "remaining"}:
+        raise ValueError("COUNTER_FIELDS")
 
 
 def independent_resolve(grid: list[list[str]], vault_before: list[int], total_before: int) -> dict[str, Any]:
@@ -135,6 +163,7 @@ def verify_book(book: dict[str, Any]) -> None:
     last_spin: dict[str, Any] | None = None
     cap_event_seen = False
     for index, event in enumerate(events):
+        verify_exact_fields(event)
         if event.get("index") != index:
             raise ValueError("EVENT_INDEX")
         kind = event.get("type")
@@ -235,8 +264,15 @@ def read_books(path: Path):
 
 def verify_catalog(books_path: Path, weights_path: Path, cost: int) -> dict[str, str | int]:
     books = {}
+    verified_event_streams: set[tuple[int, bytes]] = set()
     for book in read_books(books_path):
-        verify_book(book)
+        if set(book) != {"id", "events", "payoutMultiplier"} or not isinstance(book["id"], int) or book["id"] < 0:
+            raise ValueError("BOOK_SHAPE")
+        event_digest = hashlib.sha256(json.dumps(book["events"], sort_keys=True, separators=(",", ":")).encode()).digest()
+        stream_key = (book["payoutMultiplier"], event_digest)
+        if stream_key not in verified_event_streams:
+            verify_book(book)
+            verified_event_streams.add(stream_key)
         if book["id"] in books:
             raise ValueError("DUPLICATE_BOOK")
         books[book["id"]] = book
@@ -260,7 +296,7 @@ def verify_catalog(books_path: Path, weights_path: Path, cost: int) -> dict[str,
     if weighted_ids != set(books):
         raise ValueError("CSV_BOOK_SET")
     rtp = Fraction(weighted_payout, total_weight * 100 * cost)
-    return {"books": rows, "totalWeight": total_weight, "rtpFraction": f"{rtp.numerator}/{rtp.denominator}", "rtpPercent": f"{float(rtp) * 100:.8f}"}
+    return {"books": rows, "uniqueEventStreams": len(verified_event_streams), "totalWeight": total_weight, "rtpFraction": f"{rtp.numerator}/{rtp.denominator}", "rtpPercent": f"{float(rtp) * 100:.8f}"}
 
 
 def self_test() -> None:

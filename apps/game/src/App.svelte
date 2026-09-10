@@ -8,11 +8,13 @@
   import { BONUS_COST_MULTIPLIER, CAP_X100, ordinarySymbols, paylines, paytableX100, type Mode, type RawGrid, type Vaults, type Win } from "@neon-heist/rules";
   import { selectDictionary, selectLocale, type Dictionary, type Locale } from "./i18n";
   import { AudioDirector } from "./audio";
+  import { formatMicro } from "./money";
   import { VaultScene } from "./scene";
-  import { playTimeline } from "./timelines";
+  import { playTimeline, PresentationClock, type TimelineId } from "./timelines";
 
   type Tempo = "normal" | "fast" | "reduced";
   const params = new URLSearchParams(location.search);
+  const presentationClock = new PresentationClock();
   const readSetting = (key: string) => { try { return localStorage.getItem(`neon-heist.${key}`); } catch { return null; } };
   const saveSetting = (key: string, value: string) => { try { localStorage.setItem(`neon-heist.${key}`, value); } catch { /* optional storage must never block a round */ } };
   const readVolume = (key: string, fallback: number) => { const raw = readSetting(key); if (raw === null) return fallback; const value = Number(raw); return Number.isFinite(value) && value >= 0 && value <= 1 ? value : fallback; };
@@ -33,6 +35,7 @@
   let grid: RawGrid = [["H1","H3","L3","L2"],["H2","L2","L4","H1"],["H3","L3","H1","L1"],["H2","L1","L2","L3"],["H1","H4","L1","L4"]];
   let wins: Win[] = [];
   let busy = false;
+  let skipAllowed = false;
   let activeBook: GameBook | null = null;
   let replayMode = params.get("replay") === "true";
   let replayReady = false;
@@ -60,18 +63,17 @@
   let audio: AudioDirector | undefined;
 
   const delayFor = (event: GameEvent) => tempo === "reduced" ? 120 : tempo === "fast" ? (event.type === "spin_result" ? 500 : 120) : (event.type === "spin_result" ? 900 : 180);
+  async function present(id: TimelineId, onMarker: (name: string) => void = () => {}, allowFromStart = true) {
+    skipAllowed = allowFromStart;
+    try { return await playTimeline(id, tempo, onMarker, undefined, presentationClock); }
+    finally { skipAllowed = false; }
+  }
   const statusLabel = () => ({
     BOOT: t.loading, LOADING: t.loading, IDLE: t.idle, REQUESTING: t.requesting, PLAYING: t.playing, RESULT: t.resultState,
     RECONCILING: t.reconciling, BLOCKED: t.blocked, RECOVERING: t.loading, REPLAY_LOADING: t.replayLoading,
     REPLAY_READY: t.replayReady, REPLAY_PLAYING: t.replayPlaying, REPLAY_RESULT: t.replayResult
   }[state] ?? state);
-  const format = (micro: bigint) => {
-    const sign = micro < 0n ? "−" : ""; const absolute = micro < 0n ? -micro : micro;
-    const whole = absolute / 1_000_000n; const fraction = String(absolute % 1_000_000n).padStart(6, "0").replace(/0+$/, "");
-    const grouped = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(whole);
-    const number = `${sign}${grouped}${fraction ? `${locale === "ru" ? "," : "."}${fraction}` : ""}`;
-    return currency ? `${number} ${currency === "USD" ? "$" : currency}` : number;
-  };
+  const format = (micro: bigint) => formatMicro(micro, locale, currency);
   const modeCost = (mode: Mode) => roundCostMicro(baseBetMicro, mode === "bonus" ? BONUS_COST_MULTIPLIER : 1);
   const canAfford = (mode: Mode) => balanceMicro >= modeCost(mode);
 
@@ -89,16 +91,21 @@
       if (event.index <= startAfter) continue;
       if (event.type === "spin_result") {
         grid = event.rawGrid; vaults = event.vaultBefore; scene?.hydrate(grid, vaults); audio?.play("reel_start", book.id + event.spinIndex);
-        await scene?.spinTo(event.rawGrid, tempo, (col) => audio?.play("reel_stop", book.id + event.spinIndex + col));
-        if (event.scatterPositions.length) await playTimeline("M05", tempo, () => audio?.play("scatter_collect", book.id + event.spinIndex));
+        skipAllowed = !jurisdiction.disabledSlamstop;
+        try { await scene?.spinTo(event.rawGrid, tempo, (col) => audio?.play("reel_stop", book.id + event.spinIndex + col)); }
+        finally { skipAllowed = false; }
+        if (event.scatterPositions.length) await present("M05", () => audio?.play("scatter_collect", book.id + event.spinIndex), false);
         const opens = event.keyChanges.some((change) => change.from === 0);
         const upgrades = event.keyChanges.some((change) => change.from !== 0);
         const applyFinal = () => { vaults = event.vaultAfter; scene?.hydrate(grid, vaults); };
         if (opens || upgrades) {
           audio?.play(opens ? "key_land" : "vault_upgrade", book.id + event.spinIndex);
-          await scene?.transitionVaults(event.vaultBefore, event.vaultAfter, tempo); applyFinal();
+          skipAllowed = true;
+          try { await scene?.transitionVaults(event.vaultBefore, event.vaultAfter, tempo); }
+          finally { skipAllowed = false; }
+          applyFinal();
         } else applyFinal();
-        if (event.keyChanges.length && event.groups.length) await playTimeline("M04", tempo, (marker) => { if (marker === "bridge_join") { audio?.play("circuit_join"); scene?.setCircuits(vaults, true); } });
+        if (event.keyChanges.length && event.groups.length) await present("M04", (marker) => { if (marker === "bridge_join") { audio?.play("circuit_join"); scene?.setCircuits(vaults, true); } });
         wins = event.wins; payoutX100 = event.totalPayoutX100; spinPayoutX100 = event.spinCreditedX100;
         bonusPlayed = event.counters?.played ?? bonusPlayed; bonusAwarded = event.counters?.awarded ?? bonusAwarded; bonusRemaining = event.counters?.remaining ?? bonusRemaining;
         if (event.phase === "bonus") bonusPayoutX100 += event.spinCreditedX100;
@@ -106,21 +113,22 @@
       } else if (event.type === "bonus_start") {
         blackoutActive = true;
         vaults = event.vaults; bonusPlayed = 0; bonusAwarded = event.awarded; bonusRemaining = event.awarded; bonusPayoutX100 = 0;
-        scene?.hydrate(grid, vaults); audio?.play("blackout_enter", book.id); void audio?.setBlackout(true); await playTimeline("M06", tempo);
+        scene?.hydrate(grid, vaults); audio?.play("blackout_enter", book.id); void audio?.setBlackout(true); await present("M06");
         bonusReady = true; await new Promise<void>((resolve) => { continueBonus = resolve; }); continueBonus = null; bonusReady = false;
       }
-      else if (event.type === "bonus_extend") await playTimeline("M08", tempo, (marker) => { if (marker === "added") audio?.play("retrigger", book.id); });
-      else if (event.type === "cap_reached") { capReached = true; capForfeited = event.forfeitedSpins; await playTimeline("M11", tempo, (marker) => { if (marker === "cap_visible") audio?.play("cap_end", book.id); }); }
+      else if (event.type === "bonus_extend") await present("M08", (marker) => { if (marker === "added") audio?.play("retrigger", book.id); });
+      else if (event.type === "cap_reached") { capReached = true; capForfeited = event.forfeitedSpins; await present("M11", (marker) => { if (marker === "cap_visible") audio?.play("cap_end", book.id); if (marker === "skip_enabled") skipAllowed = true; }, false); }
       else if (event.type === "round_end") {
         blackoutActive = false;
         void audio?.setBlackout(false);
         const cost = book.events[0]?.type === "round_start" ? book.events[0].costMultiplier : 1;
         const ratio = event.payoutX100 / (100 * cost);
         if (event.stopReason !== "cap") {
-          if (ratio >= 100) { audio?.play("epic_end", book.id); await playTimeline("M09_EPIC", tempo); }
-          else if (ratio >= 50) { audio?.play("mega_end", book.id); await playTimeline("M09_MEGA", tempo); }
-          else if (ratio >= 20) { audio?.play("big_end", book.id); await playTimeline("M09_BIG", tempo); }
-          else if (ratio > 1) { audio?.play("payout_small", book.id); await playTimeline("M10", tempo); }
+          const endMarker = (marker: string) => { if (marker === "skip_enabled") skipAllowed = true; };
+          if (ratio >= 100) { audio?.play("epic_end", book.id); await present("M09_EPIC", endMarker, false); }
+          else if (ratio >= 50) { audio?.play("mega_end", book.id); await present("M09_MEGA", endMarker, false); }
+          else if (ratio >= 20) { audio?.play("big_end", book.id); await present("M09_BIG", endMarker, false); }
+          else if (ratio > 1) { audio?.play("payout_small", book.id); await present("M10"); }
         }
       }
       else await new Promise((resolve) => setTimeout(resolve, delayFor(event)));
@@ -160,7 +168,7 @@
   onMount(() => {
     let disposed = false;
     audio = new AudioDirector(); audio.setVolumes(musicVolume, effectsVolume); void audio.setMuted(muted);
-    scene = new VaultScene();
+    scene = new VaultScene(presentationClock);
     void scene.mount(host).then(async () => {
       if (disposed) return;
       scene?.draw(grid, vaults);
@@ -187,7 +195,7 @@
     };
     addEventListener("keydown", keydown);
     const timer = setInterval(() => { sessionSeconds += 1; }, 1000);
-    return () => { disposed = true; clearInterval(timer); removeEventListener("keydown", keydown); scene?.destroy(); audio?.dispose(); };
+    return () => { disposed = true; clearInterval(timer); removeEventListener("keydown", keydown); scene?.destroy(); presentationClock.dispose(); audio?.dispose(); };
   });
 
   async function requestRound(mode: Mode) {
@@ -195,7 +203,7 @@
     if (state === "RESULT") controller.acknowledgeResult();
     currentRoundCostMicro = modeCost(mode);
     capReached = false; capForfeited = 0; payoutX100 = 0; spinPayoutX100 = 0; wins = []; bonusPlayed = bonusAwarded = bonusRemaining = bonusPayoutX100 = 0;
-    await playTimeline("M12", tempo, () => { vaults = [0,0,0,0,0]; scene?.hydrate(grid, vaults, []); });
+    await present("M12", () => { vaults = [0,0,0,0,0]; scene?.hydrate(grid, vaults, []); });
     await controller.request(baseBetMicro, mode);
   }
 
@@ -214,7 +222,8 @@
   function closeDialog() { dialog = null; scene?.highlightWin(null); const target = returnFocus; returnFocus = null; queueMicrotask(() => target?.focus()); }
   function resumeBonus() { const resume = continueBonus; continueBonus = null; resume?.(); }
   function setBet(event: Event) { baseBetMicro = BigInt((event.currentTarget as HTMLSelectElement).value); }
-  function symbolAsset(id: string) { const version = id === "L1" || id === "S" ? "v2" : "v1"; return `/assets/art/remediation/${id}-${version}.png`; }
+  function symbolAsset(id: string) { const version = id === "L1" || id === "S" ? "v2" : "v1"; return `/assets/art/remediation/${id}-${version}.webp`; }
+  function fixtureHref(scenario: string) { const url = new URL(location.href); url.searchParams.set("fixture", scenario); url.searchParams.set("gallery", "true"); return `${url.pathname}${url.search}`; }
   function focusOnMount(node: HTMLElement) { queueMicrotask(() => node.focus()); return {}; }
   const sessionTime = () => `${String(Math.floor(sessionSeconds / 60)).padStart(2,"0")}:${String(sessionSeconds % 60).padStart(2,"0")}`;
 </script>
@@ -222,20 +231,20 @@
 <svelte:head><meta name="description" content="Neon Heist slot client" /></svelte:head>
 
 <main data-state={state} inert={dialog ? true : undefined} class:blocked={state === "BLOCKED" || state === "RECONCILING"} class:blackout={blackoutActive}>
-  <img class="vex" src="/assets/art/vex-master-v2.png" alt="" aria-hidden="true" />
+  <img class="vex" src="/assets/art/vex-master-v2.webp" alt="" aria-hidden="true" />
   <header>
-    <div><h1>{t.title}</h1>{#if __FIXTURE_BUILD__}<p class="prototype">{locale === "ru" ? "Технологическая сборка · fixture mode" : "Technology build · fixture mode"}</p>{/if}</div>
-    <nav aria-label="Service actions">
+    <div><h1>{t.title}</h1>{#if __FIXTURE_BUILD__}<p class="prototype">{t.technologyBuild}</p>{/if}</div>
+    <nav aria-label={t.serviceActions}>
       <button on:click={() => openDialog("rules")}>{t.rules}</button>
       <button on:click={() => openDialog("settings")}>{t.speed}</button>
       <button aria-label={muted ? t.unmute : t.mute} aria-pressed={!muted} on:click={toggleMute}>{muted ? "◉" : "◎"}</button>
     </nav>
   </header>
-  <section class="jurisdiction" aria-label="Session information"><span>{jurisdiction.displayRTP ? "RTP —" : ""}</span><span>{jurisdiction.displaySessionTimer ? sessionTime() : ""}</span><span>{jurisdiction.displayNetPosition && sessionStartBalance !== null ? `Net ${format(balanceMicro - sessionStartBalance)}` : ""}</span></section>
-  <section class="status" class:cap={capReached} aria-live="polite"><span>{capReached ? `${t.maxReached} · ${capForfeited} ${t.stoppedSpins}` : state === "RESULT" ? statusLabel() : bonusAwarded ? `Blackout · ${bonusRemaining}/${bonusAwarded}` : statusLabel()}</span><strong>{payoutX100 / 100}× B</strong></section>
+  <section class="jurisdiction" aria-label={t.sessionInformation}><span>{jurisdiction.displayRTP ? "RTP —" : ""}</span><span>{jurisdiction.displaySessionTimer ? sessionTime() : ""}</span><span>{jurisdiction.displayNetPosition && sessionStartBalance !== null ? `${t.net} ${format(balanceMicro - sessionStartBalance)}` : ""}</span></section>
+  <section class="status" class:cap={capReached} aria-live="polite"><span>{capReached ? `${t.maxReached} · ${capForfeited} ${t.stoppedSpins}` : state === "RESULT" ? statusLabel() : bonusAwarded ? `${t.bonusName} · ${bonusRemaining}/${bonusAwarded}` : statusLabel()}</span>{#if skipAllowed}<button class="skip" on:click={() => presentationClock.finish()}>{t.skip}</button>{/if}<strong>{payoutX100 / 100}× B</strong></section>
   <section class="vault-labels" aria-hidden="true">{#each vaults as value}<span>{value ? `${value}×` : t.locked}</span>{/each}</section>
-  <div class="scene" bind:this={host} role="img" aria-label="Five vault reels with four rows each"></div>
-  <section class="readout" aria-live="polite"><span>{bonusAwarded ? `Blackout · ${bonusPlayed} / ${bonusAwarded} · spin ${spinPayoutX100 / 100}B` : t.result}</span><strong>{format(payoutMicro(baseBetMicro, bonusAwarded ? bonusPayoutX100 : payoutX100))}</strong>{#if wins.length}<button class="details" on:click={() => { openDialog("details"); scene?.highlightWin(wins[0] ?? null); }}>{t.details} · {wins.length}</button>{/if}</section>
+  <div class="scene" bind:this={host} role="img" aria-label={t.reelsLabel}></div>
+  <section class="readout" aria-live="polite"><span>{bonusAwarded ? `${t.bonusName} · ${bonusPlayed} / ${bonusAwarded} · ${t.currentSpin} ${spinPayoutX100 / 100}B` : t.result}</span><strong>{format(payoutMicro(baseBetMicro, bonusAwarded ? bonusPayoutX100 : payoutX100))}</strong>{#if wins.length}<button class="details" on:click={() => { openDialog("details"); scene?.highlightWin(wins[0] ?? null); }}>{t.details} · {wins.length}</button>{/if}</section>
   <footer>
     <dl><div><dt>{t.balance}</dt><dd>{replayMode && !currency ? "—" : format(balanceMicro)}</dd></div><div><dt>{t.base}</dt><dd>{#if betLevels.length && state === "IDLE"}<select class="bet-select" value={String(baseBetMicro)} on:change={setBet}>{#each betLevels as level}<option value={String(level)}>{format(level)}</option>{/each}</select>{:else}{format(baseBetMicro)}{/if}</dd></div><div><dt>{t.cost}</dt><dd>{format(state === "IDLE" ? modeCost("base") : currentRoundCostMicro)}</dd></div></dl>
     <div class="actions">
@@ -247,9 +256,17 @@
       {/if}
     </div>
   </footer>
-  {#if bonusReady}<div class="bonus-intro" role="dialog" aria-modal="true"><small>BLACKOUT</small><strong>{bonusAwarded}</strong><span>{t.spins}</span><button use:focusOnMount on:click={resumeBonus}>{locale === "ru" ? "Продолжить" : "Continue"}</button></div>{/if}
+  {#if bonusReady}<div class="bonus-intro" role="dialog" aria-modal="true"><small>{t.bonusName.toUpperCase()}</small><strong>{bonusAwarded}</strong><span>{t.spins}</span><button use:focusOnMount on:click={resumeBonus}>{t.continue}</button></div>{/if}
   {#if errorMessage}<div class="blocking" role="alert"><span>{errorMessage}</span><button on:click={() => location.reload()}>{t.retry}</button></div>{/if}
 </main>
+
+{#if __FIXTURE_BUILD__ && params.get("gallery") === "true"}
+  <nav class="qa-gallery" aria-label="QA scenario gallery">
+    {#each ["base", "natural3", "natural4", "natural5", "retrigger", "merge", "cap"] as scenario}
+      <a class:active={(params.get("fixture") ?? "base") === scenario} href={fixtureHref(scenario)}>{scenario}</a>
+    {/each}
+  </nav>
+{/if}
 
 {#if dialog}
   <div class="backdrop" role="presentation" on:click|self={closeDialog}>

@@ -15,4 +15,7 @@ For deterministic visual QA run `pnpm fixture` and open `http://127.0.0.1:5173/?
 5. Launch production only through authorized Engine parameters. Inspect authenticate, active-round resume, ambiguous play/end reconciliation and replay with session IDs removed from evidence.
 6. Complete `art-matrix.csv`, physical performance profiling and `mod-matrix.csv`; do not submit while any P0/P1 or required blocker remains.
 
-Authoritative versions: rules `NH-RULES-2.0` from `math/config/rules.v1.json`; visuals `NH-VIS-2.0`; audio `NH-AUD-1.0`; engineering math `0.1.0-draft` pending freeze.
+Authoritative versions: rules `NH-RULES-2.0` from `math/config/rules.v1.json`;
+visuals `NH-VIS-3.0-draft`; audio `NH-AUD-1.1-draft`; engineering math
+`0.1.0-draft` pending platform validation and freeze. The mutable acceptance
+matrix is `release/acceptance.csv`; `PARTIAL` is not a pass.

@@ -1,0 +1,62 @@
+{
+  "status": "DRAFT_NOT_FOR_PUBLICATION",
+  "artifactDirectory": "math/output/draft",
+  "reproduce": "python3 math/generate_catalog.py --count 100000 --output math/output/draft",
+  "artifacts": [
+    {
+      "file": "books_base.jsonl.zst",
+      "bytes": 3434916,
+      "sha256": "6d2498847432e0e7fb1e3acd091ff58a1dc9e23e59a7361ed751f42f6531d7da"
+    },
+    {
+      "file": "books_bonus.jsonl.zst",
+      "bytes": 7252913,
+      "sha256": "0a66bcb484c001466d94f959e0825fd071da216a2ce7140433d4c16ec6835193"
+    },
+    {
+      "file": "lookUpTable_base_0.csv",
+      "bytes": 2115588,
+      "sha256": "157e590a6e783769f843b28e54e0b8912b570ad491947efbba507942ed263e83"
+    },
+    {
+      "file": "lookUpTable_bonus_0.csv",
+      "bytes": 2344366,
+      "sha256": "2020c0b10d04696d0c7f77bc894a8b49ae51552265922fea9b208ab855de9b45"
+    },
+    {
+      "file": "index.json",
+      "bytes": 513,
+      "sha256": "5723136f2232cb1b417d81f9d86cd960d4d33b4afbca267d21cb05ad6fd0508b"
+    },
+    {
+      "file": "rules.v1.json",
+      "bytes": 899,
+      "sha256": "cb0de4eda57506fcdf92daeab888333af592abef2fda818824b8ed4037c97c00"
+    },
+    {
+      "file": "shared_kernel.jsonl.zst",
+      "bytes": 42270,
+      "sha256": "002014475242a2b34c38893e1709b35ac7d960d4a524ca13e8e9826c7cc01ae3"
+    },
+    {
+      "file": "math-report.json",
+      "bytes": 1464,
+      "sha256": "dee4e4b866dce17b2ab0652817affd01131cc68452204524353086ea1ccdbe9c"
+    },
+    {
+      "file": "shared-scenario-report.json",
+      "bytes": 927,
+      "sha256": "6db685c14b01e49dbf184f1e14b4f6ffbbc1099ce0cb6ee34c3486a322862d07"
+    },
+    {
+      "file": "session-report.json",
+      "bytes": 1336,
+      "sha256": "d7480e738a9306027b6e5cc8207543a91db695762d352f79ee11cda9375cba9e"
+    },
+    {
+      "file": "DRAFT_NOT_FOR_PUBLICATION",
+      "bytes": 75,
+      "sha256": "b2d62a888d6cf10234efd3029c80c260da849a21d7de045c7795596e965798f1"
+    }
+  ]
+}

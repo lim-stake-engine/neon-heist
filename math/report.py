@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import subprocess
@@ -26,22 +27,33 @@ def read_books(path: Path):
 def report(path: Path, books_path: Path, cost: int) -> dict:
     rows = [(int(weight), int(payout)) for _, weight, payout in csv.reader(path.open(encoding="utf-8"))]
     weights_by_id = {int(simulation_id): int(weight) for simulation_id, weight, _ in csv.reader(path.open(encoding="utf-8"))}
-    book_flags = {}
     weighted_key_contribution = 0
+    weighted_bonus_contribution = 0
+    bonus_weight = 0
+    natural3_weight = 0
+    contribution_cache: dict[bytes, tuple[int, int, bool, bool]] = {}
     for book in read_books(books_path):
         weight = weights_by_id[book["id"]]
-        total_before = 0
-        key_contribution = 0
-        for event in book["events"]:
-            if event["type"] != "spin_result": continue
-            counterfactual = resolve(event["rawGrid"], event["vaultBefore"], total_before, apply_keys=False)
-            key_contribution += event["spinCreditedX100"] - counterfactual["spinCreditedX100"]
-            total_before = event["totalPayoutX100"]
+        digest = hashlib.sha256(json.dumps(book["events"], sort_keys=True, separators=(",", ":")).encode()).digest()
+        cached = contribution_cache.get(digest)
+        if cached is None:
+            total_before = 0
+            key_contribution = 0
+            for event in book["events"]:
+                if event["type"] != "spin_result": continue
+                counterfactual = resolve(event["rawGrid"], event["vaultBefore"], total_before, apply_keys=False)
+                key_contribution += event["spinCreditedX100"] - counterfactual["spinCreditedX100"]
+                total_before = event["totalPayoutX100"]
+            has_bonus = any(event["type"] == "bonus_start" for event in book["events"])
+            natural3 = any(event["type"] == "bonus_start" and event["source"] == "scatter" and event["awarded"] == 8 for event in book["events"])
+            bonus_contribution = next((event["bonusPayoutX100"] for event in book["events"] if event["type"] == "bonus_end"), 0)
+            cached = (key_contribution, bonus_contribution, has_bonus, natural3)
+            contribution_cache[digest] = cached
+        key_contribution, bonus_contribution, has_bonus, natural3 = cached
         weighted_key_contribution += weight * key_contribution
-        book_flags[book["id"]] = {
-            "bonus": any(event["type"] == "bonus_start" for event in book["events"]),
-            "natural3": any(event["type"] == "bonus_start" and event["source"] == "scatter" and event["awarded"] == 8 for event in book["events"]),
-        }
+        weighted_bonus_contribution += weight * bonus_contribution
+        bonus_weight += weight if has_bonus else 0
+        natural3_weight += weight if natural3 else 0
     total_weight = sum(weight for weight, _ in rows)
     weighted = sum(weight * payout for weight, payout in rows)
     mean_x100 = Fraction(weighted, total_weight)
@@ -69,10 +81,9 @@ def report(path: Path, books_path: Path, cost: int) -> dict:
         "quantiles": {name: quantile(q) for name, q in (("p50", Fraction(1,2)), ("p90", Fraction(9,10)), ("p95", Fraction(95,100)), ("p99", Fraction(99,100)), ("p999", Fraction(999,1000)))}
     }
     if cost == 1:
-        bonus_weight = sum(weights_by_id[book_id] for book_id, flags in book_flags.items() if flags["bonus"])
-        natural3_weight = sum(weights_by_id[book_id] for book_id, flags in book_flags.items() if flags["natural3"])
         result["naturalBlackoutRate"] = str(Fraction(bonus_weight, total_weight))
         result["naturalThreeScatterRate"] = str(Fraction(natural3_weight, total_weight))
+        result["bonusRtpContributionPercentagePoints"] = float(Fraction(weighted_bonus_contribution, total_weight))
     else:
         result["distributionB"] = {
             "below20Percent": float(probability(lambda p: p < 2_000) * 100),

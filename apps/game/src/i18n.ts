@@ -12,6 +12,8 @@ export interface Dictionary {
   music: string; effects: string;
   maxReached: string; stoppedSpins: string;
   mechanics: string; symbols: string; lines: string; information: string; upgrades: string; bonusRules: string; rtpPending: string;
+  technologyBuild: string; serviceActions: string; sessionInformation: string; reelsLabel: string;
+  continue: string; skip: string; net: string; bonusName: string; currentSpin: string;
 }
 
 const en: Dictionary = {
@@ -28,7 +30,9 @@ const en: Dictionary = {
   rulesP1: "Five reels, four rows and 20 fixed paylines. Wins pay left to right from the first reel. Only the highest combination on each line pays.",
   rulesP2: "A Key opens its reel as a Vault Wild. Adjacent open vaults form one circuit; their values add and the highest participating circuit multiplier applies once.",
   rulesP3: "Three, four or five Blackout symbols award 8, 10 or 12 free spins. A purchased Blackout costs 100 base bets. The round limit is 20,000 times the base bet.",
-  disclaimer: "The theoretical return describes many plays, not one session. Settlement follows the RGS result; browser animations and controls do not determine the payout."
+  disclaimer: "The theoretical return describes many plays, not one session. Settlement follows the RGS result; browser animations and controls do not determine the payout.",
+  technologyBuild: "Technology build · fixture mode", serviceActions: "Service actions", sessionInformation: "Session information",
+  reelsLabel: "Five vault reels with four rows each", continue: "Continue", skip: "Skip", net: "Net", bonusName: "Blackout", currentSpin: "spin"
 };
 
 const ru: Dictionary = {
@@ -45,7 +49,9 @@ const ru: Dictionary = {
   rulesP1: "Пять барабанов, четыре строки и 20 фиксированных линий. Совпадения оплачиваются слева направо от первого барабана. На линии учитывается только старшая комбинация.",
   rulesP2: "Ключ открывает весь барабан как Wild. Соседние сейфы образуют одну цепь; их значения складываются, а наибольший участвующий множитель применяется один раз.",
   rulesP3: "Три, четыре или пять Blackout дают 8, 10 или 12 бесплатных вращений. Покупка Blackout стоит 100 базовых ставок. Максимум раунда — 20 000 базовых ставок.",
-  disclaimer: "Теоретический возврат описывает большое число игр, а не отдельную сессию. Выплату определяет RGS; анимация и управление в браузере на неё не влияют."
+  disclaimer: "Теоретический возврат описывает большое число игр, а не отдельную сессию. Выплату определяет RGS; анимация и управление в браузере на неё не влияют.",
+  technologyBuild: "Технологическая сборка · режим фикстур", serviceActions: "Служебные действия", sessionInformation: "Информация о сессии",
+  reelsLabel: "Пять сейфовых барабанов по четыре строки", continue: "Продолжить", skip: "Пропустить", net: "Итог", bonusName: "Blackout", currentSpin: "вращение"
 };
 
 const socialEn: Dictionary = {

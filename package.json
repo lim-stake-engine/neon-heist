@@ -13,6 +13,8 @@
     "check": "pnpm -r check",
     "test": "vitest run",
     "test:watch": "vitest",
+    "assets:verify": "node tools/verify_assets.mjs",
+    "production:verify": "node tools/verify_production.mjs",
     "math:verify": "python3 math/verify.py",
     "fixture": "pnpm --filter @neon-heist/game dev --mode fixture"
   },

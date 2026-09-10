@@ -1,98 +1,88 @@
 {
   "visualVersion": "NH-VIS-3.0-draft",
   "generatedBy": "OpenAI built-in image generation",
+  "license": "Original project art; no third-party stock or samples",
+  "runtimeProfile": "webp-q88-alpha100",
   "assets": [
     {
-      "assetId": "VAULT_HOUSING_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/vault-housing-v1.png",
-      "sha256": "de1e080f18e7c063ac889d1f7de4bbee3c8b15f52c25e182cc641bf9ce7c7fab",
-      "sourceSize": [1024, 1536], "trimmedRect": [0, 0, 1024, 1536], "pivot": [0.5, 0.5],
-      "scaleProfile": "desktop/mobile", "atlas": null, "animationId": "M01-M04",
-      "acceptance": "DRAFT"
+      "assetId": "VAULT_HOUSING_DRAFT", "semanticId": "VAULT_HOUSING", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/vault-housing-v1.webp", "sha256": "68108736bd5b0e4fc6e732319b7ed6c6e76fb15d68f510dc65d3d7e13c8cbb9f",
+      "source": "assets/masters/remediation/vault-housing-v1-source.png", "licenseProvenance": "Original AI-assisted project art; prompt audit in docs/art/imagegen-prompts.md",
+      "sourceSize": [1024, 1536], "contentBounds": [113, 23, 800, 1454], "pivot": [0.5, 0.5],
+      "anchors": { "reel": [0.5, 0.5], "lock": [0.5, 0.12], "core": [0.5, 0.88], "contacts": [[0.05, 0.82], [0.95, 0.82]] },
+      "layers": ["housing-image", "runtime-reel-mask", "runtime-shutters", "runtime-core", "runtime-contacts"], "animationIds": ["M01", "M02", "M03", "M04"]
     },
     {
-      "assetId": "H1_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/H1-v1.png",
-      "sha256": "667887ff2e4f7bdc294379506d9d540a103f0bba91341962cb6a3b8c66256a2f",
-      "sourceSize": [1254, 1254], "trimmedRect": [0, 0, 1254, 1254], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+      "assetId": "H1_DRAFT", "semanticId": "H1", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/H1-v1.webp", "sha256": "a9189bd281c12712d83ee4ed51c779d6b6b67acbf4aa4b2aa2ccf7e9cea412b0",
+      "source": "assets/masters/remediation/H1-v1-source.png", "licenseProvenance": "Original AI-assisted project art", "sourceSize": [1254, 1254], "contentBounds": [90, 65, 1052, 1045], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01"]
     },
     {
-      "assetId": "H2_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/H2-v1.png",
-      "sha256": "a09aae42ac33ba232bc92f4176749ad2549f83dc80ad6eb11225a8ca949862c4",
-      "sourceSize": [1293, 1217], "trimmedRect": [0, 0, 1293, 1217], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+      "assetId": "H2_DRAFT", "semanticId": "H2", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/H2-v1.webp", "sha256": "00a2efccb5367623aee8fecf13dfde9b7700dbf7a64c0d801d112cc061087ecd",
+      "source": "assets/masters/remediation/H2-v1-source.png", "licenseProvenance": "Original AI-assisted project art", "sourceSize": [1293, 1217], "contentBounds": [66, 20, 1179, 1182], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01"]
     },
     {
-      "assetId": "H3_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/H3-v1.png",
-      "sha256": "c1c811f33c0d59f72082f62a41ffe1f2c175b0c78b959612119e3a0f4c092e9e",
-      "sourceSize": [1536, 1024], "trimmedRect": [0, 0, 1536, 1024], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+      "assetId": "H3_DRAFT", "semanticId": "H3", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/H3-v1.webp", "sha256": "db676053af0e28f3b85c0e062562a133f996c255e0073242b8d12c702586b8a7",
+      "source": "assets/masters/remediation/H3-v1-source.png", "licenseProvenance": "Original AI-assisted project art", "sourceSize": [1536, 1024], "contentBounds": [55, 28, 1431, 996], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01"]
     },
     {
-      "assetId": "H4_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/H4-v1.png",
-      "sha256": "1b8b4f000e41064f72905c5d8c36e050e5375f67b174fe1c9eaaa38bf502f08d",
-      "sourceSize": [1254, 1254], "trimmedRect": [0, 0, 1254, 1254], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+      "assetId": "H4_DRAFT", "semanticId": "H4", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/H4-v1.webp", "sha256": "761d6613b77e42d063bb1e81f82056a26fdfc8b31c78fdaf5761efc44cde400f",
+      "source": "assets/masters/remediation/H4-v1-source.png", "licenseProvenance": "Original AI-assisted project art", "sourceSize": [1254, 1254], "contentBounds": [0, 57, 1198, 1197], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01"]
     },
     {
-      "assetId": "L1_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/L1-v2.png",
-      "sha256": "ac90f04bef3fe3fe47edc17d84fffe43f1ed0e1a2b54a26f25519eeff555072b",
-      "sourceSize": [1312, 1199], "trimmedRect": [0, 0, 1312, 1199], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+      "assetId": "L1_DRAFT", "semanticId": "L1", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/L1-v2.webp", "sha256": "5e9b2b23c7391426963b9732589af84f5059aede4f71d2eb040ab07d89f4aa85",
+      "source": "assets/masters/remediation/L1-v2-source.png", "licenseProvenance": "Original AI-assisted project art; v1 retained only as rejected source evidence", "sourceSize": [1312, 1199], "contentBounds": [31, 49, 1077, 1150], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01"]
     },
     {
-      "assetId": "L2_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/L2-v1.png",
-      "sha256": "c152537bd142a94af864044ceca5ff2c45a0067c8c2bff361032ec7d4252c08f",
-      "sourceSize": [1310, 1201], "trimmedRect": [0, 0, 1310, 1201], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+      "assetId": "L2_DRAFT", "semanticId": "L2", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/L2-v1.webp", "sha256": "bfb40538b831d08cab2c420bcf42c863fb7a475337616971c409c22faaa49073",
+      "source": "assets/masters/remediation/L2-v1-source.png", "licenseProvenance": "Original AI-assisted project art", "sourceSize": [1310, 1201], "contentBounds": [0, 21, 1257, 1132], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01"]
     },
     {
-      "assetId": "L3_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/L3-v1.png",
-      "sha256": "cdbf4c4ee695d79b92d2d4e79591690616bd5070ecff83197181dcb5cdea2eb2",
-      "sourceSize": [1369, 1149], "trimmedRect": [0, 0, 1369, 1149], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+      "assetId": "L3_DRAFT", "semanticId": "L3", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/L3-v1.webp", "sha256": "f4463b47cffb3c85d459e5a0c4d52e52cc69aa0e626e95a547a1dc3de805049a",
+      "source": "assets/masters/remediation/L3-v1-source.png", "licenseProvenance": "Original AI-assisted project art", "sourceSize": [1369, 1149], "contentBounds": [0, 20, 1339, 1129], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01"]
     },
     {
-      "assetId": "L4_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/L4-v1.png",
-      "sha256": "67e7200304b151b3f1fbdff8664f2c8c96632e934cf8f15bdbc17c91e37fac83",
-      "sourceSize": [1254, 1254], "trimmedRect": [0, 0, 1254, 1254], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+      "assetId": "L4_DRAFT", "semanticId": "L4", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/L4-v1.webp", "sha256": "6a99f3f9d4f60569ed5606828b72f5bd9e3eac8ada9f4c94a680b91bf3ced3ff",
+      "source": "assets/masters/remediation/L4-v1-source.png", "licenseProvenance": "Original AI-assisted project art", "sourceSize": [1254, 1254], "contentBounds": [161, 134, 931, 931], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01"]
     },
     {
-      "assetId": "K_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/K-v1.png",
-      "sha256": "0c8255251d1a942d443cdf7f637582f686a45bad1ac7d727abe6a9f8eb202022",
-      "sourceSize": [1536, 1024], "trimmedRect": [0, 0, 1536, 1024], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M02", "acceptance": "DRAFT"
+      "assetId": "K_DRAFT", "semanticId": "K", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/K-v1.webp", "sha256": "7569fe87df1eb05719c35245cfdbed5112aeda2c37288bb447c30d52d2a5b661",
+      "source": "assets/masters/remediation/K-v1-source.png", "licenseProvenance": "Original AI-assisted project art; alpha extraction source retained", "sourceSize": [1536, 1024], "contentBounds": [107, 79, 1405, 936], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5], "travelOrigin": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01", "M02", "M03"]
     },
     {
-      "assetId": "S_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/S-v2.png",
-      "sha256": "ca22f7920ecfdfaf3616a74ebfe9307ffd207b5cae972064f0b3cd05e60288c9",
-      "sourceSize": [1302, 1208], "trimmedRect": [0, 0, 1302, 1208], "pivot": [0.5, 0.5],
-      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M05-M08", "acceptance": "DRAFT"
+      "assetId": "S_DRAFT", "semanticId": "S", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/remediation/S-v2.webp", "sha256": "5d428405e3ac0df3fc1c4fe7c4a570a1a46496dbd0ff12e66fad7bcc0dc08648",
+      "source": "assets/masters/remediation/S-v2-source.png", "licenseProvenance": "Original AI-assisted project art; rejected four-clamp and eight-petal attempts retained only as source evidence", "sourceSize": [1302, 1208], "contentBounds": [172, 86, 955, 1017], "pivot": [0.5, 0.5],
+      "anchors": { "cellCenter": [0.5, 0.5] }, "layers": ["isolated-symbol"], "animationIds": ["M01", "M05", "M06", "M08"]
     },
     {
-      "assetId": "BG_BASE",
-      "file": "apps/game/public/assets/art/vault-chamber-v1.png",
-      "sha256": "0a125b80ad03887fce7387af605acb90fec4f199a1a7e8bdb28855b88d035311",
-      "sourceSize": [1672, 941], "trimmedRect": [0, 0, 1672, 941], "pivot": [0.5, 0.5],
-      "scaleProfile": "desktop-cover/mobile-cover", "atlas": null, "animationId": null
+      "assetId": "BG_BASE_DRAFT", "semanticId": "ENVIRONMENT_BASE", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/vault-chamber-v1.webp", "sha256": "f85296045437c08fad1e037e688b70fb27cff5a4120857859a44fe42a695f85e",
+      "source": "assets/masters/vault-chamber-v1.png", "licenseProvenance": "Original AI-assisted project art", "sourceSize": [1672, 941], "contentBounds": [0, 0, 1672, 941], "pivot": [0.5, 0.5],
+      "anchors": { "fieldCenter": [0.5, 0.52] }, "layers": ["flattened-environment-draft"], "animationIds": ["M00", "M06"]
     },
     {
-      "assetId": "CHAR_VEX_IDLE",
-      "file": "apps/game/public/assets/art/vex-master-v2.png",
-      "sha256": "c8cea8cb900eb48656de2d6e9859ffafd7e210fe9c21c345daa2e574017dbb1a",
-      "sourceSize": [1024, 1536], "trimmedRect": [0, 0, 1024, 1536], "pivot": [0.5, 1],
-      "scaleProfile": "desktop", "atlas": null, "animationId": "M00"
+      "assetId": "CHAR_VEX_IDLE_DRAFT", "semanticId": "VEX_IDLE", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/vex-master-v2.webp", "sha256": "344329931af3bdd21777256bb192ab7ca37c1b5ffb77d56b80bfaecd4b8634b3",
+      "source": "assets/masters/vex-master-v2.png", "licenseProvenance": "Original AI-assisted project art; checkerboard attempt retained only as rejected source", "sourceSize": [1024, 1536], "contentBounds": [41, 0, 971, 1516], "pivot": [0.5, 1],
+      "anchors": { "feet": [0.5, 0.99] }, "layers": ["flattened-character-draft"], "animationIds": ["M00"]
     }
   ]
 }

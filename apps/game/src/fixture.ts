@@ -83,27 +83,30 @@ function makeRetriggerBook() {
 }
 export const fixtureRetriggerBook = makeRetriggerBook();
 
-const naturalThreeGrid: RawGrid = [
-  ["S","H1","L2","H3"], ["H2","L2","H3","L4"], ["S","L1","H2","L3"], ["L4","H3","L2","H1"], ["S","L3","H4","L1"]
-];
-function makeNaturalThreeBook() {
-  const base = resolveReveal(naturalThreeGrid, initialVaults);
+function naturalGrid(scatterCount: 3 | 4 | 5): RawGrid {
+  return neutralGrid.map((column, col) => col < scatterCount ? ["S", ...column.slice(1)] : [...column]) as unknown as RawGrid;
+}
+function makeNaturalBook(id: number, scatterCount: 3 | 4 | 5) {
+  const rawGrid = naturalGrid(scatterCount), awarded = ({ 3: 8, 4: 10, 5: 12 } as const)[scatterCount];
+  const base = resolveReveal(rawGrid, initialVaults);
   const events: unknown[] = [
     { index: 0, type: "round_start", schemaVersion: 1, rulesVersion: RULES_VERSION, mathVersion: "fixture-v1", mode: "base", costMultiplier: 1, capX100: CAP_X100 },
-    { index: 1, type: "spin_result", phase: "base", spinIndex: 0, rawGrid: naturalThreeGrid, vaultBefore: initialVaults, ...base, counters: null },
-    { index: 2, type: "bonus_start", source: "scatter", awarded: 8, vaults: [0,0,2,0,0], bonusScenarioId: "fixture-natural3-9105" }
+    { index: 1, type: "spin_result", phase: "base", spinIndex: 0, rawGrid, vaultBefore: initialVaults, ...base, counters: null },
+    { index: 2, type: "bonus_start", source: "scatter", awarded, vaults: [0,0,2,0,0], bonusScenarioId: `fixture-natural${scatterCount}-${id}` }
   ];
   let vaults: Vaults = [0,0,2,0,0], total = base.totalPayoutX100, played = 0;
-  while (played < 8) {
+  while (played < awarded) {
     played += 1; const reveal = resolveReveal(neutralGrid, vaults, total);
-    events.push({ index: events.length, type: "spin_result", phase: "bonus", spinIndex: played, rawGrid: neutralGrid, vaultBefore: vaults, ...reveal, counters: { played, awarded: 8, remaining: 8 - played } });
+    events.push({ index: events.length, type: "spin_result", phase: "bonus", spinIndex: played, rawGrid: neutralGrid, vaultBefore: vaults, ...reveal, counters: { played, awarded, remaining: awarded - played } });
     vaults = reveal.vaultAfter; total = reveal.totalPayoutX100;
   }
   events.push({ index: events.length, type: "bonus_end", played, bonusPayoutX100: total - base.totalPayoutX100, reason: "complete" });
   events.push({ index: events.length, type: "round_end", payoutX100: total, stopReason: "complete" });
-  return bookSchema.parse({ id: 9105, payoutMultiplier: total, events });
+  return bookSchema.parse({ id, payoutMultiplier: total, events });
 }
-export const fixtureNaturalThreeBook = makeNaturalThreeBook();
+export const fixtureNaturalThreeBook = makeNaturalBook(9105, 3);
+export const fixtureNaturalFourBook = makeNaturalBook(9107, 4);
+export const fixtureNaturalFiveBook = makeNaturalBook(9108, 5);
 export const demoBaseBooks = [
   makeBaseBook(9101, lossGrid), makeBaseBook(9102, smallWinGrid), fixtureBook,
   makeBaseBook(9103, secondLossGrid), makeBaseBook(9104, lossGrid), makeBaseBook(9106, lossGrid),

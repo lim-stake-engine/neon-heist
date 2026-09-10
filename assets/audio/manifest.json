@@ -10,11 +10,12 @@
   "mixTarget": { "integratedLufs": -18, "truePeakDb": -1 },
   "measuredBaseOgg": { "integratedLufs": -18.02, "truePeakDb": -8.53, "loudnessRangeLu": 0.60 },
   "music": {
-    "base": { "master": "masters/music_base_98bpm.wav", "browser": "apps/game/public/assets/audio/music_base_98bpm.ogg", "sha256": "b96183724e99f20edd92a2910ef5a4ae49a28f8feda3378340507deeb2cd3781" },
-    "blackoutStem": { "master": "masters/music_blackout_stem_98bpm.wav", "browser": "apps/game/public/assets/audio/music_blackout_stem_98bpm.ogg", "sha256": "0bcad3a79089ce99b5a190bc28317d4e72e1b76d17dba73264a67f7ded507719" }
+    "base": { "master": "masters/music_base_98bpm.wav", "browser": "apps/game/public/assets/audio/music_base_98bpm.ogg", "sha256": "b96183724e99f20edd92a2910ef5a4ae49a28f8feda3378340507deeb2cd3781", "fallback": "apps/game/public/assets/audio/music_base_98bpm.mp3", "fallbackSha256": "f69d49de44e7d920041b06236794902c603a2762fca56195880cebd1ba6ed77d" },
+    "blackoutStem": { "master": "masters/music_blackout_stem_98bpm.wav", "browser": "apps/game/public/assets/audio/music_blackout_stem_98bpm.ogg", "sha256": "0bcad3a79089ce99b5a190bc28317d4e72e1b76d17dba73264a67f7ded507719", "fallback": "apps/game/public/assets/audio/music_blackout_stem_98bpm.mp3", "fallbackSha256": "87ce19dec97956270a64fe7a12560a26994f59d2441e435b640fbf912695814e" }
   },
   "requiredSoundIds": ["ui_click","ui_cancel","reel_start","reel_stop","key_land","vault_open","vault_upgrade","circuit_join","scatter_collect","blackout_enter","retrigger","payout_tick","payout_small","big_end","mega_end","epic_end","cap_end","network_notice"],
   "threeVariantIds": ["ui_click","reel_stop","key_land","payout_tick"],
   "runtimeVoiceLimit": 16,
+  "browserFormats": ["ogg-vorbis", "mp3"],
   "provenance": "Original deterministic synthesis; no third-party samples, melodies, or SDK audio."
 }

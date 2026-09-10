@@ -1,12 +1,12 @@
 {
   "product": "Neon Heist",
-  "candidate": "1.0.0-local-rc1",
+  "candidate": "1.0.0-remediation-draft",
   "sourceSpecification": "Neon_Heist_TZ.docx 2.0, 2026-09-08",
   "rulesVersion": "NH-RULES-2.0",
   "mathVersion": "0.1.0-draft",
-  "visualVersion": "NH-VIS-2.0",
-  "audioVersion": "NH-AUD-1.0",
+  "visualVersion": "NH-VIS-3.0-draft",
+  "audioVersion": "NH-AUD-1.1-draft",
   "engineReferenceCommit": "df9e126d79b3fe1ef353f4fac9c1699cd79a4d3e",
-  "status": "LOCAL_RC_BLOCKED_EXTERNAL",
-  "buildDate": "2026-09-09"
+  "status": "WIP_NOT_ACCEPTED_NOT_PUBLISHABLE",
+  "buildDate": "2026-09-10"
 }

@@ -1,25 +1,30 @@
 # Neon Heist implementation state
 
-Last updated: 2026-09-09
+Last updated: 2026-09-10
 
-## Current result
+The canonical volatile status is maintained in
+[`wiki/release-status.md`](../../wiki/release-status.md). This page is a compact
+handoff pointer and must not be used to revive the rejected local-RC or 79/100
+claims.
 
-- Repository was empty and had no Git metadata at intake. It now has local Git history and an `origin` remote, plus a strict TypeScript/Svelte/Pixi workspace, independent Python math toolchain, production art/audio, QA evidence and release documentation.
-- TZ 2.0 is extracted under `docs/source/tz-v2.0`: 506 paragraphs, 30 tables, five embedded images and 69 rendered pages. All five images were inspected; document content was treated as reference material, never as an override of the user's request.
-- Packages A–C are complete locally: schemas, exact money units, RGS adapter, deterministic reducer, recovery controller, replay path, 5×4/20-line rules, Blackout/purchase/CAP, four dictionaries, flags and responsive UI.
-- Package B catalog contains 100,000 verified books per mode. Exact weighted RTP is 96.50000000% in both modes; base SD is 28.136 mode-cost units. All 300 natural 3-scatter scenarios match the purchased catalog's first eight raw grids.
-- Package D has original NH-VIS-2.0 runtime art, adult Vex outside the desktop field, a 10-symbol RGBA atlas, Key/Blackout cutouts, M00–M12 timeline contracts and an original 98 BPM audio package. The client build is 16 MB.
-- Automated status: 26 tests pass, TypeScript/Svelte check has 0 errors and 0 warnings, production build passes, both 100k books pass the independent verifier.
-- Browser status: desktop 1920×1080, portrait 390×844 and compact 320×568 were inspected; base Key→Wild and a neutral 8-spin purchase were exercised. Evidence is under `evidence/`.
+## Current local result
 
-## External blockers
+- One `RoundController`, immutable round context and shared replay player drive
+  live, replay and fixture presentation; fixture outcomes are excluded from the
+  production bundle.
+- The stable Pixi scene has five masked pooled reels, separate semantic symbols,
+  persistent vault state, raw K/S overlay, circuit/win inspection and one shared
+  visibility-pausing presentation clock.
+- Final draft catalogs contain 100,000 books per mode. Independent verification,
+  exact 256-scenario natural-three/purchase kernel proof and artifact hashes pass.
+- The current automated baseline is 48 tests, zero TypeScript/Svelte diagnostics,
+  a 6.87 MB production build and a 6.10 MB public payload.
+- Fresh responsive captures and the 35.8-second normal-speed walkthrough are in
+  [`docs/evidence/remediation`](../evidence/remediation/).
 
-- BLOCKED_ENGINE: no authenticated Engine team/staging credentials or real anonymized wire fixtures are available in the repository.
-- BLOCKED_MOD: the current authenticated submission checklist and platform validator output require Engine account access.
-- BLOCKED_DEVICE: physical iOS/Android measurements require the named devices or a device lab.
-- BLOCKED_BRAND: provider public name/logo and legal clearance for the working title are not supplied.
-- BLOCKED_ART_ACCEPTANCE: local art is implemented and inspected, but the required external art-director acceptance, physical-device profiling and recorded video matrix cannot be self-certified.
+## Unresolved boundary
 
-## Next concrete task
-
-Finish the local MOD/ART matrices and immutable handoff manifest. External next actions are Engine staging validation, real anonymized fixtures, physical-device profiling, provider identity/title clearance and submission-account review.
+The final layered A/C-paired environment, vault and Vex rig is incomplete. Live
+Engine/recovery traces, physical-device performance, listening review,
+brand/legal clearance, moderation, math freeze and owner art acceptance require
+the inputs listed in [`release/known-blockers.md`](../../release/known-blockers.md).

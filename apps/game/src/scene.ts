@@ -1,5 +1,6 @@
 import { Application, Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { buildGroups, paylines, type RawGrid, type Vaults, type Win } from "@neon-heist/rules";
+import { PresentationClock } from "./timelines";
 
 export type SceneTempo = "normal" | "fast" | "reduced";
 type VaultView = {
@@ -31,15 +32,17 @@ export class VaultScene {
   private showCircuits = true;
   private abort?: AbortController;
 
+  constructor(private readonly clock: PresentationClock) {}
+
   async mount(host: HTMLElement): Promise<void> {
     await this.app.init({ resizeTo: host, antialias: true, backgroundAlpha: 0, resolution: Math.min(devicePixelRatio, 2), autoDensity: true });
     const [frame, h1, h2, h3, h4, l1, l2, l3, l4, key, blackout] = await Promise.all([
-      Assets.load<Texture>("/assets/art/remediation/vault-housing-v1.png"),
-      Assets.load<Texture>("/assets/art/remediation/H1-v1.png"), Assets.load<Texture>("/assets/art/remediation/H2-v1.png"),
-      Assets.load<Texture>("/assets/art/remediation/H3-v1.png"), Assets.load<Texture>("/assets/art/remediation/H4-v1.png"),
-      Assets.load<Texture>("/assets/art/remediation/L1-v2.png"), Assets.load<Texture>("/assets/art/remediation/L2-v1.png"),
-      Assets.load<Texture>("/assets/art/remediation/L3-v1.png"), Assets.load<Texture>("/assets/art/remediation/L4-v1.png"),
-      Assets.load<Texture>("/assets/art/remediation/K-v1.png"), Assets.load<Texture>("/assets/art/remediation/S-v2.png")
+      Assets.load<Texture>("/assets/art/remediation/vault-housing-v1.webp"),
+      Assets.load<Texture>("/assets/art/remediation/H1-v1.webp"), Assets.load<Texture>("/assets/art/remediation/H2-v1.webp"),
+      Assets.load<Texture>("/assets/art/remediation/H3-v1.webp"), Assets.load<Texture>("/assets/art/remediation/H4-v1.webp"),
+      Assets.load<Texture>("/assets/art/remediation/L1-v2.webp"), Assets.load<Texture>("/assets/art/remediation/L2-v1.webp"),
+      Assets.load<Texture>("/assets/art/remediation/L3-v1.webp"), Assets.load<Texture>("/assets/art/remediation/L4-v1.webp"),
+      Assets.load<Texture>("/assets/art/remediation/K-v1.webp"), Assets.load<Texture>("/assets/art/remediation/S-v2.webp")
     ]);
     for (const [id, texture] of [["H1", h1], ["H2", h2], ["H3", h3], ["H4", h4], ["L1", l1], ["L2", l2], ["L3", l3], ["L4", l4]] as const) this.textures.set(id, texture);
     this.textures.set("K", key); this.textures.set("S", blackout);
@@ -122,6 +125,7 @@ export class VaultScene {
   private renderState(): void {
     this.vaultViews.forEach((view, col) => {
       const open = this.vaults[col]! > 0; this.setColumn(col, true); view.reel.visible = !open;
+      view.special.visible = true;
       view.wild.visible = open; view.value.text = open ? `${this.vaults[col]}×` : "";
       this.drawShutters(view, this.metrics().vaultWidth, this.metrics().height, 1);
       view.specialSlots.forEach((sprite, row) => { const symbol = this.grid[col]![row]!; sprite.texture = this.textures.get(symbol) ?? Texture.EMPTY; sprite.visible = open && (symbol === "K" || symbol === "S"); this.fitSymbol(sprite, this.metrics().vaultWidth, this.metrics().rowHeight); });
@@ -131,33 +135,25 @@ export class VaultScene {
   async spinTo(grid: RawGrid, tempo: SceneTempo, onStop: (col: number) => void = () => {}): Promise<void> {
     this.abort?.abort(); const control = new AbortController(); this.abort = control; this.grid = structuredClone(grid);
     this.vaultViews.forEach((view, col) => { view.reel.visible = this.vaults[col] === 0; view.special.visible = false; this.setColumn(col, false); });
-    const start = performance.now(), stopped = [false, false, false, false, false];
-    await new Promise<void>((resolve) => {
-      const frame = () => {
-        if (control.signal.aborted) { this.renderState(); resolve(); return; }
-        const elapsed = performance.now() - start; const { rowHeight } = this.metrics();
-        this.vaultViews.forEach((view, col) => {
-          if (stopped[col]) return;
-          if (elapsed >= reelStops[tempo][col]!) { stopped[col] = true; view.reel.y = 0; this.setColumn(col, true); onStop(col); }
-          else view.reel.y = (elapsed * (tempo === "normal" ? .52 : .8)) % rowHeight;
-        });
-        if (elapsed >= completeAt[tempo]) { this.vaultViews.forEach((view) => { view.reel.y = 0; }); this.renderState(); resolve(); }
-        else requestAnimationFrame(frame);
-      }; requestAnimationFrame(frame);
-    });
+    const stopped = [false, false, false, false, false], duration = completeAt[tempo];
+    await this.clock.run(duration, (progress) => {
+      const elapsed = progress * duration, { rowHeight } = this.metrics();
+      this.vaultViews.forEach((view, col) => {
+        if (stopped[col]) return;
+        if (elapsed >= reelStops[tempo][col]!) { stopped[col] = true; view.reel.y = 0; this.setColumn(col, true); onStop(col); }
+        else view.reel.y = (elapsed * (tempo === "normal" ? .52 : .8)) % rowHeight;
+      });
+      if (progress === 1) { this.vaultViews.forEach((view) => { view.reel.y = 0; }); this.renderState(); }
+    }, control.signal);
   }
 
   async transitionVaults(before: Vaults, after: Vaults, tempo: SceneTempo): Promise<void> {
     const duration = tempo === "normal" ? 600 : tempo === "fast" ? 360 : 180;
     const changed = after.flatMap((value, col) => value !== before[col] ? [col] : []);
     if (!changed.length) { this.vaults = [...after] as Vaults; this.renderState(); return; }
-    const start = performance.now();
-    await new Promise<void>((resolve) => {
-      const frame = () => {
-        const progress = Math.min(1, (performance.now() - start) / duration);
-        changed.forEach((col) => { const view = this.vaultViews[col]!; const opening = before[col] === 0; if (opening) { view.wild.visible = true; view.wild.alpha = Math.max(0, (progress - .55) / .45); this.drawShutters(view, this.metrics().vaultWidth, this.metrics().height, Math.min(1, progress / .7)); } else view.wild.alpha = .72 + .28 * Math.sin(progress * Math.PI); });
-        if (progress < 1) requestAnimationFrame(frame); else { this.vaults = [...after] as Vaults; this.renderState(); resolve(); }
-      }; requestAnimationFrame(frame);
+    await this.clock.run(duration, (progress) => {
+      changed.forEach((col) => { const view = this.vaultViews[col]!; const opening = before[col] === 0; if (opening) { view.wild.visible = true; view.wild.alpha = Math.max(0, (progress - .55) / .45); this.drawShutters(view, this.metrics().vaultWidth, this.metrics().height, Math.min(1, progress / .7)); } else view.wild.alpha = .72 + .28 * Math.sin(progress * Math.PI); });
+      if (progress === 1) { this.vaults = [...after] as Vaults; this.renderState(); }
     });
   }
 

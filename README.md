@@ -2,7 +2,13 @@
 
 Neon Heist is a 5×4 fixed-line slot implementation for the Stake Engine contract described by TZ 2.0. The repository separates authoritative game rules, wire normalization, deterministic playback, the browser client, and offline mathematics.
 
-Current status: all locally executable work for Packages A–F is assembled. The browser has an isolated fixture build for deterministic QA; production mode never invents a payout and remains blocked until launched with a valid Engine session and confirmed wire fixtures. The 100k-per-mode math outputs pass local verification but remain explicitly non-publishable until Engine validation and risk approval.
+Current status: the remediated game cycle, deterministic QA client and final local
+draft math checks are assembled. Production mode never invents a payout and
+remains blocked until launched with a valid Engine session and confirmed wire
+fixtures. The final layered art rig, device/performance/listening checks and
+external acceptance remain incomplete. See the canonical
+[`wiki/release-status.md`](wiki/release-status.md); this is not a release
+candidate.
 
 Project knowledge is maintained as an LLM Wiki. Start with [`wiki/index.md`](wiki/index.md); repository documentation rules and ingest/query/lint workflows are defined in [`AGENTS.md`](AGENTS.md). Raw source snapshots under `docs/source/` are immutable.
 
@@ -52,9 +58,16 @@ python3 math/verify.py --books math/output/draft/books_bonus.jsonl.zst --weights
 python3 math/report.py --dir math/output/draft
 python3 math/verify_shared_scenarios.py --dir math/output/draft
 python3 math/session_report.py --dir math/output/draft --runs 20000
+python3 math/package_manifest.py --dir math/output/draft --release-manifest release/math-artifacts.json
 ```
 
-Generation is deterministic from the versioned seed. The verifier independently evaluates every reveal and does not call the TypeScript payout evaluator. The 100k run, exact report, session risk checks and common scenario audit are complete; platform validator, approval and math freeze remain external blockers.
+Generation is deterministic from the versioned seed. The explicit 256-scenario
+integer kernel is shared by natural-three and purchased Blackout entry; the
+auditor compares exact normalized rational weights and full uncapped sequences,
+including retriggers. The verifier independently evaluates every reveal and
+does not import the generator evaluator. The 100k run, exact report, session
+risk checks and common-kernel proof are complete; platform validator, approval
+and math freeze remain external blockers.
 
 ## Structure
 

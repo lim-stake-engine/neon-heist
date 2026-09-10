@@ -48,3 +48,24 @@ right, repaired the 390 layout, and exercised Blackout entry, natural-three,
 retrigger, merge, and settled CAP paths. Added the mutable F01–F30 requirement
 map and updated `art-audio-ux.md` plus canonical `release-status.md`; layered
 environment/rig work, normal-speed recordings, and R3–R5 remain open.
+
+## [2026-09-10] update | Runtime asset and audio lifecycle remediation
+
+Replaced public PNG art copies with visually checked WebP derivatives while
+retaining production PNG sources, expanded the asset manifest with required
+semantic/provenance/bounds/anchor/layer fields, and reduced the public payload to
+6.10 MB. Added OGG/MP3 selection, hidden/mute voice cleanup, active Blackout-stem
+resume, and deterministic audio lifecycle tests. Updated `art-audio-ux.md` and
+the requirement map; listening and target-browser checks remain unresolved.
+
+## [2026-09-10] update | Shared clock, final draft math and R5 evidence
+
+Unified scene and named tracks on one visibility-pausing presentation clock,
+added idempotent skip tests, 4/5-Scatter fixtures, exact bigint money tests and a
+fixture-only QA gallery. Regenerated and independently verified 100,000 books per
+mode, proved exact normalized equality for the explicit 256-scenario shared
+kernel including retriggers, and hashed the draft delivery. Added compact,
+landscape and natural-entry captures plus a 35.8-second normal-speed walkthrough.
+Updated `math-and-validation.md`, `art-audio-ux.md`, `release-status.md`, the
+requirement map and release matrices; final art rig, live staging, device/audio
+review and owner acceptance remain unresolved.

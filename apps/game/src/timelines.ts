@@ -22,19 +22,78 @@ export const timelineSpecs: Record<TimelineId, TimelineSpec> = {
 
 export const timelineDuration = (id: TimelineId, tempo: TimelineTempo): number => timelineSpecs[id].durations[tempo];
 
-export async function playTimeline(id: TimelineId, tempo: TimelineTempo, onMarker: (name: string) => void = () => {}, signal?: AbortSignal): Promise<string> {
-  const spec = timelineSpecs[id], duration = spec.durations[tempo];
-  const started = performance.now(); let pausedAt = 0; let pausedTotal = 0; let markerIndex = 0;
-  while (markerIndex < spec.markers.length) {
-    if (signal?.aborted) return spec.endStateId;
-    if (document.hidden) { if (!pausedAt) pausedAt = performance.now(); await new Promise((resolve) => setTimeout(resolve, 50)); continue; }
-    if (pausedAt) { pausedTotal += performance.now() - pausedAt; pausedAt = 0; }
-    const elapsed = performance.now() - started - pausedTotal;
-    const marker = spec.markers[markerIndex]!;
-    if (elapsed >= marker.at * duration) { onMarker(marker.name); markerIndex += 1; continue; }
-    await new Promise((resolve) => setTimeout(resolve, Math.min(16, marker.at * duration - elapsed)));
+type ActiveStage = {
+  duration: number; elapsed: number; lastAt: number; frame: number | null;
+  onProgress: (progress: number) => void; resolve: () => void; signal?: AbortSignal; abort?: () => void;
+};
+
+export class PresentationClock {
+  private active: ActiveStage | null = null;
+  constructor() { document.addEventListener("visibilitychange", this.onVisibility); }
+
+  run(duration: number, onProgress: (progress: number) => void, signal?: AbortSignal): Promise<void> {
+    if (this.active) throw new Error("PRESENTATION_CLOCK_BUSY");
+    return new Promise((resolve) => {
+      const stage: ActiveStage = { duration, elapsed: 0, lastAt: performance.now(), frame: null, onProgress, resolve };
+      if (signal) {
+        stage.signal = signal;
+        stage.abort = () => { if (this.active === stage) this.finish(); };
+        signal.addEventListener("abort", stage.abort, { once: true });
+      }
+      this.active = stage;
+      onProgress(0);
+      if (duration <= 0 || signal?.aborted) this.finish(); else this.schedule();
+    });
   }
-  const remaining = duration - (performance.now() - started - pausedTotal);
-  if (remaining > 0 && !signal?.aborted) await new Promise((resolve) => setTimeout(resolve, remaining));
+
+  finish(): boolean {
+    const stage = this.active;
+    if (!stage) return false;
+    this.active = null;
+    if (stage.frame !== null) cancelAnimationFrame(stage.frame);
+    if (stage.signal && stage.abort) stage.signal.removeEventListener("abort", stage.abort);
+    stage.onProgress(1);
+    stage.resolve();
+    return true;
+  }
+
+  private schedule(): void {
+    if (!this.active || this.active.frame !== null || document.hidden) return;
+    this.active.frame = requestAnimationFrame(this.tick);
+  }
+
+  private readonly tick = (now: number) => {
+    const stage = this.active;
+    if (!stage) return;
+    stage.frame = null;
+    if (document.hidden) { stage.lastAt = now; return; }
+    stage.elapsed += Math.max(0, now - stage.lastAt);
+    stage.lastAt = now;
+    if (stage.elapsed >= stage.duration) this.finish();
+    else { stage.onProgress(stage.elapsed / stage.duration); this.schedule(); }
+  };
+
+  private readonly onVisibility = () => {
+    if (!this.active) return;
+    this.active.lastAt = performance.now();
+    if (!document.hidden) this.schedule();
+  };
+
+  dispose(): void {
+    document.removeEventListener("visibilitychange", this.onVisibility);
+    this.finish();
+  }
+}
+
+export async function playTimeline(id: TimelineId, tempo: TimelineTempo, onMarker: (name: string) => void = () => {}, signal?: AbortSignal, sharedClock?: PresentationClock): Promise<string> {
+  const spec = timelineSpecs[id], clock = sharedClock ?? new PresentationClock();
+  let markerIndex = 0;
+  await clock.run(spec.durations[tempo], (progress) => {
+    while (markerIndex < spec.markers.length && progress >= spec.markers[markerIndex]!.at) {
+      onMarker(spec.markers[markerIndex]!.name);
+      markerIndex += 1;
+    }
+  }, signal);
+  if (!sharedClock) clock.dispose();
   return spec.endStateId;
 }

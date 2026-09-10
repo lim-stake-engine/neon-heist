@@ -1,23 +1,14 @@
 id,area,status,local_evidence,remaining_acceptance
-ART01,A/B/C world and character,PARTIAL,"evidence/screenshots/base-1920x1080-ru-v3.png;assets/manifest.json","Art owner comparison and Blackout environment capture"
-ART02,exact 5x4 geometry,PASS_LOCAL,"evidence/screenshots/base-1920x1080-ru-v3.png;evidence/screenshots/base-320x568-social-ru-v3.png",None
-ART03,ten silhouettes at 44px,PARTIAL,apps/game/public/assets/art/symbol-atlas-v2.png,"Formal 44/56/128/256 and grayscale sheet review"
-ART04,vault values and circuit,PASS_LOCAL,"apps/game/src/scene.ts;tests/rules.test.ts;evidence/screenshots/merge-390x844-en-v3.png",Recorded merge clip
-ART05,mobile and long strings,PASS_EMULATION,"evidence/screenshots/base-390x844-en-v3.png;evidence/screenshots/base-320x568-social-ru-v3.png",Physical-device check
-ART06,normal and fast timing,PARTIAL,"apps/game/src/timelines.ts;tests/timelines.test.ts","Per-reel frame-timing recording"
-ART07,reduced and mute,PASS_LOCAL,"apps/game/src/timelines.ts;apps/game/src/audio.ts",Physical accessibility review
-ART08,neutral result and CAP truth,PASS_LOCAL,"tests/fixture-books.test.ts;math/output/draft/books_base.jsonl.zst;evidence/screenshots/base-result-320x568-en.png;evidence/screenshots/cap-1920x1080-ru-v2.png",CAP browser recording
-ART09,replay skip recovery,PARTIAL,"packages/replay-core;packages/game-core",Live loss-of-response recordings
-ART10,material cleanliness,PASS_LOCAL,"docs/art/README.md;assets/manifest.json",Art-owner close-up review
-ART11,performance,PARTIAL,"16 MB production build;16 voice limit","Physical decoded-memory draw-call and frame profile"
-ART12,rights and sources,PARTIAL,"docs/art/README.md;assets/audio/manifest.json","Provider logo/title clearance and editable layered DCC masters"
-
-area,weight,self_observed_score_0_5,weighted_points,note
-Framing and depth,15,5,15,"Three planes; clear field; desktop/mobile evidence"
-Modeling and materials,20,4,16,"Clean generated renders; no editable multi-part vault rig"
-Symbol differentiation,15,4,12,"Coherent ten-symbol atlas; formal grayscale sheet pending"
-Animation and direction,20,3,12,"All timing contracts and causal sequence; full authored per-reel/door clips pending"
-Character and environment,10,4,8,"Adult Vex on separate desktop layer; external art review pending"
-Interface and typography,10,4,8,"Four dictionaries; responsive sums and controls"
-Integrity and final cleanliness,10,4,8,"Clean alpha/provenance and linked sound; external close-up review pending"
-TOTAL,100,,79,"Below internal 90/100 release gate; BLOCKED_ART_ACCEPTANCE"
+ART01,A/B/C world and character,PARTIAL,"assets/manifest.json;docs/evidence/remediation/visual/r3-webp-runtime-1366.png","Complete paired base/Blackout layered environment and Vex rig; owner review"
+ART02,exact 5x4 geometry,PASS_LOCAL,"docs/evidence/remediation/visual/r3-webp-runtime-1366.png;docs/evidence/remediation/visual/r3-base-compact-320.png",Owner review
+ART03,ten semantic silhouettes,PARTIAL,"assets/manifest.json;apps/game/public/assets/art/remediation","Formal 44/56/128/256 grayscale contact sheet and owner review"
+ART04,vault values and circuit,PARTIAL,"apps/game/src/scene.ts;tests/rules.test.ts;docs/evidence/remediation/video/r5-normal-walkthrough.mp4","Final split rig/core/contact art and authored optics"
+ART05,mobile compact landscape,PASS_EMULATION,"docs/evidence/remediation/visual/r3-base-compact-320.png;docs/evidence/remediation/visual/r3-base-landscape-844x390.png",Named physical-device checks
+ART06,normal and skip timing,PASS_LOCAL,"apps/game/src/timelines.ts;tests/timelines.test.ts;docs/evidence/remediation/video/r5-normal-walkthrough.mp4",30/60 fps target-device profiling
+ART07,reduced mute visibility,PASS_LOCAL,"apps/game/src/timelines.ts;apps/game/src/audio.ts;tests/audio.test.ts",Physical accessibility and listening review
+ART08,natural bonus and CAP truth,PASS_LOCAL,"tests/fixture-books.test.ts;docs/evidence/remediation/visual/r3-natural4-result-mobile.png;docs/evidence/remediation/visual/r3-natural5-result-1366.png",Owner gameplay review
+ART09,replay skip recovery,PARTIAL,"packages/replay-core;packages/game-core;tests/controller.test.ts",Authorized live loss-of-response/reload recordings
+ART10,material cleanliness,PARTIAL,"docs/art/README.md;assets/manifest.json","Replace procedural hero-mechanism graphics; art-owner close-up review"
+ART11,performance,PARTIAL,"release/acceptance.csv;tools/verify_production.mjs","Decoded-memory draw-call CPU/GPU and frame profile on named target"
+ART12,rights and sources,PARTIAL,"release/rights.md;assets/manifest.json;assets/audio/manifest.json","Provider logo/title clearance and final editable layered art masters"
+OWNER_SCORE,weighted rubric,NOT_RUN,,"Owner/art-responsible score >=90/100 and every area >=4/5; repository does not self-certify"

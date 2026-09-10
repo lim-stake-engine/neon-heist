@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { replayBook } from "@neon-heist/replay-core";
-import { fixtureBook, fixtureBonusBook, fixtureCapBook, fixtureMergeBook } from "../apps/game/src/fixture";
+import { fixtureBook, fixtureBonusBook, fixtureCapBook, fixtureMergeBook, fixtureNaturalThreeBook, fixtureRetriggerBook } from "../apps/game/src/fixture";
 
 describe("visual fixture books", () => {
   it("keeps the base fixture schema-valid and replayable", () => expect(replayBook(fixtureBook).ended).toBe(true));
@@ -17,5 +17,13 @@ describe("visual fixture books", () => {
     const cap = replayBook(fixtureCapBook);
     expect(cap.totalPayoutX100).toBe(2_000_000);
     expect(cap.stopReason).toBe("cap");
+  });
+  it("provides strict natural-three and retrigger paths", () => {
+    const natural = replayBook(fixtureNaturalThreeBook);
+    expect(fixtureNaturalThreeBook.events.find((event) => event.type === "bonus_start")).toMatchObject({ source: "scatter", awarded: 8 });
+    expect(natural.bonus?.played).toBe(8);
+    const retrigger = replayBook(fixtureRetriggerBook);
+    expect(fixtureRetriggerBook.events.find((event) => event.type === "bonus_extend")).toMatchObject({ added: 2, awardedAfter: 10 });
+    expect(retrigger.bonus).toMatchObject({ played: 10, awarded: 10, remaining: 0 });
   });
 });

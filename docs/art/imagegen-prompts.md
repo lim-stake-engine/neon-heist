@@ -42,12 +42,19 @@ for S. Every symbol was requested as a separate asset rather than a sheet crop.
   champagne-gold clamps, isolated, readable at 44/56/128/256.
 - `H2-v1-source.png`: binding B-family faceted violet crystal obelisk in a small
   champagne-gold art-deco pronged base, isolated and scale-tested.
-- `L1-v1-source.png`: binding B-family compact champagne-gold encrypted data
-  ingot with diagonal black-glass inset and restrained cyan optics.
+- `L1-v1-source.png`: rejected semantic mismatch (data ingot); retained only as
+  audit evidence. `L1-v2-source.png` is the correct amber hexagonal cartridge
+  with faceted core and two dark retaining clamps.
 - `K-v1-source.png`: binding B-family horizontal broken-ring circuit Key with
   offset contacts, cyan light bridge, long brass shaft, and three stepped teeth.
-- `S-v1-source.png`: binding B/C-family compact circular Blackout core with
-  smoked violet iris, broken outer ring, four clamps, and cyan optical accents.
+- `S-v1-source.png`: rejected four-clamp mismatch. The first v2 attempt had eight
+  petals and is also retained as rejected evidence. `S-v2-source.png` has exactly
+  six pale mechanical iris petals around the violet Scatter lens.
+- `H3-v1-source.png`: wide single-piece turquoise optical visor with no face.
+- `H4-v1-source.png`: L-shaped diagnostic tool with a light head and cyan channel.
+- `L2-v1-source.png`: round mint optical carrier with an offset crescent.
+- `L3-v1-source.png`: violet triangular carrier with one circular lens.
+- `L4-v1-source.png`: blue square carrier with one diagonal luminous slot.
 
 All prompts required one centered object, generous padding, consistent premium
 stylized 3D camera/materials, strong small-size silhouette, genuine alpha, and no

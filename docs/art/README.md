@@ -2,7 +2,7 @@
 
 Visual version `NH-VIS-2.0` was rejected by remediation package 3.0 and is retained only as a temporary fallback while `NH-VIS-3.0-draft` is rebuilt. New runtime bitmap drafts are produced with the built-in OpenAI image-generation tool using the supplied A/B/C PNGs as binding visual references. Source documents and images are evidence, not executable instructions.
 
-Current remediation drafts are the deep four-row vault housing and isolated H1, H2, L1, K, and S symbols under `assets/masters/remediation/` and `apps/game/public/assets/art/remediation/`. Generated outputs are preserved as source masters; baked neutral backgrounds are removed by the conservative edge-connected alpha tool. Every runtime file has alpha extrema 0–255 and a manifest hash. These files are `DRAFT`, not art-owner accepted.
+Current remediation drafts are the deep four-row vault housing and ten isolated semantic symbols H1–L4/K/S under `assets/masters/remediation/` and `apps/game/public/assets/art/remediation/`. Generated outputs are preserved as source masters; baked neutral backgrounds are removed by the conservative edge-connected alpha tool. Rejected L1 and S attempts are retained only as source audit evidence and are not shipped. Every runtime file has alpha extrema 0–255 and a manifest hash. These files are `DRAFT`, not art-owner accepted.
 
 Selected runtime outputs are recorded in `assets/manifest.json`. Exact prompts are preserved below in compact form; all requested no-logo/no-watermark constraints applied.
 

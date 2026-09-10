@@ -61,4 +61,59 @@ describe("round controller", () => {
     expect(live.authenticate).toHaveBeenCalledTimes(2);
     expect(controller.state).toBe("RESULT");
   });
+
+  it("does not settle a round that the Engine already marks inactive", async () => {
+    const { live, player } = ports({ play: vi.fn(async () => ({ balance, round: round(false) })) });
+    const controller = new RoundController(live, player);
+    await controller.boot(); await controller.request(1_000_000n, "base");
+    expect(controller.state).toBe("RESULT");
+    expect(live.endRound).not.toHaveBeenCalled();
+  });
+
+  it("hydrates the completed prefix and checkpoints only after player completion", async () => {
+    const resumed = { ...round(true), cursor: "nh1:42:0" };
+    const order: string[] = [];
+    const live = ports({ authenticate: vi.fn(async () => auth(resumed)) }).live;
+    live.saveCursor = vi.fn(async (cursor) => { order.push(`save:${cursor}`); });
+    const player: PlayerPort = {
+      hydrate: vi.fn(() => { order.push("hydrate"); }),
+      play: vi.fn(async (candidate, start, complete) => {
+        order.push(`play:${start}`);
+        for (const event of candidate.events) if (event.index > start) {
+          order.push(`visual:${event.index}`); await complete(event.index);
+        }
+      })
+    };
+    const controller = new RoundController(live, player);
+    await controller.boot();
+    expect(order[0]).toBe("hydrate");
+    expect(order.slice(1, 4)).toEqual(["play:0", "visual:1", "save:nh1:42:1"]);
+  });
+
+  it("bounds persistent settlement recovery to one authenticate and one retry", async () => {
+    const active = round(true);
+    const { live, player } = ports({
+      authenticate: vi.fn().mockResolvedValueOnce(auth(null)).mockResolvedValueOnce(auth(active)),
+      endRound: vi.fn(async () => { throw new RgsError("NETWORK", true); })
+    });
+    const controller = new RoundController(live, player);
+    await controller.boot(); await controller.request(1_000_000n, "base");
+    expect(controller.state).toBe("BLOCKED");
+    expect(live.authenticate).toHaveBeenCalledTimes(2);
+    expect(live.endRound).toHaveBeenCalledTimes(2);
+  });
+
+  it("holds RESULT until the jurisdiction minimum round duration has elapsed", async () => {
+    let now = 1_000;
+    const waits: number[] = [];
+    const timedAuth = auth(null); timedAuth.jurisdiction.minimumRoundDuration = 1_000;
+    const { live, player } = ports({ authenticate: vi.fn(async () => timedAuth) });
+    const controller = new RoundController(live, player, {
+      now: () => now,
+      wait: async (ms) => { waits.push(ms); now += ms; }
+    });
+    await controller.boot(); await controller.request(1_000_000n, "base");
+    expect(waits).toEqual([1_000]);
+    expect(controller.state).toBe("RESULT");
+  });
 });

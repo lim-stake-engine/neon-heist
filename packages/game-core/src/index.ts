@@ -28,8 +28,15 @@ export class RoundController {
   private contextValue: RoundContext | null = null;
   private errorValue: string | null = null;
   private requestInFlight = false;
+  private cycleStartedAtMs = 0;
   private listeners = new Set<(view: ControllerViewModel) => void>();
-  constructor(private readonly live: LivePort, private readonly player: PlayerPort) {}
+  constructor(
+    private readonly live: LivePort,
+    private readonly player: PlayerPort,
+    private readonly clock: { now(): number; wait(ms: number): Promise<void> } = {
+      now: () => Date.now(), wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+    }
+  ) {}
 
   get state(): ControllerState { return this.stateValue; }
   get auth(): AuthResult | null { return this.authValue; }
@@ -67,7 +74,7 @@ export class RoundController {
 
   async request(baseBetMicro: bigint, mode: Mode): Promise<void> {
     if (this.stateValue !== "IDLE" || this.requestInFlight) return;
-    this.requestInFlight = true; this.errorValue = null; this.transition("REQUESTING");
+    this.requestInFlight = true; this.errorValue = null; this.cycleStartedAtMs = this.clock.now(); this.transition("REQUESTING");
     try {
       const result = await this.live.play(baseBetMicro, mode);
       this.balanceValue = result.balance; this.currentRoundValue = result.round; this.captureContext(result.round);
@@ -86,7 +93,7 @@ export class RoundController {
       costMultiplier: round.costMultiplier, costMicro: round.roundCostMicro,
       currency: this.balanceValue?.currency ?? "", bookId: round.book.id,
       rulesVersion: start.rulesVersion, mathVersion: start.mathVersion,
-      authoritativeActive: round.active, acceptedAtMs: Date.now()
+      authoritativeActive: round.active, acceptedAtMs: this.cycleStartedAtMs || this.clock.now()
     });
   }
 
@@ -109,6 +116,9 @@ export class RoundController {
         this.block(error); return;
       }
     }
+    const minimum = this.authValue?.jurisdiction.minimumRoundDuration ?? 0;
+    const remaining = Math.max(0, this.contextValue!.acceptedAtMs + minimum - this.clock.now());
+    if (remaining) await this.clock.wait(remaining);
     this.transition("RESULT");
   }
 

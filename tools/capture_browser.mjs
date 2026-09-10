@@ -42,7 +42,18 @@ try {
     if (status && !/BOOT|Loading|Загрузка/.test(status)) break;
   }
   if (!status || /BOOT|Loading|Загрузка/.test(status)) throw new Error(`app did not become ready: ${status || "empty"}`);
-  if (scenario !== "base") {
+  if (scenario === "rules" || scenario === "rules-symbols") {
+    await send("Runtime.evaluate", { expression: "[...document.querySelectorAll('button')].find((button) => /Rules|Правила/.test(button.textContent))?.click()", userGesture: true });
+    for (let attempt = 0; attempt < 100; attempt += 1) {
+      await sleep(50);
+      const visible = await send("Runtime.evaluate", { expression: "Boolean(document.querySelector('.dialog'))", returnByValue: true });
+      if (visible.result.value) break;
+    }
+    if (scenario === "rules-symbols") {
+      await send("Runtime.evaluate", { expression: "document.querySelectorAll('.rule-tabs button')[1]?.click()", userGesture: true });
+      await sleep(200);
+    }
+  } else if (scenario !== "base") {
     await send("Runtime.evaluate", { expression: "localStorage.setItem('neon-heist.tempo','reduced')" });
     await send("Page.reload"); await sleep(700);
     for (let attempt = 0; attempt < 160; attempt += 1) {
@@ -55,12 +66,27 @@ try {
       await sleep(100);
       await send("Runtime.evaluate", { expression: "[...document.querySelectorAll('button')].find((button) => /Confirm|Подтвердить/.test(button.textContent))?.click()" });
     }
+    if (scenario === "bonus-intro") {
+      for (let attempt = 0; attempt < 200; attempt += 1) {
+        await sleep(100);
+        const visible = await send("Runtime.evaluate", { expression: "Boolean(document.querySelector('.bonus-intro'))", returnByValue: true });
+        if (visible.result.value) break;
+      }
+    } else {
     for (let attempt = 0; attempt < 400; attempt += 1) {
       await sleep(100);
+      await send("Runtime.evaluate", { expression: "document.querySelector('.bonus-intro button')?.click()", userGesture: true });
       const result = await send("Runtime.evaluate", { expression: "document.querySelector('.status span')?.textContent || ''", returnByValue: true });
-      status = result.result.value; if (/^Result$|^Результат$|Maximum win reached|Достигнут максимум/.test(status)) break;
+      status = result.result.value;
+      const state = await send("Runtime.evaluate", { expression: "document.querySelector('main')?.dataset.state || ''", returnByValue: true });
+      if (state.result.value === "RESULT") break;
     }
-    if (!/^Result$|^Результат$|Maximum win reached|Достигнут максимум/.test(status)) throw new Error(`scenario did not finish: ${status}`);
+    const finalState = await send("Runtime.evaluate", { expression: "document.querySelector('main')?.dataset.state || ''", returnByValue: true });
+    if (finalState.result.value !== "RESULT") {
+      const debug = await send("Runtime.evaluate", { expression: "JSON.stringify({status: document.querySelector('.status span')?.textContent, intro: Boolean(document.querySelector('.bonus-intro')), error: document.querySelector('.blocking')?.textContent, readout: document.querySelector('.readout')?.textContent})", returnByValue: true });
+      throw new Error(`scenario did not finish: ${status}; ${debug.result.value}`);
+    }
+    }
   }
   await sleep(400);
   const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false, fromSurface: true });

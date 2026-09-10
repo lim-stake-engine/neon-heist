@@ -1,4 +1,4 @@
-import { Application, Assets, Container, Graphics, Rectangle, Sprite, Text, Texture } from "pixi.js";
+import { Application, Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { buildGroups, paylines, type RawGrid, type Vaults, type Win } from "@neon-heist/rules";
 
 export type SceneTempo = "normal" | "fast" | "reduced";
@@ -33,16 +33,15 @@ export class VaultScene {
 
   async mount(host: HTMLElement): Promise<void> {
     await this.app.init({ resizeTo: host, antialias: true, backgroundAlpha: 0, resolution: Math.min(devicePixelRatio, 2), autoDensity: true });
-    const [atlas, frame, h1, h2, l1, key, blackout] = await Promise.all([
-      Assets.load<Texture>("/assets/art/symbol-atlas-v2.png"), Assets.load<Texture>("/assets/art/remediation/vault-housing-v1.png"),
+    const [frame, h1, h2, h3, h4, l1, l2, l3, l4, key, blackout] = await Promise.all([
+      Assets.load<Texture>("/assets/art/remediation/vault-housing-v1.png"),
       Assets.load<Texture>("/assets/art/remediation/H1-v1.png"), Assets.load<Texture>("/assets/art/remediation/H2-v1.png"),
-      Assets.load<Texture>("/assets/art/remediation/L1-v1.png"), Assets.load<Texture>("/assets/art/remediation/K-v1.png"),
-      Assets.load<Texture>("/assets/art/remediation/S-v1.png")
+      Assets.load<Texture>("/assets/art/remediation/H3-v1.png"), Assets.load<Texture>("/assets/art/remediation/H4-v1.png"),
+      Assets.load<Texture>("/assets/art/remediation/L1-v2.png"), Assets.load<Texture>("/assets/art/remediation/L2-v1.png"),
+      Assets.load<Texture>("/assets/art/remediation/L3-v1.png"), Assets.load<Texture>("/assets/art/remediation/L4-v1.png"),
+      Assets.load<Texture>("/assets/art/remediation/K-v1.png"), Assets.load<Texture>("/assets/art/remediation/S-v2.png")
     ]);
-    const cellWidth = Math.floor(atlas.width / 5), cellHeight = Math.floor(atlas.height / 2);
-    const cells: Array<[string, number, number]> = [["H1",0,0],["H2",1,0],["H3",2,0],["H4",3,0],["L1",4,0],["L2",0,1],["L3",1,1],["L4",2,1]];
-    for (const [symbol, col, row] of cells) this.textures.set(symbol, new Texture({ source: atlas.source, frame: new Rectangle(col * cellWidth, row * cellHeight, cellWidth, cellHeight) }));
-    this.textures.set("H1", h1); this.textures.set("H2", h2); this.textures.set("L1", l1);
+    for (const [id, texture] of [["H1", h1], ["H2", h2], ["H3", h3], ["H4", h4], ["L1", l1], ["L2", l2], ["L3", l3], ["L4", l4]] as const) this.textures.set(id, texture);
     this.textures.set("K", key); this.textures.set("S", blackout);
     host.appendChild(this.app.canvas); this.app.stage.addChild(this.root); this.root.addChild(this.field, this.circuits, this.winInk);
     this.circuits.addChild(this.circuitInk, this.circuitLabels);

@@ -39,3 +39,12 @@ independent Python verification, controller-owned round context, fixture ledger,
 stable Pixi scene tree, and fresh browser evidence. Updated `architecture.md`,
 `rgs-and-recovery.md`, `math-and-validation.md`, `art-audio-ux.md`, and
 `release-status.md`; R2–R5 and all external acceptance gates remain open.
+
+## [2026-09-10] update | R2 symbol family and Blackout slice
+
+Replaced the rejected fractional symbol atlas with ten separately generated and
+inspected semantic masters, corrected rejected L1/S attempts, moved Vex to the
+right, repaired the 390 layout, and exercised Blackout entry, natural-three,
+retrigger, merge, and settled CAP paths. Added the mutable F01–F30 requirement
+map and updated `art-audio-ux.md` plus canonical `release-status.md`; layered
+environment/rig work, normal-speed recordings, and R3–R5 remain open.

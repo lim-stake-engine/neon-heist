@@ -5,7 +5,7 @@
   import { replayBook, type ReplayState } from "@neon-heist/replay-core";
   import { RoundController } from "@neon-heist/game-core";
   import { fetchReplay, RgsClient, type Jurisdiction, type Transport } from "@neon-heist/rgs-client";
-  import { BONUS_COST_MULTIPLIER, CAP_X100, type Mode, type RawGrid, type Vaults, type Win } from "@neon-heist/rules";
+  import { BONUS_COST_MULTIPLIER, CAP_X100, ordinarySymbols, paylines, paytableX100, type Mode, type RawGrid, type Vaults, type Win } from "@neon-heist/rules";
   import { selectDictionary, selectLocale, type Dictionary, type Locale } from "./i18n";
   import { AudioDirector } from "./audio";
   import { VaultScene } from "./scene";
@@ -24,6 +24,7 @@
   let state = "BOOT";
   let balanceMicro = 0n;
   let baseBetMicro = params.has("amount") && /^\d+$/.test(params.get("amount")!) ? BigInt(params.get("amount")!) * 1_000_000n : 1_000_000n;
+  let currentRoundCostMicro = baseBetMicro;
   let currency = params.get("currency") ?? "";
   let payoutX100 = 0;
   let capReached = false;
@@ -36,6 +37,8 @@
   let replayMode = params.get("replay") === "true";
   let replayReady = false;
   let dialog: "rules" | "settings" | "buy" | "details" | null = null;
+  let rulesTab: "mechanics" | "symbols" | "lines" | "information" = "mechanics";
+  let returnFocus: HTMLElement | null = null;
   let errorMessage = "";
   const savedTempo = readSetting("tempo");
   let tempo: Tempo = savedTempo === "normal" || savedTempo === "fast" || savedTempo === "reduced" ? savedTempo : (matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "normal");
@@ -50,6 +53,7 @@
   let controller: RoundController | null = null;
   let betLevels: bigint[] = [];
   let bonusReady = false;
+  let blackoutActive = false;
   let bonusPlayed = 0, bonusAwarded = 0, bonusRemaining = 0, bonusPayoutX100 = 0, spinPayoutX100 = 0;
   let continueBonus: (() => void) | null = null;
   let sessionSeconds = 0, sessionStartBalance: bigint | null = null;
@@ -100,6 +104,7 @@
         if (event.phase === "bonus") bonusPayoutX100 += event.spinCreditedX100;
         scene?.highlightWin(wins[0] ?? null);
       } else if (event.type === "bonus_start") {
+        blackoutActive = true;
         vaults = event.vaults; bonusPlayed = 0; bonusAwarded = event.awarded; bonusRemaining = event.awarded; bonusPayoutX100 = 0;
         scene?.hydrate(grid, vaults); audio?.play("blackout_enter", book.id); void audio?.setBlackout(true); await playTimeline("M06", tempo);
         bonusReady = true; await new Promise<void>((resolve) => { continueBonus = resolve; }); continueBonus = null; bonusReady = false;
@@ -107,6 +112,7 @@
       else if (event.type === "bonus_extend") await playTimeline("M08", tempo, (marker) => { if (marker === "added") audio?.play("retrigger", book.id); });
       else if (event.type === "cap_reached") { capReached = true; capForfeited = event.forfeitedSpins; await playTimeline("M11", tempo, (marker) => { if (marker === "cap_visible") audio?.play("cap_end", book.id); }); }
       else if (event.type === "round_end") {
+        blackoutActive = false;
         void audio?.setBlackout(false);
         const cost = book.events[0]?.type === "round_start" ? book.events[0].costMultiplier : 1;
         const ratio = event.payoutX100 / (100 * cost);
@@ -145,7 +151,7 @@
       if (view.balance) { balanceMicro = view.balance.amountMicro; currency = view.balance.currency; if (sessionStartBalance === null) sessionStartBalance = balanceMicro; }
       if (view.config) { betLevels = view.config.betLevelsMicro; if (!view.round) baseBetMicro = betLevels.includes(baseBetMicro) ? baseBetMicro : view.config.defaultBetMicro; }
       if (view.jurisdiction) { jurisdiction = view.jurisdiction; social ||= jurisdiction.socialCasino; t = selectDictionary(locale, social); if (jurisdiction.disabledTurbo && tempo === "fast") tempo = matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "normal"; }
-      if (view.round) { baseBetMicro = view.round.baseBetMicro; currency = view.round.currency; activeBook = controller?.currentRound?.book ?? null; }
+      if (view.round) { baseBetMicro = view.round.baseBetMicro; currentRoundCostMicro = view.round.costMicro; currency = view.round.currency; activeBook = controller?.currentRound?.book ?? null; }
       errorMessage = view.lastError ? t.blocked : "";
     });
     await controller.boot();
@@ -161,6 +167,19 @@
       try { await initialize(); } catch { errorMessage = t.blocked; state = "BLOCKED"; audio?.play("network_notice"); }
     });
     const keydown = (event: KeyboardEvent) => {
+      if (dialog) {
+        if (event.key === "Escape") { event.preventDefault(); closeDialog(); return; }
+        if (event.key === "Tab") {
+          const modal = document.querySelector<HTMLElement>(".dialog");
+          const focusable = [...(modal?.querySelectorAll<HTMLElement>('button:not([disabled]),select:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])') ?? [])];
+          if (focusable.length) {
+            const first = focusable[0]!, last = focusable.at(-1)!;
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+          }
+        }
+        return;
+      }
       if (event.code !== "Space" || event.repeat || jurisdiction.disabledSpacebar || dialog || replayMode || busy) return;
       const target = event.target as HTMLElement | null;
       if (target?.matches("input,textarea,button,select,[contenteditable=true]")) return;
@@ -174,6 +193,7 @@
   async function requestRound(mode: Mode) {
     if (!controller || busy || (state !== "IDLE" && state !== "RESULT")) return;
     if (state === "RESULT") controller.acknowledgeResult();
+    currentRoundCostMicro = modeCost(mode);
     capReached = false; capForfeited = 0; payoutX100 = 0; spinPayoutX100 = 0; wins = []; bonusPlayed = bonusAwarded = bonusRemaining = bonusPayoutX100 = 0;
     await playTimeline("M12", tempo, () => { vaults = [0,0,0,0,0]; scene?.hydrate(grid, vaults, []); });
     await controller.request(baseBetMicro, mode);
@@ -190,39 +210,39 @@
   async function toggleMute() { muted = !muted; saveSetting("muted", String(muted)); await audio?.setMuted(muted); }
   function updateVolumes() { audio?.setVolumes(musicVolume, effectsVolume); saveSetting("music", String(musicVolume)); saveSetting("effects", String(effectsVolume)); }
   function updateTempo() { saveSetting("tempo", tempo); }
-  function closeDialog() { dialog = null; scene?.highlightWin(null); }
+  function openDialog(next: NonNullable<typeof dialog>) { returnFocus = document.activeElement as HTMLElement | null; dialog = next; if (next === "rules") rulesTab = "mechanics"; }
+  function closeDialog() { dialog = null; scene?.highlightWin(null); const target = returnFocus; returnFocus = null; queueMicrotask(() => target?.focus()); }
   function resumeBonus() { const resume = continueBonus; continueBonus = null; resume?.(); }
   function setBet(event: Event) { baseBetMicro = BigInt((event.currentTarget as HTMLSelectElement).value); }
+  function symbolAsset(id: string) { const version = id === "L1" || id === "S" ? "v2" : "v1"; return `/assets/art/remediation/${id}-${version}.png`; }
   function focusOnMount(node: HTMLElement) { queueMicrotask(() => node.focus()); return {}; }
   const sessionTime = () => `${String(Math.floor(sessionSeconds / 60)).padStart(2,"0")}:${String(sessionSeconds % 60).padStart(2,"0")}`;
 </script>
 
 <svelte:head><meta name="description" content="Neon Heist slot client" /></svelte:head>
 
-<main class:blocked={state === "BLOCKED" || state === "RECONCILING"}>
+<main data-state={state} inert={dialog ? true : undefined} class:blocked={state === "BLOCKED" || state === "RECONCILING"} class:blackout={blackoutActive}>
   <img class="vex" src="/assets/art/vex-master-v2.png" alt="" aria-hidden="true" />
   <header>
     <div><h1>{t.title}</h1>{#if __FIXTURE_BUILD__}<p class="prototype">{locale === "ru" ? "Технологическая сборка · fixture mode" : "Technology build · fixture mode"}</p>{/if}</div>
     <nav aria-label="Service actions">
-      <button on:click={() => dialog = "rules"}>{t.rules}</button>
-      <button on:click={() => dialog = "settings"}>{t.speed}</button>
+      <button on:click={() => openDialog("rules")}>{t.rules}</button>
+      <button on:click={() => openDialog("settings")}>{t.speed}</button>
       <button aria-label={muted ? t.unmute : t.mute} aria-pressed={!muted} on:click={toggleMute}>{muted ? "◉" : "◎"}</button>
     </nav>
   </header>
-  {#if jurisdiction.displayRTP || jurisdiction.displaySessionTimer || jurisdiction.displayNetPosition}
-    <section class="jurisdiction"><span>{jurisdiction.displayRTP ? "RTP —" : ""}</span><span>{jurisdiction.displaySessionTimer ? sessionTime() : ""}</span><span>{jurisdiction.displayNetPosition && sessionStartBalance !== null ? `Net ${format(balanceMicro - sessionStartBalance)}` : ""}</span></section>
-  {/if}
-  <section class="status" class:cap={capReached} aria-live="polite"><span>{capReached ? `${t.maxReached} · ${capForfeited} ${t.stoppedSpins}` : bonusAwarded ? `Blackout · ${bonusRemaining}/${bonusAwarded}` : statusLabel()}</span><strong>{payoutX100 / 100}× B</strong></section>
+  <section class="jurisdiction" aria-label="Session information"><span>{jurisdiction.displayRTP ? "RTP —" : ""}</span><span>{jurisdiction.displaySessionTimer ? sessionTime() : ""}</span><span>{jurisdiction.displayNetPosition && sessionStartBalance !== null ? `Net ${format(balanceMicro - sessionStartBalance)}` : ""}</span></section>
+  <section class="status" class:cap={capReached} aria-live="polite"><span>{capReached ? `${t.maxReached} · ${capForfeited} ${t.stoppedSpins}` : state === "RESULT" ? statusLabel() : bonusAwarded ? `Blackout · ${bonusRemaining}/${bonusAwarded}` : statusLabel()}</span><strong>{payoutX100 / 100}× B</strong></section>
   <section class="vault-labels" aria-hidden="true">{#each vaults as value}<span>{value ? `${value}×` : t.locked}</span>{/each}</section>
   <div class="scene" bind:this={host} role="img" aria-label="Five vault reels with four rows each"></div>
-  <section class="readout" aria-live="polite"><span>{bonusAwarded ? `Blackout · ${bonusPlayed} / ${bonusAwarded} · spin ${spinPayoutX100 / 100}B` : t.result}</span><strong>{format(payoutMicro(baseBetMicro, bonusAwarded ? bonusPayoutX100 : payoutX100))}</strong>{#if wins.length}<button class="details" on:click={() => { dialog = "details"; scene?.highlightWin(wins[0] ?? null); }}>{t.details} · {wins.length}</button>{/if}</section>
+  <section class="readout" aria-live="polite"><span>{bonusAwarded ? `Blackout · ${bonusPlayed} / ${bonusAwarded} · spin ${spinPayoutX100 / 100}B` : t.result}</span><strong>{format(payoutMicro(baseBetMicro, bonusAwarded ? bonusPayoutX100 : payoutX100))}</strong>{#if wins.length}<button class="details" on:click={() => { openDialog("details"); scene?.highlightWin(wins[0] ?? null); }}>{t.details} · {wins.length}</button>{/if}</section>
   <footer>
-    <dl><div><dt>{t.balance}</dt><dd>{replayMode && !currency ? "—" : format(balanceMicro)}</dd></div><div><dt>{t.base}</dt><dd>{#if betLevels.length && state === "IDLE"}<select class="bet-select" value={String(baseBetMicro)} on:change={setBet}>{#each betLevels as level}<option value={String(level)}>{format(level)}</option>{/each}</select>{:else}{format(baseBetMicro)}{/if}</dd></div><div><dt>{t.cost}</dt><dd>{format(modeCost("base"))}</dd></div></dl>
+    <dl><div><dt>{t.balance}</dt><dd>{replayMode && !currency ? "—" : format(balanceMicro)}</dd></div><div><dt>{t.base}</dt><dd>{#if betLevels.length && state === "IDLE"}<select class="bet-select" value={String(baseBetMicro)} on:change={setBet}>{#each betLevels as level}<option value={String(level)}>{format(level)}</option>{/each}</select>{:else}{format(baseBetMicro)}{/if}</dd></div><div><dt>{t.cost}</dt><dd>{format(state === "IDLE" ? modeCost("base") : currentRoundCostMicro)}</dd></div></dl>
     <div class="actions">
       {#if replayMode}
         <button class="buy" disabled={!replayReady || busy} on:click={playReplay}>{state === "REPLAY_RESULT" ? t.replayAgain : t.replayPlay}</button>
       {:else}
-        <button class="buy" disabled={jurisdiction.disabledBuyFeature || !canAfford("bonus") || busy || (state !== "IDLE" && state !== "RESULT")} on:click={() => dialog = "buy"}>{t.buy}<small>{BONUS_COST_MULTIPLIER}× B</small></button>
+        <button class="buy" disabled={jurisdiction.disabledBuyFeature || !canAfford("bonus") || busy || (state !== "IDLE" && state !== "RESULT")} on:click={() => openDialog("buy")}>{t.buy}<small>{BONUS_COST_MULTIPLIER}× B</small></button>
         <button class="spin" disabled={!canAfford("base") || busy || (state !== "IDLE" && state !== "RESULT")} aria-label={social ? t.play : t.spin} on:click={() => requestRound("base")}>↻</button>
       {/if}
     </div>
@@ -234,10 +254,19 @@
 {#if dialog}
   <div class="backdrop" role="presentation" on:click|self={closeDialog}>
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-      <button class="close" aria-label={t.close} on:click={closeDialog}>×</button>
+      <button class="close" use:focusOnMount aria-label={t.close} on:click={closeDialog}>×</button>
       {#if dialog === "rules"}
         <h2 id="dialog-title">{t.rules}</h2>
-        <p>{t.rulesP1}</p><p>{t.rulesP2}</p><p>{t.rulesP3}</p><p>{t.disclaimer}</p>
+        <div class="rule-tabs" role="tablist">
+          {#each ["mechanics","symbols","lines","information"] as tab}<button role="tab" aria-selected={rulesTab === tab} on:click={() => rulesTab = tab as typeof rulesTab}>{t[tab as keyof Dictionary]}</button>{/each}
+        </div>
+        {#if rulesTab === "mechanics"}<p>{t.rulesP1}</p><p>{t.rulesP2}</p><p>{t.upgrades}</p><p>{t.bonusRules}</p>
+        {:else if rulesTab === "symbols"}<div class="paytable">
+          {#each ordinarySymbols as id}<article><img src={symbolAsset(id)} alt={id} /><strong>{id}</strong><span>3: {paytableX100[id][3] / 100}B</span><span>4: {paytableX100[id][4] / 100}B</span><span>5: {paytableX100[id][5] / 100}B</span></article>{/each}
+          {#each ["K","S"] as id}<article><img src={symbolAsset(id)} alt={id} /><strong>{id}</strong><span>{id === "K" ? t.upgrades : t.bonusRules}</span></article>{/each}
+        </div>
+        {:else if rulesTab === "lines"}<ol class="line-table">{#each paylines as line, index}<li><strong>{index + 1}</strong> {line.map((row) => row + 1).join("–")}</li>{/each}</ol>
+        {:else}<p>{t.rtpPending}</p><p>{t.rulesP3}</p><p>{t.disclaimer}</p>{/if}
       {:else if dialog === "settings"}
         <h2 id="dialog-title">{t.settings}</h2>
         <label>{t.language} <select value={locale} on:change={(event) => changeLocale(event.currentTarget.value as Locale)}><option value="en">English</option><option value="ru">Русский</option></select></label>

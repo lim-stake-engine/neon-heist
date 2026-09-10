@@ -34,7 +34,6 @@ const smallWinGrid: RawGrid = [
 const secondLossGrid: RawGrid = [
   ["L1","H2","L4","H4"], ["H3","L2","H1","L3"], ["H4","L4","L2","H2"], ["L3","H1","H3","L1"], ["H2","L2","H4","L4"]
 ];
-export const demoBaseBooks = [makeBaseBook(9101, lossGrid), makeBaseBook(9102, smallWinGrid), fixtureBook, makeBaseBook(9103, secondLossGrid), makeBaseBook(9104, lossGrid)] as const;
 
 const neutralGrid: RawGrid = [
   ["H2","L1","L3","H4"], ["L2","H3","L4","H1"], ["H4","L1","H2","L3"], ["L4","H3","L2","H1"], ["H2","L3","H4","L1"]
@@ -57,6 +56,59 @@ for (let spin = 1; spin <= 8; spin += 1) {
 bonusEvents.push({ index: bonusEvents.length, type: "bonus_end", played: 8, bonusPayoutX100: bonusTotal, reason: "complete" });
 bonusEvents.push({ index: bonusEvents.length, type: "round_end", payoutX100: bonusTotal, stopReason: "complete" });
 export const fixtureBonusBook = bookSchema.parse({ id: 9002, payoutMultiplier: bonusTotal, events: bonusEvents });
+
+const retriggerGrid: RawGrid = [
+  ["S","H1","L2","H3"], ["H2","L2","H3","L4"], ["H4","L1","H2","L3"], ["L4","H3","L2","H1"], ["S","L3","H4","L1"]
+];
+function makeRetriggerBook() {
+  const events: unknown[] = [
+    { index: 0, type: "round_start", schemaVersion: 1, rulesVersion: RULES_VERSION, mathVersion: "fixture-v1", mode: "bonus", costMultiplier: 100, capX100: CAP_X100 },
+    { index: 1, type: "bonus_start", source: "purchase", awarded: 8, vaults: [0,0,2,0,0], bonusScenarioId: "fixture-retrigger-9005" }
+  ];
+  let vaults: Vaults = [0,0,2,0,0], total = 0, played = 0, awarded = 8, remaining = 8;
+  while (remaining > 0) {
+    played += 1; remaining -= 1;
+    const rawGrid = played === 1 ? retriggerGrid : neutralGrid;
+    const reveal = resolveReveal(rawGrid, vaults, total);
+    events.push({ index: events.length, type: "spin_result", phase: "bonus", spinIndex: played, rawGrid, vaultBefore: vaults, ...reveal, counters: { played, awarded, remaining } });
+    vaults = reveal.vaultAfter; total = reveal.totalPayoutX100;
+    if (played === 1) {
+      awarded += 2; remaining += 2;
+      events.push({ index: events.length, type: "bonus_extend", scatterCount: 2, added: 2, awardedAfter: awarded, remainingAfter: remaining });
+    }
+  }
+  events.push({ index: events.length, type: "bonus_end", played, bonusPayoutX100: total, reason: "complete" });
+  events.push({ index: events.length, type: "round_end", payoutX100: total, stopReason: "complete" });
+  return bookSchema.parse({ id: 9005, payoutMultiplier: total, events });
+}
+export const fixtureRetriggerBook = makeRetriggerBook();
+
+const naturalThreeGrid: RawGrid = [
+  ["S","H1","L2","H3"], ["H2","L2","H3","L4"], ["S","L1","H2","L3"], ["L4","H3","L2","H1"], ["S","L3","H4","L1"]
+];
+function makeNaturalThreeBook() {
+  const base = resolveReveal(naturalThreeGrid, initialVaults);
+  const events: unknown[] = [
+    { index: 0, type: "round_start", schemaVersion: 1, rulesVersion: RULES_VERSION, mathVersion: "fixture-v1", mode: "base", costMultiplier: 1, capX100: CAP_X100 },
+    { index: 1, type: "spin_result", phase: "base", spinIndex: 0, rawGrid: naturalThreeGrid, vaultBefore: initialVaults, ...base, counters: null },
+    { index: 2, type: "bonus_start", source: "scatter", awarded: 8, vaults: [0,0,2,0,0], bonusScenarioId: "fixture-natural3-9105" }
+  ];
+  let vaults: Vaults = [0,0,2,0,0], total = base.totalPayoutX100, played = 0;
+  while (played < 8) {
+    played += 1; const reveal = resolveReveal(neutralGrid, vaults, total);
+    events.push({ index: events.length, type: "spin_result", phase: "bonus", spinIndex: played, rawGrid: neutralGrid, vaultBefore: vaults, ...reveal, counters: { played, awarded: 8, remaining: 8 - played } });
+    vaults = reveal.vaultAfter; total = reveal.totalPayoutX100;
+  }
+  events.push({ index: events.length, type: "bonus_end", played, bonusPayoutX100: total - base.totalPayoutX100, reason: "complete" });
+  events.push({ index: events.length, type: "round_end", payoutX100: total, stopReason: "complete" });
+  return bookSchema.parse({ id: 9105, payoutMultiplier: total, events });
+}
+export const fixtureNaturalThreeBook = makeNaturalThreeBook();
+export const demoBaseBooks = [
+  makeBaseBook(9101, lossGrid), makeBaseBook(9102, smallWinGrid), fixtureBook,
+  makeBaseBook(9103, secondLossGrid), makeBaseBook(9104, lossGrid), makeBaseBook(9106, lossGrid),
+  fixtureNaturalThreeBook
+] as const;
 
 function makeMergeBook() {
   const events: unknown[] = [

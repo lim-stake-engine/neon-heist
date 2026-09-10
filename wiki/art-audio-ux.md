@@ -3,9 +3,10 @@
 The previous runtime visual set was rejected. Remediation now binds the scene to
 the supplied A/B/C target references: five deep four-row vault housings, the
 specified H1–L4/K/S symbol family, persistent vertical Wild mechanisms, and Vex
-on the right. A generated replacement vault housing and H1 master are integrated
-as drafts after alpha cleanup; the remaining legacy atlas cells and old
-environment/character placement are temporary and cannot pass R3.
+on the right. A generated replacement vault housing and ten separate semantic
+symbol masters are integrated as drafts after alpha cleanup; the rejected
+fractional atlas is no longer loaded or shipped. The old environment/Vex artwork
+and incomplete vault rig remain temporary and cannot pass R3.
 
 Motion is expressed as M00–M12 timeline contracts with explicit durations,
 markers, and end states. Normal, fast, and reduced modes change presentation

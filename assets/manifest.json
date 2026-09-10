@@ -25,9 +25,44 @@
       "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
     },
     {
+      "assetId": "H3_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/H3-v1.png",
+      "sha256": "c1c811f33c0d59f72082f62a41ffe1f2c175b0c78b959612119e3a0f4c092e9e",
+      "sourceSize": [1536, 1024], "trimmedRect": [0, 0, 1536, 1024], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+    },
+    {
+      "assetId": "H4_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/H4-v1.png",
+      "sha256": "1b8b4f000e41064f72905c5d8c36e050e5375f67b174fe1c9eaaa38bf502f08d",
+      "sourceSize": [1254, 1254], "trimmedRect": [0, 0, 1254, 1254], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+    },
+    {
       "assetId": "L1_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/L1-v1.png",
-      "sha256": "ed3acb143f90d5b3ac18ed2a5378b931bd5b8a07322d227edfddfb6e7e53033e",
+      "file": "apps/game/public/assets/art/remediation/L1-v2.png",
+      "sha256": "ac90f04bef3fe3fe47edc17d84fffe43f1ed0e1a2b54a26f25519eeff555072b",
+      "sourceSize": [1312, 1199], "trimmedRect": [0, 0, 1312, 1199], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+    },
+    {
+      "assetId": "L2_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/L2-v1.png",
+      "sha256": "c152537bd142a94af864044ceca5ff2c45a0067c8c2bff361032ec7d4252c08f",
+      "sourceSize": [1310, 1201], "trimmedRect": [0, 0, 1310, 1201], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+    },
+    {
+      "assetId": "L3_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/L3-v1.png",
+      "sha256": "cdbf4c4ee695d79b92d2d4e79591690616bd5070ecff83197181dcb5cdea2eb2",
+      "sourceSize": [1369, 1149], "trimmedRect": [0, 0, 1369, 1149], "pivot": [0.5, 0.5],
+      "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
+    },
+    {
+      "assetId": "L4_DRAFT",
+      "file": "apps/game/public/assets/art/remediation/L4-v1.png",
+      "sha256": "67e7200304b151b3f1fbdff8664f2c8c96632e934cf8f15bdbc17c91e37fac83",
       "sourceSize": [1254, 1254], "trimmedRect": [0, 0, 1254, 1254], "pivot": [0.5, 0.5],
       "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M01", "acceptance": "DRAFT"
     },
@@ -40,9 +75,9 @@
     },
     {
       "assetId": "S_DRAFT",
-      "file": "apps/game/public/assets/art/remediation/S-v1.png",
-      "sha256": "347b70278b309b15e4269c91e5d666e941dd69a1297c868251003079deed5680",
-      "sourceSize": [1269, 1239], "trimmedRect": [0, 0, 1269, 1239], "pivot": [0.5, 0.5],
+      "file": "apps/game/public/assets/art/remediation/S-v2.png",
+      "sha256": "ca22f7920ecfdfaf3616a74ebfe9307ffd207b5cae972064f0b3cd05e60288c9",
+      "sourceSize": [1302, 1208], "trimmedRect": [0, 0, 1302, 1208], "pivot": [0.5, 0.5],
       "scaleProfile": "44/56/128/256", "atlas": null, "animationId": "M05-M08", "acceptance": "DRAFT"
     },
     {
@@ -58,31 +93,6 @@
       "sha256": "c8cea8cb900eb48656de2d6e9859ffafd7e210fe9c21c345daa2e574017dbb1a",
       "sourceSize": [1024, 1536], "trimmedRect": [0, 0, 1024, 1536], "pivot": [0.5, 1],
       "scaleProfile": "desktop", "atlas": null, "animationId": "M00"
-    },
-    {
-      "assetId": "SYMBOL_ATLAS",
-      "file": "apps/game/public/assets/art/symbol-atlas-v2.png",
-      "sha256": "753a39f8a4a193c84101f9b33605134b99dd0116034167e3a704304414064942",
-      "sourceSize": [1774, 887], "trimmedRect": [0, 0, 1774, 887], "pivot": [0.5, 0.5],
-      "scaleProfile": "desktop/mobile", "atlas": "symbols-v2", "animationId": "M01"
-    },
-    {
-      "assetId": "SYMBOL_KEY",
-      "file": "apps/game/public/assets/art/key-master-v1.png",
-      "sha256": "9bf21cd4c7e401767af60aaa81f4eb68ab8d0d94f32d210e3131cc171bee200a",
-      "sourceSize": [1340, 1174], "trimmedRect": [0, 0, 1340, 1174], "pivot": [0.5, 0.5],
-      "scaleProfile": "desktop/mobile", "atlas": null, "animationId": "M02"
-    },
-    {
-      "assetId": "SYMBOL_BLACKOUT",
-      "file": "apps/game/public/assets/art/blackout-master-v2.png",
-      "sha256": "1b88bcf621a8e27c07fd4e6cadcdedf2a8d2230587d7d59f2e8707c95de2f831",
-      "sourceSize": [1254, 1254], "trimmedRect": [0, 0, 1254, 1254], "pivot": [0.5, 0.5],
-      "scaleProfile": "desktop/mobile", "atlas": null, "animationId": "M06"
     }
-  ],
-  "atlasFrames": {
-    "H1": [0, 0, 354.8, 443.5], "H2": [354.8, 0, 354.8, 443.5], "H3": [709.6, 0, 354.8, 443.5], "H4": [1064.4, 0, 354.8, 443.5],
-    "L1": [1419.2, 0, 354.8, 443.5], "L2": [0, 443.5, 354.8, 443.5], "L3": [354.8, 443.5, 354.8, 443.5], "L4": [709.6, 443.5, 354.8, 443.5]
-  }
+  ]
 }

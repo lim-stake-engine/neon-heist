@@ -11,6 +11,7 @@ export interface Dictionary {
   retry: string;
   music: string; effects: string;
   maxReached: string; stoppedSpins: string;
+  mechanics: string; symbols: string; lines: string; information: string; upgrades: string; bonusRules: string; rtpPending: string;
 }
 
 const en: Dictionary = {
@@ -23,6 +24,7 @@ const en: Dictionary = {
   playing: "Playing", resultState: "Result", reconciling: "Connection uncertain — reload to reconcile", blocked: "Unavailable",
   replayLoading: "Loading replay", replayReady: "Replay ready", replayPlaying: "Playing replay", replayResult: "Replay result",
   buyTitle: "Buy Blackout", retry: "Reload and reconcile", music: "Music", effects: "Effects", maxReached: "Maximum win reached", stoppedSpins: "remaining spins ended",
+  mechanics: "Game", symbols: "Symbols", lines: "20 lines", information: "Limits", upgrades: "Vault levels: 0 → 2 → 3 → 5 → 8. Adjacent open vaults join; the largest participating circuit is applied once per line.", bonusRules: "Blackout awards 8/10/12 spins for 3/4/5 Scatter symbols. Two or more Scatters retrigger up to 2 spins, with 20 awarded spins maximum.", rtpPending: "RTP is shown only from an approved frozen math manifest. This engineering build has no approved RTP value.",
   rulesP1: "Five reels, four rows and 20 fixed paylines. Wins pay left to right from the first reel. Only the highest combination on each line pays.",
   rulesP2: "A Key opens its reel as a Vault Wild. Adjacent open vaults form one circuit; their values add and the highest participating circuit multiplier applies once.",
   rulesP3: "Three, four or five Blackout symbols award 8, 10 or 12 free spins. A purchased Blackout costs 100 base bets. The round limit is 20,000 times the base bet.",
@@ -39,6 +41,7 @@ const ru: Dictionary = {
   playing: "Воспроизведение", resultState: "Результат", reconciling: "Статус соединения неизвестен — перезагрузите для сверки", blocked: "Недоступно",
   replayLoading: "Загрузка повтора", replayReady: "Повтор готов", replayPlaying: "Воспроизведение повтора", replayResult: "Результат повтора",
   buyTitle: "Купить Blackout", retry: "Перезагрузить и сверить", music: "Музыка", effects: "Эффекты", maxReached: "Достигнут максимум", stoppedSpins: "оставшихся вращений прекращено",
+  mechanics: "Игра", symbols: "Символы", lines: "20 линий", information: "Лимиты", upgrades: "Уровни сейфа: 0 → 2 → 3 → 5 → 8. Соседние открытые сейфы объединяются; один наибольший участвующий множитель применяется к линии один раз.", bonusRules: "Blackout даёт 8/10/12 вращений за 3/4/5 Scatter. Два и более Scatter добавляют до 2 вращений; максимум выдачи — 20.", rtpPending: "RTP выводится только из утверждённого замороженного math manifest. У инженерной сборки нет утверждённого RTP.",
   rulesP1: "Пять барабанов, четыре строки и 20 фиксированных линий. Совпадения оплачиваются слева направо от первого барабана. На линии учитывается только старшая комбинация.",
   rulesP2: "Ключ открывает весь барабан как Wild. Соседние сейфы образуют одну цепь; их значения складываются, а наибольший участвующий множитель применяется один раз.",
   rulesP3: "Три, четыре или пять Blackout дают 8, 10 или 12 бесплатных вращений. Покупка Blackout стоит 100 базовых ставок. Максимум раунда — 20 000 базовых ставок.",

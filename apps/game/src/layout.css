@@ -1,37 +1,74 @@
-main {
-  grid-template-rows: auto 20px auto auto minmax(216px, 53.3vh) auto auto;
-  align-content: start;
+:root {
+  --cabinet-top: clamp(100px, 14.074vh, 152px);
+  --cabinet-width: min(69.167vw, 1328px);
+  --cabinet-height: calc(var(--cabinet-width) * 734 / 1328);
+  --cabinet-left: calc((100vw - var(--cabinet-width)) / 2);
+  --field-inset: calc(var(--cabinet-width) * 24 / 1328);
 }
+
+main { position: relative; display: block; width: min(100%, 1920px); min-height: 100dvh; padding: 0; }
+header { position: absolute; z-index: 4; inset: 32px 32px auto; }
+.jurisdiction { position: absolute; z-index: 4; top: 104px; left: 50%; transform: translateX(-50%); }
+.status { position: absolute; z-index: 4; top: 100px; left: 32px; right: 32px; }
 
 .scene {
-  height: min(53.3vh, 576px);
+  position: absolute; z-index: 1; top: var(--cabinet-top); left: var(--cabinet-left);
+  width: var(--cabinet-width); height: var(--cabinet-height); min-height: 0; aspect-ratio: 1328 / 734;
 }
 
+.readout {
+  position: absolute; z-index: 4; top: calc(var(--cabinet-top) + var(--cabinet-height) + 6px);
+  left: calc(var(--cabinet-left) + var(--field-inset));
+  width: calc(var(--cabinet-width) - var(--field-inset) * 2); height: 40px;
+}
+
+footer {
+  position: absolute; z-index: 4; top: calc(var(--cabinet-top) + var(--cabinet-height) + 66px);
+  left: calc(var(--cabinet-left) + var(--field-inset));
+  width: calc(var(--cabinet-width) - var(--field-inset) * 2); height: 80px;
+}
+
+@media (min-width: 1200px) { .scene { margin-right: 0; } }
+
 @media (max-width: 600px) {
-  main { grid-template-rows: auto 20px 36px 28px 288px 56px auto; }
-  .scene { height: 288px; min-height: 288px; }
+  :root {
+    --cabinet-top: 164px; --cabinet-width: calc(100vw - 12px); --cabinet-height: calc(var(--cabinet-width) * 390 / 378);
+    --cabinet-left: 6px; --field-inset: 6px;
+  }
+  main { padding: 0; }
+  header { top: 6px; left: 6px; right: 6px; min-height: 74px; }
+  .jurisdiction { top: 88px; }
+  .status { top: 124px; left: 6px; right: 6px; min-height: 36px; }
+  .scene { aspect-ratio: 378 / 390; }
+  .readout { top: 560px; left: 12px; width: calc(100vw - 24px); height: 56px; }
+  footer { top: 624px; left: 12px; width: calc(100vw - 24px); height: 144px; display: block; }
+  footer dl { position: absolute; inset: 0 0 auto; height: 52px; }
+  footer .actions { position: absolute; right: 0; bottom: 0; height: 80px; align-items: center; }
 }
 
 @media (max-width: 340px) {
-  main { grid-template-rows: 40px 16px 32px 28px 216px 40px auto; }
-  .scene { height: 216px; min-height: 216px; }
+  :root {
+    --cabinet-top: 84px; --cabinet-width: calc(100vw - 8px); --cabinet-height: calc(var(--cabinet-width) * 300 / 312);
+    --cabinet-left: 4px; --field-inset: 4px;
+  }
+  header { top: 4px; left: 4px; right: 4px; min-height: 36px; height: 36px; }
+  .jurisdiction { display: none; }
+  .status { top: 44px; left: 4px; right: 4px; min-height: 32px; height: 32px; }
+  .scene { aspect-ratio: 312 / 300; }
+  .readout { top: 388px; left: 8px; width: calc(100vw - 16px); height: 40px; min-height: 40px; }
+  footer { top: 436px; left: 8px; width: calc(100vw - 16px); height: 124px; }
+  footer dl { height: 48px; }
+  footer .actions { height: 68px; }
 }
 
 @media (min-width: 601px) and (max-height: 500px) {
-  main {
-    grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
-    grid-template-rows: 48px 28px 48px 48px minmax(0, 1fr);
-    gap: 4px 10px;
-    min-height: 100dvh;
-    padding: 6px;
-  }
-  header { grid-column: 1 / -1; grid-row: 1; }
-  .jurisdiction { grid-column: 2; grid-row: 2; }
-  .status { grid-column: 2; grid-row: 3; }
-  .vault-labels { grid-column: 1; grid-row: 2; }
-  .scene { grid-column: 1; grid-row: 3 / 6; height: auto; min-height: 0; }
-  .readout { grid-column: 2; grid-row: 4; }
-  footer { grid-column: 2; grid-row: 5; display: grid; align-content: start; gap: 8px; }
-  footer dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  footer .actions { justify-content: end; }
+  main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr); grid-template-rows: 48px 28px 48px 48px minmax(0, 1fr); gap: 4px 10px; min-height: 100dvh; padding: 6px; }
+  header { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1; }
+  .jurisdiction { position: relative; inset: auto; transform: none; grid-column: 2; grid-row: 2; }
+  .status { position: relative; inset: auto; grid-column: 2; grid-row: 3; }
+  .scene { position: relative; inset: auto; width: auto; height: auto; grid-column: 1; grid-row: 3 / 6; aspect-ratio: auto; }
+  .readout { position: relative; inset: auto; width: auto; height: auto; grid-column: 2; grid-row: 4; }
+  footer { position: relative; inset: auto; width: auto; height: auto; grid-column: 2; grid-row: 5; display: grid; align-content: start; gap: 8px; }
+  footer dl { position: relative; inset: auto; height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  footer .actions { position: relative; inset: auto; height: auto; justify-content: end; }
 }

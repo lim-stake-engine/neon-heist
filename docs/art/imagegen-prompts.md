@@ -62,3 +62,30 @@ checkerboard, text, logo, watermark, UI, floor, casino imagery, or extra object.
 K received an image-edit extraction pass that preserved exact geometry while
 replacing only the generated background. Runtime alpha cleanup used
 `tools/extract_generated_alpha.py`; no generative redesign occurs in that step.
+
+## Art Rescue 4.0 connected machine pass
+
+Date: 2026-09-11. Mode: built-in image generation using actual local reference
+images; no CLI/API fallback. Runtime derivatives are WebP Q90. Because the
+built-in transparency attempt produced a baked checkerboard, accepted v4 masters
+instead use a uniform near-black `#030609` exterior that matches the scene.
+
+- `cabinet-master-v1.png`: generated from A/C as one orthographic, physically
+  connected five-window machine with one bridge, five round locks and a
+  continuous lower Circuit rail. A first checkerboard-background output and a
+  targeted extraction edit were rejected; the accepted edit preserved geometry
+  and replaced only the exterior with uniform near-black.
+- `wild-core-master-v1.png`: generated from the accepted cabinet and C as one
+  tall mechanical reactor with a central lock/core and four vertical energy
+  channels. Prompt prohibited typography, UI, character, loose symbols and a
+  surrounding cabinet.
+- `shutters-master-v1.png`: generated from the accepted cabinet and A as one
+  closed, front-orthographic pair of equal steel leaves with an exact central
+  seam. Runtime uses the same master beneath separate left/right masks so the
+  leaves move as registered physical parts.
+
+All three prompts specified blackened steel, aged brass, restrained cyan/amber
+light, clean edge-to-edge `#030609`, no checkerboard, no text/logo/watermark and
+crisp small-scale game-art rendering. Generated originals are retained under
+`assets/masters/art-rescue-v4/`; selected runtime paths and hashes are in
+`assets/manifest.json`.

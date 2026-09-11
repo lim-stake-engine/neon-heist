@@ -14,6 +14,9 @@ describe("visual fixture books", () => {
   });
   it("provides valid merge and exact CAP books for visual QA", () => {
     expect(replayBook(fixtureMergeBook).ended).toBe(true);
+    const mergeSpins = fixtureMergeBook.events.filter((event) => event.type === "spin_result");
+    expect(mergeSpins[0]).toMatchObject({ vaultBefore: [0, 0, 2, 0, 0], vaultAfter: [0, 2, 2, 2, 0] });
+    expect(mergeSpins[1]).toMatchObject({ vaultBefore: [0, 2, 2, 2, 0], vaultAfter: [0, 3, 3, 3, 0] });
     const cap = replayBook(fixtureCapBook);
     expect(cap.totalPayoutX100).toBe(2_000_000);
     expect(cap.stopReason).toBe("cap");

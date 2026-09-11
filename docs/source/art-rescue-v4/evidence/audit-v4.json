@@ -1,0 +1,55 @@
+{
+  "revision": "4.0",
+  "date": "2026-09-11",
+  "commit": "b212d63035080535b4b54075c1a868ac6c31445e",
+  "comparedWith": "d1787c3026aad32a786b36bea8f5ccfdc800ffc6",
+  "baseline": {
+    "tests": {
+      "files": 10,
+      "passed": 48,
+      "failed": 0
+    },
+    "check": "PASS, Svelte 0 errors / 0 warnings",
+    "build": "PASS",
+    "installOffline": "PASS"
+  },
+  "newRegression": {
+    "file": "regression/audit-v4-win-path.test.ts",
+    "method": "real VaultScene.prototype.highlightWin with GraphicsContext",
+    "result": "FAIL: unexpected origin (0,0) in winning path",
+    "meaning": "Product defect; initial dependency setup issue was resolved before this result"
+  },
+  "existingVideo": {
+    "repositoryPath": "docs/evidence/remediation/video/r5-normal-walkthrough.mp4",
+    "durationSeconds": 35.8,
+    "fps": 10,
+    "size": [
+      1366,
+      768
+    ],
+    "audioStreams": 0,
+    "reviewScope": "metadata, capture script, repository contact sheet; no newly recorded gameplay"
+  },
+  "interactiveAudit": {
+    "status": "NOT_RUN",
+    "reason": "Vite localhost started; Cloud Browser ERR_BLOCKED_BY_CLIENT"
+  },
+  "notReexecuted": [
+    "full math catalog",
+    "staging",
+    "physical device performance",
+    "listening test"
+  ],
+  "platformSources": {
+    "qualityRankings": "https://stake-engine.com/docs/approval-guidelines/game-quality-rankings",
+    "submissionChecklist": "https://stake-engine.com/docs/approval-guidelines/submission-checklist",
+    "generalRequirements": "https://stake-engine.com/docs/approval-guidelines",
+    "access": "public rendered pages inspected; team-specific checklist requires login",
+    "thresholdNote": "Public descriptions conflict. User-reported 6/9 kept as owner constraint, not verified platform threshold."
+  },
+  "confidenceBoundaries": {
+    "confirmed": "code, resource dimensions, baseline commands, winning-path regression, declared unfinished art",
+    "inferred": "task breadth and report-driven progression contributed to failure to finish art",
+    "unknown": "agent internal stopping reason, available time/context, full execution transcript, effect of changing reasoning level"
+  }
+}

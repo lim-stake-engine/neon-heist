@@ -35,6 +35,7 @@
   let grid: RawGrid = [["H1","H3","L3","L2"],["H2","L2","L4","H1"],["H3","L3","H1","L1"],["H2","L1","L2","L3"],["H1","H4","L1","L4"]];
   let wins: Win[] = [];
   let busy = false;
+  let actionPending = false;
   let skipAllowed = false;
   let activeBook: GameBook | null = null;
   let replayMode = params.get("replay") === "true";
@@ -160,7 +161,7 @@
       if (view.config) { betLevels = view.config.betLevelsMicro; if (!view.round) baseBetMicro = betLevels.includes(baseBetMicro) ? baseBetMicro : view.config.defaultBetMicro; }
       if (view.jurisdiction) { jurisdiction = view.jurisdiction; social ||= jurisdiction.socialCasino; t = selectDictionary(locale, social); if (jurisdiction.disabledTurbo && tempo === "fast") tempo = matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "normal"; }
       if (view.round) { baseBetMicro = view.round.baseBetMicro; currentRoundCostMicro = view.round.costMicro; currency = view.round.currency; activeBook = controller?.currentRound?.book ?? null; }
-      errorMessage = view.lastError ? t.blocked : "";
+      errorMessage = view.lastError ? (__FIXTURE_BUILD__ ? `${t.blocked}: ${view.lastError}` : t.blocked) : "";
     });
     await controller.boot();
   }
@@ -168,6 +169,9 @@
   onMount(() => {
     let disposed = false;
     audio = new AudioDirector(); audio.setVolumes(musicVolume, effectsVolume); void audio.setMuted(muted);
+    if (__FIXTURE_BUILD__ && params.get("record") === "true") {
+      (window as Window & { __NEON_HEIST_CAPTURE_AUDIO__?: () => Promise<MediaStream | null> }).__NEON_HEIST_CAPTURE_AUDIO__ = () => audio?.createCaptureStream() ?? Promise.resolve(null);
+    }
     scene = new VaultScene(presentationClock);
     void scene.mount(host).then(async () => {
       if (disposed) return;
@@ -188,23 +192,29 @@
         }
         return;
       }
-      if (event.code !== "Space" || event.repeat || jurisdiction.disabledSpacebar || dialog || replayMode || busy) return;
+      if (event.code !== "Space" || event.repeat || jurisdiction.disabledSpacebar || dialog || replayMode || busy || actionPending) return;
       const target = event.target as HTMLElement | null;
       if (target?.matches("input,textarea,button,select,[contenteditable=true]")) return;
       event.preventDefault(); void requestRound("base");
     };
     addEventListener("keydown", keydown);
     const timer = setInterval(() => { sessionSeconds += 1; }, 1000);
-    return () => { disposed = true; clearInterval(timer); removeEventListener("keydown", keydown); scene?.destroy(); presentationClock.dispose(); audio?.dispose(); };
+    return () => { disposed = true; clearInterval(timer); removeEventListener("keydown", keydown); delete (window as Window & { __NEON_HEIST_CAPTURE_AUDIO__?: unknown }).__NEON_HEIST_CAPTURE_AUDIO__; scene?.destroy(); presentationClock.dispose(); audio?.dispose(); };
   });
 
   async function requestRound(mode: Mode) {
-    if (!controller || busy || (state !== "IDLE" && state !== "RESULT")) return;
-    if (state === "RESULT") controller.acknowledgeResult();
-    currentRoundCostMicro = modeCost(mode);
-    capReached = false; capForfeited = 0; payoutX100 = 0; spinPayoutX100 = 0; wins = []; bonusPlayed = bonusAwarded = bonusRemaining = bonusPayoutX100 = 0;
-    await present("M12", () => { vaults = [0,0,0,0,0]; scene?.hydrate(grid, vaults, []); });
-    await controller.request(baseBetMicro, mode);
+    if (!controller || busy || actionPending || (state !== "IDLE" && state !== "RESULT")) return;
+    actionPending = true;
+    const requestedBet = baseBetMicro;
+    try {
+      if (state === "RESULT") controller.acknowledgeResult();
+      currentRoundCostMicro = modeCost(mode);
+      capReached = false; capForfeited = 0; payoutX100 = 0; spinPayoutX100 = 0; wins = []; bonusPlayed = bonusAwarded = bonusRemaining = bonusPayoutX100 = 0;
+      await present("M12", () => { vaults = [0,0,0,0,0]; scene?.setCircuits(vaults, false); scene?.hydrate(grid, vaults, []); });
+      await controller.request(requestedBet, mode);
+    } finally {
+      actionPending = false;
+    }
   }
 
   async function playReplay() {
@@ -242,7 +252,6 @@
   </header>
   <section class="jurisdiction" aria-label={t.sessionInformation}><span>{jurisdiction.displayRTP ? "RTP —" : ""}</span><span>{jurisdiction.displaySessionTimer ? sessionTime() : ""}</span><span>{jurisdiction.displayNetPosition && sessionStartBalance !== null ? `${t.net} ${format(balanceMicro - sessionStartBalance)}` : ""}</span></section>
   <section class="status" class:cap={capReached} aria-live="polite"><span>{capReached ? `${t.maxReached} · ${capForfeited} ${t.stoppedSpins}` : state === "RESULT" ? statusLabel() : bonusAwarded ? `${t.bonusName} · ${bonusRemaining}/${bonusAwarded}` : statusLabel()}</span>{#if skipAllowed}<button class="skip" on:click={() => presentationClock.finish()}>{t.skip}</button>{/if}<strong>{payoutX100 / 100}× B</strong></section>
-  <section class="vault-labels" aria-hidden="true">{#each vaults as value}<span>{value ? `${value}×` : t.locked}</span>{/each}</section>
   <div class="scene" bind:this={host} role="img" aria-label={t.reelsLabel}></div>
   <section class="readout" aria-live="polite"><span>{bonusAwarded ? `${t.bonusName} · ${bonusPlayed} / ${bonusAwarded} · ${t.currentSpin} ${spinPayoutX100 / 100}B` : t.result}</span><strong>{format(payoutMicro(baseBetMicro, bonusAwarded ? bonusPayoutX100 : payoutX100))}</strong>{#if wins.length}<button class="details" on:click={() => { openDialog("details"); scene?.highlightWin(wins[0] ?? null); }}>{t.details} · {wins.length}</button>{/if}</section>
   <footer>
@@ -251,8 +260,8 @@
       {#if replayMode}
         <button class="buy" disabled={!replayReady || busy} on:click={playReplay}>{state === "REPLAY_RESULT" ? t.replayAgain : t.replayPlay}</button>
       {:else}
-        <button class="buy" disabled={jurisdiction.disabledBuyFeature || !canAfford("bonus") || busy || (state !== "IDLE" && state !== "RESULT")} on:click={() => openDialog("buy")}>{t.buy}<small>{BONUS_COST_MULTIPLIER}× B</small></button>
-        <button class="spin" disabled={!canAfford("base") || busy || (state !== "IDLE" && state !== "RESULT")} aria-label={social ? t.play : t.spin} on:click={() => requestRound("base")}>↻</button>
+        <button class="buy" disabled={jurisdiction.disabledBuyFeature || !canAfford("bonus") || busy || actionPending || (state !== "IDLE" && state !== "RESULT")} on:click={() => openDialog("buy")}>{t.buy}<small>{BONUS_COST_MULTIPLIER}× B</small></button>
+        <button class="spin" disabled={!canAfford("base") || busy || actionPending || (state !== "IDLE" && state !== "RESULT")} aria-label={social ? t.play : t.spin} on:click={() => requestRound("base")}>↻</button>
       {/if}
     </div>
   </footer>

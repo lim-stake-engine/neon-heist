@@ -28,6 +28,9 @@ export class AudioDirector {
   private muted = true;
   private blackoutActive = false;
   private effectsVolume = .62;
+  private captureContext?: AudioContext;
+  private captureDestination?: MediaStreamAudioDestinationNode;
+  private capturedElements = new WeakSet<HTMLAudioElement>();
 
   constructor(runtime: AudioRuntime = browserRuntime()) {
     this.runtime = runtime;
@@ -77,6 +80,7 @@ export class AudioDirector {
     const count = variantCounts[id] ?? 1;
     const variant = count > 1 ? `_v${Math.abs(decorativeSeed) % count + 1}` : "";
     const voice = this.runtime.create(`/assets/audio/${id}${variant}.${this.extension}`);
+    this.routeToCapture(voice);
     voice.volume = this.effectsVolume * (id.startsWith("ui_") ? .72 : 1);
     this.voices.add(voice);
     const release = () => this.releaseVoice(voice);
@@ -84,6 +88,22 @@ export class AudioDirector {
     voice.addEventListener("error", release, { once: true });
     voice.addEventListener("abort", release, { once: true });
     void voice.play().catch(release);
+  }
+
+  async createCaptureStream(): Promise<MediaStream | null> {
+    if (typeof AudioContext === "undefined") return null;
+    this.captureContext ??= new AudioContext();
+    this.captureDestination ??= this.captureContext.createMediaStreamDestination();
+    this.routeToCapture(this.base); this.routeToCapture(this.blackout);
+    await this.captureContext.resume();
+    return this.captureDestination.stream;
+  }
+
+  private routeToCapture(element: HTMLAudioElement): void {
+    if (!this.captureContext || !this.captureDestination || this.capturedElements.has(element)) return;
+    const source = this.captureContext.createMediaElementSource(element);
+    source.connect(this.captureContext.destination); source.connect(this.captureDestination);
+    this.capturedElements.add(element);
   }
 
   private canPlay(): boolean {
@@ -135,5 +155,6 @@ export class AudioDirector {
     this.base.pause();
     this.blackout.pause();
     this.clearVoices();
+    void this.captureContext?.close();
   }
 }

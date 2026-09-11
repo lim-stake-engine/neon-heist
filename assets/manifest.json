@@ -1,8 +1,8 @@
 {
-  "visualVersion": "NH-VIS-3.0-draft",
+  "visualVersion": "NH-VIS-4.0-draft",
   "generatedBy": "OpenAI built-in image generation",
   "license": "Original project art; no third-party stock or samples",
-  "runtimeProfile": "webp-q88-alpha100",
+  "runtimeProfile": "mixed legacy WebP Q88/alpha and Art Rescue v4 WebP Q90/opaque-black",
   "assets": [
     {
       "assetId": "VAULT_HOUSING_DRAFT", "semanticId": "VAULT_HOUSING", "visualVersion": "NH-VIS-3.0-draft", "status": "draft",
@@ -83,6 +83,27 @@
       "file": "apps/game/public/assets/art/vex-master-v2.webp", "sha256": "344329931af3bdd21777256bb192ab7ca37c1b5ffb77d56b80bfaecd4b8634b3",
       "source": "assets/masters/vex-master-v2.png", "licenseProvenance": "Original AI-assisted project art; checkerboard attempt retained only as rejected source", "sourceSize": [1024, 1536], "contentBounds": [41, 0, 971, 1516], "pivot": [0.5, 1],
       "anchors": { "feet": [0.5, 0.99] }, "layers": ["flattened-character-draft"], "animationIds": ["M00"]
+    },
+    {
+      "assetId": "CABINET_CONNECTED_V4_DRAFT", "semanticId": "CABINET_CONNECTED", "visualVersion": "NH-VIS-4.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/rescue-v4/cabinet-master-v1.webp", "sha256": "aae55457a3aee2d3384c8240149a72baf2ea490e73bac7c949e7901c31c28bc8",
+      "source": "assets/masters/art-rescue-v4/cabinet-master-v1.png", "licenseProvenance": "Original AI-assisted project art; built-in image generation prompts audited in docs/art/imagegen-prompts.md", "sourceSize": [1671, 941], "contentBounds": [0, 0, 1671, 941], "pivot": [0.5, 0.5],
+      "anchors": { "field": [0.5, 0.49], "locks": [[0.145, 0.115], [0.323, 0.115], [0.5, 0.115], [0.677, 0.115], [0.855, 0.115]], "circuitRail": [0.5, 0.83] },
+      "layers": ["connected-cabinet-back", "five-window-front-lip", "five-locks", "integrated-circuit-rail"], "animationIds": ["M00", "M01", "M04", "M06"]
+    },
+    {
+      "assetId": "WILD_CORE_V4_DRAFT", "semanticId": "WILD_CORE", "visualVersion": "NH-VIS-4.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/rescue-v4/wild-core-master-v1.webp", "sha256": "22344aad97525a1961cdace403f22d8c9b12b9d066d6406f907c62436613cf65",
+      "source": "assets/masters/art-rescue-v4/wild-core-master-v1.png", "licenseProvenance": "Original AI-assisted project art; built-in image generation prompts audited in docs/art/imagegen-prompts.md", "sourceSize": [1109, 1419], "contentBounds": [0, 0, 1109, 1419], "pivot": [0.5, 0.5],
+      "anchors": { "lock": [0.5, 0.09], "core": [0.5, 0.5], "contact": [0.5, 0.94] },
+      "layers": ["wild-mechanical-body", "four-energy-channels", "runtime-value"], "animationIds": ["M02", "M03", "M04"]
+    },
+    {
+      "assetId": "SHUTTERS_V4_DRAFT", "semanticId": "VAULT_SHUTTERS", "visualVersion": "NH-VIS-4.0-draft", "status": "draft",
+      "file": "apps/game/public/assets/art/rescue-v4/shutters-master-v1.webp", "sha256": "53d2ad98ff891b1dce5f544e884f00e89f7a4a527257d97fe6ac79ac9c17434a",
+      "source": "assets/masters/art-rescue-v4/shutters-master-v1.png", "licenseProvenance": "Original AI-assisted project art; built-in image generation prompts audited in docs/art/imagegen-prompts.md", "sourceSize": [1024, 1536], "contentBounds": [0, 0, 1024, 1536], "pivot": [0.5, 0.5],
+      "anchors": { "centerSeam": [0.5, 0.5], "leftRail": [0.08, 0.5], "rightRail": [0.92, 0.5] },
+      "layers": ["masked-left-leaf", "masked-right-leaf"], "animationIds": ["M02", "M03"]
     }
   ]
 }

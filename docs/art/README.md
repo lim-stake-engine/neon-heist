@@ -15,3 +15,10 @@ Selected runtime outputs are recorded in `assets/manifest.json`. Exact prompts a
 Rejected first-pass files with baked checkerboards are retained under `assets/masters/*rejected-checkerboard.png` for audit and are excluded from the production public directory. Masters and runtime copies are project-local; no third-party stock or SDK sample art is used.
 
 The built-in tool produced the art; no fallback CLI/API model was used. The old statement that it was final is withdrawn.
+
+Art Rescue 4.0 adds a connected five-camera cabinet, a mechanical four-channel
+Wild core and registered two-leaf shutters under `assets/masters/art-rescue-v4/`.
+Their WebP Q90 runtime copies live under
+`apps/game/public/assets/art/rescue-v4/`. They use a uniform near-black exterior
+rather than claimed alpha and remain drafts pending the required P2 recording
+and human art acceptance.

@@ -7,7 +7,6 @@ body {
 }
 
 main { position: relative; }
-main > :not(.vex):not(.bonus-intro) { position: relative; z-index: 1; }
 .vex { display: none; pointer-events: none; user-select: none; }
 .blackout::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle at 50% 42%, #42185b33, #02040ad9 72%); }
 .blackout .scene { box-shadow: 0 0 80px #5f2b9b66, inset 0 0 70px #18102ccc; }
@@ -26,7 +25,7 @@ main > :not(.vex):not(.bonus-intro) { position: relative; z-index: 1; }
     opacity: .72;
     filter: drop-shadow(0 18px 24px #000b);
   }
-  .scene, .vault-labels { margin-right: min(19vw, 330px); }
+  .scene { margin-right: min(19vw, 330px); }
 }
 
 .jurisdiction {
@@ -38,6 +37,7 @@ main > :not(.vex):not(.bonus-intro) { position: relative; z-index: 1; }
   font: 600 11px/1.2 ui-monospace, monospace;
   letter-spacing: .08em;
 }
+@media (max-width: 340px) { .jurisdiction { display: none; } }
 .status.cap { border-color: #f2bd58; background: linear-gradient(90deg, #35240f, #172338); }
 .status .skip { margin-left: auto; border: 1px solid #3e8191; border-radius: 999px; background: #07131a; color: #dffcff; padding: 5px 12px; }
 

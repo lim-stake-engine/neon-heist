@@ -38,6 +38,9 @@ const secondLossGrid: RawGrid = [
 const neutralGrid: RawGrid = [
   ["H2","L1","L3","H4"], ["L2","H3","L4","H1"], ["H4","L1","H2","L3"], ["L4","H3","L2","H1"], ["H2","L3","H4","L1"]
 ];
+const upgradeGrid: RawGrid = [
+  ["H2","L1","L3","H4"], ["L2","K","L4","H1"], ["H4","K","H2","L3"], ["L4","K","L2","H1"], ["H2","L3","H4","L1"]
+];
 const bonusOpeningGrid: RawGrid = [
   ["H2","H3","H4","L1"], ["H2","L2","L3","L4"], ["H4","L1","H2","L3"], ["L4","H3","L2","H1"], ["H2","L3","H4","L1"]
 ];
@@ -120,7 +123,7 @@ function makeMergeBook() {
   ];
   let vaults: Vaults = [0,0,2,0,0], total = 0;
   for (let spin = 1; spin <= 8; spin += 1) {
-    const rawGrid = spin === 1 ? initialGrid : neutralGrid; const reveal = resolveReveal(rawGrid, vaults, total);
+    const rawGrid = spin === 1 ? initialGrid : spin === 2 ? upgradeGrid : neutralGrid; const reveal = resolveReveal(rawGrid, vaults, total);
     events.push({ index: events.length, type: "spin_result", phase: "bonus", spinIndex: spin, rawGrid, vaultBefore: vaults, ...reveal, counters: { played: spin, awarded: 8, remaining: 8 - spin } });
     vaults = reveal.vaultAfter; total = reveal.totalPayoutX100;
   }

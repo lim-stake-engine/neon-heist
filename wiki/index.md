@@ -26,6 +26,8 @@ then follow the smallest relevant set of links.
   and links to the immutable raw snapshot.
 - [Remediation package 3.0](sources/remediation-v3.md) — rejected baseline,
   R0–R5 repair contract, A/B/C targets, regressions, and acceptance matrix.
+- [Art Rescue 4.0](sources/art-rescue-v4.md) — current A01–A15 audit, registered
+  scene contract and P0–P4 production order.
 
 ## Operations
 

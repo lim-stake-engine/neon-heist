@@ -1,0 +1,1078 @@
+{
+  "version": "NH-ART-4.0",
+  "status": "implementation contract; not yet wired into the game",
+  "authority": "Neon_Heist_AAA_Production_Guide.md section 5; original math rules unchanged",
+  "indexing": "zero-based col,row; x/y/w/h rectangles",
+  "profiles": {
+    "desktop": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "field": [
+        320,
+        244,
+        1280,
+        576
+      ],
+      "cabinet": [
+        296,
+        152,
+        1328,
+        734
+      ],
+      "columnWidth": 240,
+      "columnGap": 20,
+      "padX": 16,
+      "padY": 14,
+      "rowHeight": 128,
+      "rowGap": 12,
+      "symbolMaxBody": [
+        120,
+        120
+      ],
+      "values": [
+        320,
+        172,
+        1280,
+        64
+      ],
+      "circuits": [
+        320,
+        828,
+        1280,
+        54
+      ],
+      "result": [
+        320,
+        892,
+        1280,
+        40
+      ],
+      "moneyControls": [
+        320,
+        952,
+        1280,
+        80
+      ],
+      "vex": [
+        1640,
+        244,
+        232,
+        660
+      ],
+      "cellWidth": 208,
+      "cells": [
+        {
+          "col": 0,
+          "row": 0,
+          "rect": [
+            336,
+            258,
+            208,
+            128
+          ],
+          "center": [
+            440.0,
+            322.0
+          ]
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "rect": [
+            336,
+            398,
+            208,
+            128
+          ],
+          "center": [
+            440.0,
+            462.0
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "rect": [
+            336,
+            538,
+            208,
+            128
+          ],
+          "center": [
+            440.0,
+            602.0
+          ]
+        },
+        {
+          "col": 0,
+          "row": 3,
+          "rect": [
+            336,
+            678,
+            208,
+            128
+          ],
+          "center": [
+            440.0,
+            742.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "rect": [
+            596,
+            258,
+            208,
+            128
+          ],
+          "center": [
+            700.0,
+            322.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "rect": [
+            596,
+            398,
+            208,
+            128
+          ],
+          "center": [
+            700.0,
+            462.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "rect": [
+            596,
+            538,
+            208,
+            128
+          ],
+          "center": [
+            700.0,
+            602.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "rect": [
+            596,
+            678,
+            208,
+            128
+          ],
+          "center": [
+            700.0,
+            742.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "rect": [
+            856,
+            258,
+            208,
+            128
+          ],
+          "center": [
+            960.0,
+            322.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "rect": [
+            856,
+            398,
+            208,
+            128
+          ],
+          "center": [
+            960.0,
+            462.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "rect": [
+            856,
+            538,
+            208,
+            128
+          ],
+          "center": [
+            960.0,
+            602.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "rect": [
+            856,
+            678,
+            208,
+            128
+          ],
+          "center": [
+            960.0,
+            742.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 0,
+          "rect": [
+            1116,
+            258,
+            208,
+            128
+          ],
+          "center": [
+            1220.0,
+            322.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "rect": [
+            1116,
+            398,
+            208,
+            128
+          ],
+          "center": [
+            1220.0,
+            462.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "rect": [
+            1116,
+            538,
+            208,
+            128
+          ],
+          "center": [
+            1220.0,
+            602.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 3,
+          "rect": [
+            1116,
+            678,
+            208,
+            128
+          ],
+          "center": [
+            1220.0,
+            742.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 0,
+          "rect": [
+            1376,
+            258,
+            208,
+            128
+          ],
+          "center": [
+            1480.0,
+            322.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 1,
+          "rect": [
+            1376,
+            398,
+            208,
+            128
+          ],
+          "center": [
+            1480.0,
+            462.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 2,
+          "rect": [
+            1376,
+            538,
+            208,
+            128
+          ],
+          "center": [
+            1480.0,
+            602.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 3,
+          "rect": [
+            1376,
+            678,
+            208,
+            128
+          ],
+          "center": [
+            1480.0,
+            742.0
+          ]
+        }
+      ],
+      "coordinateUnits": "reference CSS pixels after safe-area subtraction; actual renderer maps through common LayoutModel"
+    },
+    "portrait": {
+      "viewport": [
+        390,
+        844
+      ],
+      "field": [
+        12,
+        216,
+        366,
+        288
+      ],
+      "cabinet": [
+        6,
+        164,
+        378,
+        390
+      ],
+      "columnWidth": 68.4,
+      "columnGap": 6,
+      "padX": 4,
+      "padY": 10,
+      "rowHeight": 64,
+      "rowGap": 4,
+      "symbolMaxBody": [
+        56,
+        56
+      ],
+      "values": [
+        12,
+        172,
+        366,
+        36
+      ],
+      "circuits": [
+        12,
+        512,
+        366,
+        36
+      ],
+      "result": [
+        12,
+        560,
+        366,
+        56
+      ],
+      "money": [
+        12,
+        624,
+        366,
+        52
+      ],
+      "controls": [
+        12,
+        688,
+        366,
+        80
+      ],
+      "vexVisible": false,
+      "cellWidth": 60.4,
+      "cells": [
+        {
+          "col": 0,
+          "row": 0,
+          "rect": [
+            16.0,
+            226,
+            60.4,
+            64
+          ],
+          "center": [
+            46.2,
+            258.0
+          ]
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "rect": [
+            16.0,
+            294,
+            60.4,
+            64
+          ],
+          "center": [
+            46.2,
+            326.0
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "rect": [
+            16.0,
+            362,
+            60.4,
+            64
+          ],
+          "center": [
+            46.2,
+            394.0
+          ]
+        },
+        {
+          "col": 0,
+          "row": 3,
+          "rect": [
+            16.0,
+            430,
+            60.4,
+            64
+          ],
+          "center": [
+            46.2,
+            462.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "rect": [
+            90.4,
+            226,
+            60.4,
+            64
+          ],
+          "center": [
+            120.6,
+            258.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "rect": [
+            90.4,
+            294,
+            60.4,
+            64
+          ],
+          "center": [
+            120.6,
+            326.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "rect": [
+            90.4,
+            362,
+            60.4,
+            64
+          ],
+          "center": [
+            120.6,
+            394.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "rect": [
+            90.4,
+            430,
+            60.4,
+            64
+          ],
+          "center": [
+            120.6,
+            462.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "rect": [
+            164.8,
+            226,
+            60.4,
+            64
+          ],
+          "center": [
+            195.0,
+            258.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "rect": [
+            164.8,
+            294,
+            60.4,
+            64
+          ],
+          "center": [
+            195.0,
+            326.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "rect": [
+            164.8,
+            362,
+            60.4,
+            64
+          ],
+          "center": [
+            195.0,
+            394.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "rect": [
+            164.8,
+            430,
+            60.4,
+            64
+          ],
+          "center": [
+            195.0,
+            462.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 0,
+          "rect": [
+            239.2,
+            226,
+            60.4,
+            64
+          ],
+          "center": [
+            269.4,
+            258.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "rect": [
+            239.2,
+            294,
+            60.4,
+            64
+          ],
+          "center": [
+            269.4,
+            326.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "rect": [
+            239.2,
+            362,
+            60.4,
+            64
+          ],
+          "center": [
+            269.4,
+            394.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 3,
+          "rect": [
+            239.2,
+            430,
+            60.4,
+            64
+          ],
+          "center": [
+            269.4,
+            462.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 0,
+          "rect": [
+            313.6,
+            226,
+            60.4,
+            64
+          ],
+          "center": [
+            343.8,
+            258.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 1,
+          "rect": [
+            313.6,
+            294,
+            60.4,
+            64
+          ],
+          "center": [
+            343.8,
+            326.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 2,
+          "rect": [
+            313.6,
+            362,
+            60.4,
+            64
+          ],
+          "center": [
+            343.8,
+            394.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 3,
+          "rect": [
+            313.6,
+            430,
+            60.4,
+            64
+          ],
+          "center": [
+            343.8,
+            462.0
+          ]
+        }
+      ],
+      "coordinateUnits": "reference CSS pixels after safe-area subtraction; actual renderer maps through common LayoutModel"
+    },
+    "compact": {
+      "viewport": [
+        320,
+        568
+      ],
+      "field": [
+        8,
+        128,
+        304,
+        216
+      ],
+      "cabinet": [
+        4,
+        84,
+        312,
+        300
+      ],
+      "columnWidth": 56,
+      "columnGap": 6,
+      "padX": 4,
+      "padY": 10,
+      "rowHeight": 46,
+      "rowGap": 4,
+      "symbolMaxBody": [
+        44,
+        44
+      ],
+      "values": [
+        8,
+        92,
+        304,
+        28
+      ],
+      "circuits": [
+        8,
+        352,
+        304,
+        28
+      ],
+      "result": [
+        8,
+        388,
+        304,
+        40
+      ],
+      "money": [
+        8,
+        436,
+        304,
+        48
+      ],
+      "controls": [
+        8,
+        492,
+        304,
+        68
+      ],
+      "vexVisible": false,
+      "cellWidth": 48,
+      "cells": [
+        {
+          "col": 0,
+          "row": 0,
+          "rect": [
+            12,
+            138,
+            48,
+            46
+          ],
+          "center": [
+            36.0,
+            161.0
+          ]
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "rect": [
+            12,
+            188,
+            48,
+            46
+          ],
+          "center": [
+            36.0,
+            211.0
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "rect": [
+            12,
+            238,
+            48,
+            46
+          ],
+          "center": [
+            36.0,
+            261.0
+          ]
+        },
+        {
+          "col": 0,
+          "row": 3,
+          "rect": [
+            12,
+            288,
+            48,
+            46
+          ],
+          "center": [
+            36.0,
+            311.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "rect": [
+            74,
+            138,
+            48,
+            46
+          ],
+          "center": [
+            98.0,
+            161.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "rect": [
+            74,
+            188,
+            48,
+            46
+          ],
+          "center": [
+            98.0,
+            211.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "rect": [
+            74,
+            238,
+            48,
+            46
+          ],
+          "center": [
+            98.0,
+            261.0
+          ]
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "rect": [
+            74,
+            288,
+            48,
+            46
+          ],
+          "center": [
+            98.0,
+            311.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "rect": [
+            136,
+            138,
+            48,
+            46
+          ],
+          "center": [
+            160.0,
+            161.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "rect": [
+            136,
+            188,
+            48,
+            46
+          ],
+          "center": [
+            160.0,
+            211.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "rect": [
+            136,
+            238,
+            48,
+            46
+          ],
+          "center": [
+            160.0,
+            261.0
+          ]
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "rect": [
+            136,
+            288,
+            48,
+            46
+          ],
+          "center": [
+            160.0,
+            311.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 0,
+          "rect": [
+            198,
+            138,
+            48,
+            46
+          ],
+          "center": [
+            222.0,
+            161.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "rect": [
+            198,
+            188,
+            48,
+            46
+          ],
+          "center": [
+            222.0,
+            211.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "rect": [
+            198,
+            238,
+            48,
+            46
+          ],
+          "center": [
+            222.0,
+            261.0
+          ]
+        },
+        {
+          "col": 3,
+          "row": 3,
+          "rect": [
+            198,
+            288,
+            48,
+            46
+          ],
+          "center": [
+            222.0,
+            311.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 0,
+          "rect": [
+            260,
+            138,
+            48,
+            46
+          ],
+          "center": [
+            284.0,
+            161.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 1,
+          "rect": [
+            260,
+            188,
+            48,
+            46
+          ],
+          "center": [
+            284.0,
+            211.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 2,
+          "rect": [
+            260,
+            238,
+            48,
+            46
+          ],
+          "center": [
+            284.0,
+            261.0
+          ]
+        },
+        {
+          "col": 4,
+          "row": 3,
+          "rect": [
+            260,
+            288,
+            48,
+            46
+          ],
+          "center": [
+            284.0,
+            311.0
+          ]
+        }
+      ],
+      "coordinateUnits": "reference CSS pixels after safe-area subtraction; actual renderer maps through common LayoutModel"
+    }
+  },
+  "constraints": {
+    "columns": 5,
+    "rows": 4,
+    "gapTreatment": "common backplate / separators; no transparent void to environment between vaults",
+    "symbolScale": "fit bodyBounds, align optical anchor; do not fit full source canvas",
+    "frameScale": "registered rigid parts; uniform scaling of circular hardware; only designated straight sections stretch",
+    "sharedAnchors": [
+      "cellCenters",
+      "windowMasks",
+      "rawSpecials",
+      "paylinePoints",
+      "lock",
+      "core",
+      "contactLeft",
+      "contactRight"
+    ],
+    "rigZOrder": [
+      "environment",
+      "cabinetBack",
+      "reelUnderlay",
+      "reelSprites",
+      "wildBody",
+      "rowDividers",
+      "frontLip",
+      "shutters",
+      "rawSpecials",
+      "keyTravelFX",
+      "contacts",
+      "circuitFX",
+      "winAccents",
+      "runtimeText"
+    ],
+    "minimumHitTargetCssPx": 44,
+    "minimumMoneyTextCssPx": 16,
+    "geometryTestToleranceCssPx": 1,
+    "artAcceptance": "human review of actual client; no automated AAA score"
+  },
+  "otherViewports": {
+    "desktop1366": "fit scene preserving geometry; reflow DOM HUD to maintain accessibility minima",
+    "landscape": "separate responsive layout; field left / HUD right; prove bounds in actual client",
+    "safeArea": "subtract before selecting/reflowing profile; never cover Spin"
+  }
+}

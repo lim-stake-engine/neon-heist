@@ -77,3 +77,33 @@ production build and all draft math artifacts. Generated and locally verified a
 454-file SHA-256 inventory against implementation commit `9ca09c2`; a separate
 clean-checkout/artifact-fetch rehearsal remains unresolved in the acceptance
 matrix.
+
+## [2026-09-11] ingest | Art Rescue 4.0
+
+Preserved the complete 13-file package under `docs/source/art-rescue-v4/`,
+verified every source-manifest hash and inspected A/B/C, the rejected iteration,
+current housing and video contact sheet at original resolution. Added
+`sources/art-rescue-v4.md`, linked it from the index and art topic, and made its
+A01–A15 audit plus P0–P2 production gate canonical in `release-status.md`.
+
+## [2026-09-11] update | Art Rescue P0/P1 connected machine
+
+Integrated one generated connected five-camera cabinet plus generated Wild and
+masked shutter masters, introduced the contract-backed shared `LayoutModel`,
+body-bound symbol fitting and diagnostic geometry overlay, repaired win-path and
+pre-request locking regressions, and registered all new assets and prompt
+provenance. Verified 53 tests, workspace checks, production build, asset hashes,
+and actual-client desktop/portrait/compact layouts. Updated `art-audio-ux.md` and
+`release-status.md`; P2 video/audio evidence and human art acceptance remain open.
+
+## [2026-09-11] update | Art Rescue P2 live presentation evidence
+
+Completed the deterministic normal-tempo base-to-purchased-Blackout presentation,
+including canvas-resident lock/value labels, same-column arced Key FX, masked
+shutters, 2×→3× upgrade, marker-gated Circuit and result. Captured and visually
+inspected a 30.018-second VP9 sequence with 897 decoded frames and a live stereo
+Opus track from the same browser recorder, plus frame timing, whole-scene,
+diagnostic and close-up evidence. Added the evidence README and merge-path fixture
+assertions; updated `art-audio-ux.md` and `release-status.md`. Owner acceptance,
+Wild alpha/material, registered Circuit material and paired Blackout lighting
+remain open.

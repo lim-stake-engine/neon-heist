@@ -1,0 +1,192 @@
+{
+  "scope": "Read-only inspection. Alpha>32 is an audit comparison threshold, not the final artist-approved bodyBounds.",
+  "assets": [
+    {
+      "file": "apps/game/public/assets/art/remediation/H1-v1.webp",
+      "sha256": "a9189bd281c12712d83ee4ed51c779d6b6b67acbf4aa4b2aa2ccf7e9cea412b0",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        90,
+        65,
+        1142,
+        1110
+      ],
+      "visibleWidthFraction": 0.838915,
+      "visibleHeightFraction": 0.833333
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/H2-v1.webp",
+      "sha256": "00a2efccb5367623aee8fecf13dfde9b7700dbf7a64c0d801d112cc061087ecd",
+      "size": [
+        1293,
+        1217
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        273,
+        31,
+        1012,
+        1197
+      ],
+      "visibleWidthFraction": 0.571539,
+      "visibleHeightFraction": 0.958094
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/H3-v1.webp",
+      "sha256": "db676053af0e28f3b85c0e062562a133f996c255e0073242b8d12c702586b8a7",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        172,
+        159,
+        1363,
+        862
+      ],
+      "visibleWidthFraction": 0.775391,
+      "visibleHeightFraction": 0.686523
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/H4-v1.webp",
+      "sha256": "761d6613b77e42d063bb1e81f82056a26fdfc8b31c78fdaf5761efc44cde400f",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        209,
+        144,
+        1107,
+        1112
+      ],
+      "visibleWidthFraction": 0.716108,
+      "visibleHeightFraction": 0.77193
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/K-v1.webp",
+      "sha256": "7569fe87df1eb05719c35245cfdbed5112aeda2c37288bb447c30d52d2a5b661",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        107,
+        79,
+        1512,
+        1015
+      ],
+      "visibleWidthFraction": 0.914714,
+      "visibleHeightFraction": 0.914062
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/L1-v2.webp",
+      "sha256": "5e9b2b23c7391426963b9732589af84f5059aede4f71d2eb040ab07d89f4aa85",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        226,
+        104,
+        1070,
+        1043
+      ],
+      "visibleWidthFraction": 0.643293,
+      "visibleHeightFraction": 0.783153
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/L2-v1.webp",
+      "sha256": "bfb40538b831d08cab2c420bcf42c863fb7a475337616971c409c22faaa49073",
+      "size": [
+        1310,
+        1201
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        197,
+        138,
+        1129,
+        1054
+      ],
+      "visibleWidthFraction": 0.71145,
+      "visibleHeightFraction": 0.762698
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/L3-v1.webp",
+      "sha256": "f4463b47cffb3c85d459e5a0c4d52e52cc69aa0e626e95a547a1dc3de805049a",
+      "size": [
+        1369,
+        1149
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        188,
+        129,
+        1182,
+        956
+      ],
+      "visibleWidthFraction": 0.726077,
+      "visibleHeightFraction": 0.719756
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/L4-v1.webp",
+      "sha256": "6a99f3f9d4f60569ed5606828b72f5bd9e3eac8ada9f4c94a680b91bf3ced3ff",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        161,
+        134,
+        1092,
+        1065
+      ],
+      "visibleWidthFraction": 0.742424,
+      "visibleHeightFraction": 0.742424
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/S-v2.webp",
+      "sha256": "5d428405e3ac0df3fc1c4fe7c4a570a1a46496dbd0ff12e66fad7bcc0dc08648",
+      "size": [
+        1302,
+        1208
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        172,
+        86,
+        1127,
+        1103
+      ],
+      "visibleWidthFraction": 0.733487,
+      "visibleHeightFraction": 0.841887
+    },
+    {
+      "file": "apps/game/public/assets/art/remediation/vault-housing-v1.webp",
+      "sha256": "68108736bd5b0e4fc6e732319b7ed6c6e76fb15d68f510dc65d3d7e13c8cbb9f",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaThresholdForAudit": 32,
+      "visibleBoxXYXY": [
+        113,
+        23,
+        913,
+        1477
+      ],
+      "visibleWidthFraction": 0.78125,
+      "visibleHeightFraction": 0.946615
+    }
+  ]
+}

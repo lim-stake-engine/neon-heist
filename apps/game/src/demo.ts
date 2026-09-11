@@ -2,7 +2,7 @@ import { payoutMicro, type GameBook } from "@neon-heist/contracts";
 import type { LivePort } from "@neon-heist/game-core";
 import type { AuthResult, NormalizedBalance, NormalizedRound } from "@neon-heist/rgs-client";
 import type { Mode } from "@neon-heist/rules";
-import { demoBaseBooks, fixtureBonusBook, fixtureCapBook, fixtureMergeBook, fixtureNaturalFiveBook, fixtureNaturalFourBook, fixtureNaturalThreeBook, fixtureRetriggerBook } from "./fixture";
+import { demoBaseBooks, fixtureBook, fixtureBonusBook, fixtureCapBook, fixtureMergeBook, fixtureNaturalFiveBook, fixtureNaturalFourBook, fixtureNaturalThreeBook, fixtureRetriggerBook } from "./fixture";
 
 const jurisdiction: AuthResult["jurisdiction"] = {
   socialCasino: false, disabledFullscreen: false, disabledTurbo: false, disabledSuperTurbo: true,
@@ -51,12 +51,13 @@ export class LocalRoundPort implements LivePort {
 
   private selectBook(mode: Mode): GameBook {
     if (mode === "base") {
+      if (this.scenario === "p2") return fixtureBook;
       if (this.scenario === "natural3") return fixtureNaturalThreeBook;
       if (this.scenario === "natural4") return fixtureNaturalFourBook;
       if (this.scenario === "natural5") return fixtureNaturalFiveBook;
       return demoBaseBooks[this.sequence % demoBaseBooks.length]!;
     }
-    if (this.scenario === "merge") return fixtureMergeBook;
+    if (this.scenario === "merge" || this.scenario === "p2") return fixtureMergeBook;
     if (this.scenario === "cap") return fixtureCapBook;
     if (this.scenario === "retrigger") return fixtureRetriggerBook;
     return fixtureBonusBook;

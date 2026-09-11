@@ -89,3 +89,14 @@ light, clean edge-to-edge `#030609`, no checkerboard, no text/logo/watermark and
 crisp small-scale game-art rendering. Generated originals are retained under
 `assets/masters/art-rescue-v4/`; selected runtime paths and hashes are in
 `assets/manifest.json`.
+
+### Rejected Wild alpha edit
+
+After the P2 close-up review, the accepted Wild master was submitted for a
+strict background-removal edit: preserve the exact mechanism and registration,
+remove the black rectangle, return genuine transparent alpha, and add no
+checkerboard, backdrop, shadow, text, parts, crop, or redesign. The returned
+1109×1419 PNG was RGB with no alpha and contained a baked checkerboard. It was
+rejected on inspection and was not imported into the repository or runtime.
+Screen compositing remains the temporary P2 presentation path; a genuinely
+transparent master is still required.

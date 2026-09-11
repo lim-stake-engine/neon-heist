@@ -113,3 +113,10 @@ remain open.
 Bound the verified P0–P2 build, asset manifest and live browser evidence to
 implementation commit `92bd47f`. Updated the evidence README and canonical
 `release-status.md`; no acceptance scope changed.
+
+## [2026-09-11] update | Reject false-alpha Wild edit
+
+Inspected a targeted Wild background-removal generation at file level. The
+returned PNG was RGB with a baked checkerboard rather than transparent alpha, so
+it was not imported. Appended the failed attempt to the image-generation
+provenance; the open Wild alpha/material defect remains unchanged.

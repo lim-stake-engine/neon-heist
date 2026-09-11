@@ -12,8 +12,10 @@ external platform approval.
 - Browser viewport: 1920×1080 CSS pixels; recorded Pixi canvas: 1328×734 pixels.
 - The book demonstrates Key contact, vault open, 2×→3× upgrade, merge/Circuit,
   win treatment, result, and Blackout entry without changing production RNG.
-- The current evidence is working-tree bound. It must be regenerated after the
-  implementation is committed before it can be called commit-bound evidence.
+- Implementation and evidence checkpoint: commit `92bd47f`. The verified
+  production build was generated from the same tracked content; runtime asset
+  hashes and master/runtime relationships are recorded in
+  [`assets/manifest.json`](../../../assets/manifest.json).
 
 ## Live recording
 

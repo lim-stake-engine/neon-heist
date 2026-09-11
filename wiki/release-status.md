@@ -31,7 +31,8 @@ Verified locally on the remediation branch so far:
   frames (29.88 frames/s over its measured PTS interval) and a live stereo Opus
   stream from the same `MediaRecorder`; it covers Key contact, open, 2×→3×
   upgrade, Circuit merge, result and purchased Blackout, with a 16.8 ms browser
-  frame-time p99 and one interval over 50 ms;
+  frame-time p99 and one interval over 50 ms; implementation and evidence are
+  bound to checkpoint commit `92bd47f`;
 - a new 5×4 browser render, separate ten-symbol family, Blackout Continue,
   natural-three/four/five, retrigger, merge, and settled CAP paths were inspected
   across desktop, portrait, compact and landscape emulation;

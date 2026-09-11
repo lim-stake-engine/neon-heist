@@ -107,3 +107,9 @@ diagnostic and close-up evidence. Added the evidence README and merge-path fixtu
 assertions; updated `art-audio-ux.md` and `release-status.md`. Owner acceptance,
 Wild alpha/material, registered Circuit material and paired Blackout lighting
 remain open.
+
+## [2026-09-11] update | Bind Art Rescue evidence checkpoint
+
+Bound the verified P0–P2 build, asset manifest and live browser evidence to
+implementation commit `92bd47f`. Updated the evidence README and canonical
+`release-status.md`; no acceptance scope changed.
